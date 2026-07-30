@@ -1,0 +1,17 @@
+pandas
+numpy
+matplotlib
+plotly
+yfinance
+scipy
+scikit-learn
+statsmodels
+pyarrow
+requests
+beautifulsoup4
+lxml
+notebook
+ipykernel
+black
+ruff
+pytest
