@@ -261,12 +261,20 @@ class TwelveDataFetcher:
                 logger.warning(f"[TwelveData] Echec chargement Twelve Data : {e}")
 
         # Tentative 2 : Fallback yfinance
+        # BUGFIX (audit 2026-08) : le fallback téléchargeait systématiquement "^NDX"
+        # (échelle ~28 000 pts) au lieu du symbole réellement demandé (`sym`, ex. "QQQ"
+        # ~700 $). Résultat : en l'absence de clé Twelve Data valide, tout le pipeline
+        # "QQQ" (live_signal_high_pnl.py, PaperBroker) recevait des prix à l'échelle de
+        # l'indice NDX -> ATR, SL/TP, PnL et exposition EUR totalement corrompus, et le
+        # position sizing devenait incohérent avec le reste du portefeuille (voir
+        # data/paper_portfolio.json : position ouverte à 28 274 alors que les trades
+        # clôturés sont bien à l'échelle QQQ ~700). On utilise désormais `sym`.
         if fallback_yfinance:
             try:
                 import yfinance as yf
                 start = pd.Timestamp.now() - pd.DateOffset(years=lookback_years)
                 df_yf = yf.download(
-                    "^NDX",
+                    sym,
                     start=start.strftime("%Y-%m-%d"),
                     auto_adjust=True,
                     progress=False,
@@ -277,19 +285,28 @@ class TwelveDataFetcher:
                     df_yf = df_yf[["Open", "High", "Low", "Close", "Volume"]].copy()
                     df_yf.index.name = "Date"
                     df_yf.dropna(subset=["Close"], inplace=True)
-                    return df_yf, "yfinance (^NDX - Fallback)"
+                    return df_yf, f"yfinance ({sym} - Fallback)"
             except Exception as e:
                 logger.warning(f"[TwelveData] Echec fallback yfinance : {e}")
 
         # Tentative 3 : Fallback CSV local
+        # BUGFIX (audit 2026-08) : ce CSV est construit à partir de ^NDX (échelle indice,
+        # ~28 000 pts). Il ne doit JAMAIS servir de fallback pour un symbole à l'échelle
+        # ETF/action (ex. QQQ ~700$) sous peine de reproduire le bug de scale-mismatch
+        # corrigé ci-dessus. On ne l'utilise que si le symbole demandé est bien l'indice.
         project_root = Path(__file__).resolve().parent.parent.parent
+        is_index_symbol = sym.upper().replace("^", "") in ("NDX", "GSPC", "SPX")
         csv_path = project_root / "data" / "raw" / "nasdaq100_historical.csv"
-        if csv_path.exists():
+        if is_index_symbol and csv_path.exists():
             df_csv = pd.read_csv(csv_path, parse_dates=["Date"], index_col="Date")
             df_csv.sort_index(inplace=True)
-            return df_csv.tail(lookback_years * 252), "CSV Local (Fallback)"
+            return df_csv.tail(lookback_years * 252), "CSV Local (Fallback, ^NDX)"
 
-        raise RuntimeError("Impossible de récupérer les données de marché (Twelve Data, yfinance et CSV indisponibles).")
+        raise RuntimeError(
+            "Impossible de récupérer les données de marché pour "
+            f"'{sym}' (Twelve Data indisponible, yfinance en échec, et aucun CSV local "
+            "à la bonne échelle). Configurez TWELVEDATA_API_KEY dans .env."
+        )
 
 
 # ---------------------------------------------------------------------------

@@ -2,23 +2,42 @@
 """
 daily_signal_xtb.py
 ====================
-Signal quotidien NASDAQ 100 - Mode Semi-Automatique XTB (xStation 5)
-Version : 2.0 - Architecture simplifiee, zero dependance broker externe.
+Signal quotidien NASDAQ 100 - Mode 100% Manuel XTB (xStation 5, ~22h15)
+Version : 3.0 - Simplifie (audit 2026-08) - modele V2 - yfinance uniquement.
+
+SIMPLIFICATION 2026-08 (à la demande de l'utilisateur)
+--------------------------------------------------------
+Ce script est le SEUL point d'entrée du projet en usage réel : tous les
+ordres sont passés manuellement dans xStation 5, aucun broker n'est piloté
+automatiquement. En conséquence :
+  - Aucune dépendance à MetaTrader 5 ni à Twelve Data (ni ici, ni via un
+    import transitif) : uniquement yfinance pour les données de marché.
+  - Les modules live_signal_high_pnl.py, paper_broker.py,
+    execution/mt5_execution.py, execution/alpaca_execution.py et
+    data/twelvedata_fetcher.py ont été archivés dans archive_legacy_2026-08/
+    (voir ce dossier pour les réactiver si un jour un flux automatique est
+    souhaité — rien n'est supprimé, juste sorti du chemin actif).
 
 Dépendances : yfinance, xgboost, pandas, numpy
-Modèle      : models/saved_models/xgb_nasdaq_latest.pkl
-              (ou data/processed/xgb_nasdaq_latest.pkl en fallback)
+Modèle      : models/saved_models/xgb_nasdaq_v2_latest.pkl (V2, priorité)
+              ou data/processed/xgb_nasdaq_v2_latest.pkl
+              Repli automatique sur le modèle V1 (xgb_nasdaq_latest.pkl) si
+              le modèle V2 est absent, pour ne jamais bloquer le signal du
+              soir en cas de problème de ré-entraînement.
 
 Usage
 -----
     python src/daily_signal_xtb.py
 
 Pipeline :
-  1. Télécharge l'historique frais du NASDAQ 100 via yfinance (QQQ)
-  2. Calcule les 13 features techniques (build_feature_set)
-  3. Charge le modèle XGBoost entraîné
+  1. Télécharge l'historique frais du NASDAQ 100 via yfinance (^NDX),
+     avec repli automatique si la bougie du jour n'est pas encore publiée
+     (fréquent à 22h15, juste après la clôture US).
+  2. Calcule les features techniques (build_feature_set, V2 = 18 features)
+  3. Charge le modèle XGBoost V2 entraîné
   4. Calcule la probabilité de rebond → verdict BUY / CASH
-  5. Calcule l'ATR(14) brut et les niveaux SL / TP exacts
+  5. Calcule l'ATR(14) brut, les niveaux SL / TP exacts, et le sizing
+     Kelly dynamique (Half/Quarter-Kelly)
   6. Affiche le rapport d'action pour xStation 5 (niveaux à copier-coller)
   7. Journalise le signal dans data/daily_signals_history.json
 """
@@ -50,8 +69,12 @@ warnings.filterwarnings("ignore")
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SRC_PATH     = str(PROJECT_ROOT / "src")
 
-# Recherche du modèle dans les deux emplacements possibles
+# Recherche du modèle : V2 (audit 2026-08) en priorité, repli sur V1 si absent.
+# Le repli V1 est volontaire : un problème de ré-entraînement du modèle V2 ne
+# doit jamais empêcher le signal du soir de s'afficher.
 MODEL_PATHS = [
+    PROJECT_ROOT / "models" / "saved_models" / "xgb_nasdaq_v2_latest.pkl",
+    PROJECT_ROOT / "data"   / "processed"    / "xgb_nasdaq_v2_latest.pkl",
     PROJECT_ROOT / "models" / "saved_models" / "xgb_nasdaq_latest.pkl",
     PROJECT_ROOT / "data"   / "processed"    / "xgb_nasdaq_latest.pkl",
 ]
@@ -62,6 +85,7 @@ if SRC_PATH not in sys.path:
     sys.path.insert(0, SRC_PATH)
 
 from features.feature_engineering import build_feature_set, FEATURES_ENRICHED
+from risk.kelly_sizer import KellyPositionSizer
 
 # ---------------------------------------------------------------------------
 # Paramètres Stratégie
@@ -71,12 +95,25 @@ CAPITAL_EUR       = 1_000.0  # Capital de référence en EUR
 SYMBOL_YF         = "^NDX"   # Indice NASDAQ 100 brut (~28 000 pts) - yfinance
 SYMBOL_XTB        = "US100"  # Ticker dans xStation 5
 
-# Mapping probabilité -> micro-lots XTB
-# 0.01 lot par défaut, 0.02 si proba > 58% (Levier 1:2 XTB minimum)
-LOT_TABLE = [
-    (0.58, 1.00, 0.02),   # proba > 58% -> 0.02 lots
-    (0.54, 0.58, 0.01),   # 54% <= p < 58% -> 0.01 lot
-]
+# --- Sizing Kelly dynamique (Axe 3, audit 2026-08) ---
+DYNAMIC_MIN_PROBABILITY = 0.58
+DYNAMIC_KELLY_VARIANT   = "half"
+RISK_REWARD_RATIO       = 2.0
+
+# BUGFIX (audit 2026-08) : ce script avait sa PROPRE table de sizing en dur
+# (0.01/0.02 lots, seuil 58%), différente de celle de risk/kelly_sizer.py
+# (0.01/0.02/0.03 lots, seuils 54/57/60%) utilisée par live_signal_high_pnl.py.
+# Résultat : selon le script lancé, le MÊME signal à la MÊME probabilité
+# recevait un sizing différent, sans que ce soit documenté ni voulu. On
+# utilise désormais l'unique source de vérité KellyPositionSizer (avec son
+# sizing Kelly dynamique Half/Quarter-Kelly) pour les deux scripts.
+_kelly_mgr = KellyPositionSizer(
+    capital=CAPITAL_EUR,
+    confidence_threshold=CONFIDENCE_THRESH,
+    dynamic_min_probability=DYNAMIC_MIN_PROBABILITY,
+    dynamic_kelly_variant=DYNAMIC_KELLY_VARIANT,
+    risk_reward_ratio=RISK_REWARD_RATIO,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -117,46 +154,126 @@ def row(label: str, value: str, val_color: str = C.WHITE) -> str:
 # 1. Téléchargement des données (yfinance)
 # ---------------------------------------------------------------------------
 
-def fetch_market_data(symbol: str = SYMBOL_YF, lookback_years: int = 7) -> pd.DataFrame:
+def fetch_market_data(
+    symbol: str = SYMBOL_YF,
+    lookback_years: int = 7,
+    max_retries: int = 3,
+    retry_wait_seconds: int = 45,
+) -> pd.DataFrame:
     """
     Télécharge l'historique OHLCV via yfinance.
+    Utilise yf.download(period=) pour éviter le bug NaN du dernier jour avec start/end.
+    Fallback sur QQQ si ^NDX retourne des données trop anciennes (> 5 jours calendaires).
+
+    FIABILITE BOUGIE DU JOUR (audit 2026-08) — Ce script est lancé à 22h15,
+    peu après la clôture US (~22h00 heure française, été comme hiver). Yahoo
+    Finance publie parfois la bougie journalière avec quelques minutes de
+    retard après la clôture. Si la dernière bougie récupérée n'est PAS celle
+    d'aujourd'hui alors qu'on est un jour de semaine, on retente
+    automatiquement `max_retries` fois (toutes les `retry_wait_seconds`
+    secondes) avant d'abandonner et de continuer avec un avertissement bien
+    visible plutôt que de présenter silencieusement une bougie de la veille
+    comme si elle était celle du soir.
+
     Retourne un DataFrame [Open, High, Low, Close, Volume].
     """
-    print(clr(f"  [yfinance] Téléchargement {symbol} ({lookback_years} ans)...", C.DIM))
+    import time
 
-    end_dt   = datetime.today()
-    start_dt = end_dt.replace(year=end_dt.year - lookback_years)
+    period_str = f"{lookback_years}y"
 
-    ticker = yf.Ticker(symbol)
-    df = ticker.history(
-        start=start_dt.strftime("%Y-%m-%d"),
-        end=end_dt.strftime("%Y-%m-%d"),
-        interval="1d",
-        auto_adjust=True,
-    )
+    def _download(sym: str) -> pd.DataFrame:
+        raw = yf.download(sym, period=period_str, interval="1d",
+                          auto_adjust=True, progress=False)
+        if raw.empty:
+            return pd.DataFrame()
+        raw.index = pd.to_datetime(raw.index).tz_localize(None)
+        if isinstance(raw.columns, pd.MultiIndex):
+            raw.columns = raw.columns.droplevel(1)
+        cols = [c for c in ["Open", "High", "Low", "Close", "Volume"] if c in raw.columns]
+        raw = raw[cols].copy()
+        raw.dropna(subset=["Close"], inplace=True)
+        return raw
 
-    if df.empty:
-        raise ValueError(f"yfinance : aucune donnée pour {symbol}.")
+    today = datetime.today().date()
+    is_weekday = today.weekday() < 5  # 0=Lundi ... 4=Vendredi
 
-    df.index = pd.to_datetime(df.index).tz_localize(None)
+    df = pd.DataFrame()
+    for attempt in range(1, max_retries + 2):  # 1 tentative initiale + retries
+        label = "Téléchargement" if attempt == 1 else f"Nouvelle tentative ({attempt - 1}/{max_retries})"
+        print(clr(f"  [yfinance] {label} {symbol} ({lookback_years} ans)...", C.DIM))
+        df = _download(symbol)
 
-    # Normalisation colonnes (yfinance renvoie parfois MultiIndex)
-    if isinstance(df.columns, pd.MultiIndex):
-        df.columns = df.columns.droplevel(1)
+        if df.empty:
+            raise ValueError(f"yfinance : aucune donnée valide pour {symbol}.")
 
-    df = df[["Open", "High", "Low", "Close", "Volume"]].copy()
+        last_date = df.index[-1].date()
+        if last_date >= today or not is_weekday or attempt > max_retries:
+            break
+
+        print(clr(
+            f"  [!] Derniere bougie = {last_date} (pas encore celle d'aujourd'hui "
+            f"{today}). Yahoo Finance publie parfois avec quelques minutes de "
+            f"retard apres la cloture -> nouvelle tentative dans {retry_wait_seconds}s...",
+            C.YELLOW,
+        ))
+        time.sleep(retry_wait_seconds)
+
+    last_date  = df.index[-1].date()
+    delta_days = (today - last_date).days
+
+    # --- Fallback QQQ si données trop anciennes (> 5 jours calendaires) ---
+    if delta_days > 5:
+        print(clr(
+            f"  [!] {symbol} : dernière bougie trop ancienne ({last_date}, "
+            f"{delta_days}j). Fallback QQQ en cours...",
+            C.YELLOW,
+        ))
+        df_qqq = _download("QQQ")
+        if not df_qqq.empty and (today - df_qqq.index[-1].date()).days < delta_days:
+            common = df.index.intersection(df_qqq.index)
+            if len(common) > 0:
+                ratio    = df.loc[common[-1], "Close"] / df_qqq.loc[common[-1], "Close"]
+                new_rows = df_qqq.loc[df_qqq.index > df.index[-1]].copy()
+                for col in ["Open", "High", "Low", "Close"]:
+                    if col in new_rows.columns:
+                        new_rows[col] = new_rows[col] * ratio
+                df = pd.concat([df, new_rows])
+                last_date  = df.index[-1].date()
+                delta_days = (today - last_date).days
+                print(clr(
+                    f"  [OK] Fallback QQQ → {len(new_rows)} bougie(s) ajoutée(s) "
+                    f"(ratio ×{ratio:.2f})",
+                    C.GREEN,
+                ))
 
     # ^NDX n'a pas de volume reel -> on remplace les zeros par NaN
     if "Volume" in df.columns and df["Volume"].sum() == 0:
         df["Volume"] = float("nan")
 
-    df.dropna(subset=["Close"], inplace=True)
-
+    freshness_color = C.GREEN if delta_days <= 0 else (C.YELLOW if delta_days <= 3 else C.RED)
     print(clr(
         f"  [OK] {len(df)} barres chargées "
-        f"({df.index[0].date()} -> {df.index[-1].date()})",
-        C.GREEN,
+        f"({df.index[0].date()} → {last_date})",
+        freshness_color,
     ))
+
+    if is_weekday and last_date < today:
+        print(clr(
+            f"\n  {'!' * 58}\n"
+            f"  [ATTENTION] La derniere bougie disponible date du {last_date},\n"
+            f"  PAS d'aujourd'hui ({today}), malgre {max_retries} tentative(s).\n"
+            f"  Yahoo Finance n'a probablement pas encore publie la cloture du\n"
+            f"  soir. Le signal ci-dessous est calcule sur des donnees d'HIER.\n"
+            f"  Recommande : relancez ce script dans quelques minutes.\n"
+            f"  {'!' * 58}\n",
+            C.RED, C.BOLD,
+        ))
+    elif delta_days > 3:
+        print(clr(
+            f"  ⚠️  Données vieilles de {delta_days} jours — marché fermé (week-end/férié).",
+            C.YELLOW,
+        ))
+
     return df
 
 
@@ -181,8 +298,8 @@ def compute_atr_raw(df: pd.DataFrame, period: int = 14) -> pd.Series:
 
 def load_model() -> tuple:
     """
-    Charge le modèle XGBoost sauvegardé.
-    Retourne (model, features_list, trained_on_str).
+    Charge le modèle XGBoost sauvegardé (V2 en priorité, voir MODEL_PATHS).
+    Retourne (model, features_list, trained_on_str, version_str).
     """
     model_path = None
     for path in MODEL_PATHS:
@@ -194,8 +311,8 @@ def load_model() -> tuple:
         raise FileNotFoundError(
             "Modele introuvable. Chemins recherches :\n"
             + "\n".join(f"  - {p}" for p in MODEL_PATHS)
-            + "\n\nEntraine d'abord le modele avec :\n"
-            + "  python src/models/xgb_walkforward.py"
+            + "\n\nEntraine d'abord le modele V2 avec :\n"
+            + "  python notebooks/retrain_ndx_v2.py"
         )
 
     print(clr(f"  [Modele] {model_path.relative_to(PROJECT_ROOT)}", C.DIM))
@@ -205,26 +322,37 @@ def load_model() -> tuple:
     model      = saved["model"]
     features   = saved.get("features", FEATURES_ENRICHED)
     trained_on = saved.get("trained_on", "N/A")
-    print(clr(f"  [OK] Modele charge (entraine le : {trained_on})", C.GREEN))
-    return model, features, trained_on
+    version    = saved.get("version", "v1 (pre-audit)")
+    is_v2      = "v2" in str(model_path.name).lower()
+    print(clr(
+        f"  [OK] Modele charge (entraine le : {trained_on}, version : {version})",
+        C.GREEN if is_v2 else C.YELLOW,
+    ))
+    if not is_v2:
+        print(clr(
+            "  [!] Modele V2 introuvable -> repli sur le modele V1. "
+            "Lancez notebooks/retrain_ndx_v2.py pour reactiver la V2.",
+            C.YELLOW,
+        ))
+    return model, features, trained_on, version
 
 
 # ---------------------------------------------------------------------------
-# 4. Sizing XTB
+# 4. Sizing XTB — délégué à KellyPositionSizer (voir _kelly_mgr ci-dessus)
 # ---------------------------------------------------------------------------
 
 def get_lots(prob: float) -> float:
-    """Retourne le nombre de micro-lots selon la probabilité."""
-    if prob < CONFIDENCE_THRESH:
-        return 0.00
-    for p_min, p_max, lots in LOT_TABLE:
-        if p_min <= prob < p_max:
-            return lots
-    return LOT_TABLE[0][2]  # securite p >= 1.0
+    """Retourne le nombre de micro-lots selon la probabilité (Kelly dynamique)."""
+    return _kelly_mgr.get_dynamic_lots(prob)
 
 
 def get_verdict(prob: float) -> str:
-    return "BUY" if prob >= CONFIDENCE_THRESH else "CASH"
+    return _kelly_mgr.get_verdict(prob)
+
+
+def get_kelly_report(prob: float) -> dict:
+    """Rapport complet du sizing Kelly dynamique (Axe 3, audit 2026-08)."""
+    return _kelly_mgr.full_report_dynamic(prob)
 
 
 # ---------------------------------------------------------------------------
@@ -274,6 +402,8 @@ def print_xtb_report(
     tp:         float,
     lots:       float,
     trained_on: str = "N/A",
+    kelly_report: dict = None,
+    model_version: str = "N/A",
 ) -> None:
     """Affiche le rapport complet d'action XTB dans le terminal."""
 
@@ -289,7 +419,12 @@ def print_xtb_report(
 
     sl_pct  = (close - sl) / close * 100
     tp_pct  = (tp - close) / close * 100
-    exp_eur = lots * CAPITAL_EUR * 2  # Levier 1:2
+    # BUGFIX (audit 2026-08) : l'exposition affichée utilisait toujours un
+    # levier fixe x2 indépendamment du sizing Kelly réel. Si le rapport Kelly
+    # dynamique est disponible, on affiche l'exposition EUR qu'il calcule
+    # réellement (Half/Quarter-Kelly) ; sinon on retombe sur l'ancienne
+    # formule pour compatibilité.
+    exp_eur = kelly_report["exposure_eur"] if kelly_report else lots * CAPITAL_EUR * 2
 
     lines = [
         "",
@@ -310,7 +445,9 @@ def print_xtb_report(
 
         # --- Signal XGBoost ---
         hdr("SIGNAL XGBOOST", W),
-        row("Modele entraine le",      trained_on),
+        row("Modele",                  model_version,
+            C.GREEN if "v2" in model_version.lower() else C.YELLOW),
+        row("Entraine le",             trained_on),
         row("Probabilite de rebond",   f"{prob*100:.1f}%", prob_color),
         row("Seuil activation BUY",    f"{CONFIDENCE_THRESH*100:.0f}%", C.DIM),
         row("Verdict",
@@ -336,19 +473,40 @@ def print_xtb_report(
                 f"{tp:,.2f} pts   (+{tp_pct:.2f}%  = +{atr_raw*2:,.0f} pts)",
                 C.GREEN),
             sep("-", W),
-            row("  Exposition totale",         f"~{exp_eur:,.0f} EUR  (Levier 1:2 XTB)", C.YELLOW),
+            row("  Exposition totale",         f"~{exp_eur:,.0f} EUR", C.YELLOW),
             row("  Ratio Risque / Recompense", "1 : 2   (SL = 1xATR  /  TP = 2xATR)"),
             "",
         ]
 
-        if lots == 0.02:
+        # --- Bloc Kelly Dynamique (Axe 3, audit 2026-08) ---
+        if kelly_report:
+            active = kelly_report.get("dynamic_sizing_active", False)
+            variant_label = {
+                "half": "Half-Kelly (f x 0.50)",
+                "quarter": "Quarter-Kelly (f x 0.25)",
+                "table-fixe": "Table fixe (proba < seuil dynamique)",
+            }.get(kelly_report.get("kelly_variant"), "N/A")
             lines += [
-                clr(
-                    f"  [!] SIGNAL FORT  (proba > 58%)  -->  Volume 0.02 lots recommande",
-                    C.MAGENTA, C.BOLD,
-                ),
+                hdr("KELLY CRITERION DYNAMIQUE", W),
+                sep("-", W),
+                row("Mode actif",
+                    "KELLY DYNAMIQUE" if active else "Table fixe (proba < seuil)",
+                    C.MAGENTA if active else C.DIM),
+                row("Kelly plein (f*)", f"{kelly_report['kelly_full_fraction']*100:.1f}% du capital"),
+                row("Fraction appliquee", variant_label),
+                row("Fraction reelle", f"{kelly_report['kelly_applied_fraction']*100:.2f}% du capital",
+                    C.MAGENTA if active else C.DIM),
                 "",
             ]
+            if active:
+                lines += [
+                    clr(
+                        f"  [!] SIGNAL FORT (proba >= {kelly_report['dynamic_min_probability']*100:.0f}%) "
+                        f"--> Sizing Kelly dynamique actif",
+                        C.MAGENTA, C.BOLD,
+                    ),
+                    "",
+                ]
 
     # --- Bloc CASH ---
     else:
@@ -365,6 +523,13 @@ def print_xtb_report(
         ]
 
     # --- Memo calculs ---
+    # BUGFIX (audit 2026-08) : le risque/gain EUR utilisait CAPITAL_EUR fixe
+    # (1000 EUR), indépendamment de l'exposition réellement recommandée par
+    # le sizing Kelly (exp_eur, qui varie avec la confiance du modèle). On
+    # utilise désormais exp_eur pour que les montants EUR affichés
+    # correspondent réellement à la position suggérée ci-dessus.
+    risk_eur   = exp_eur * sl_pct / 100
+    reward_eur = exp_eur * tp_pct / 100
     lines += [
         hdr("MEMO CALCULS SL / TP", W),
         row("SL = ^NDX Close - 1xATR",
@@ -372,9 +537,9 @@ def print_xtb_report(
         row("TP = ^NDX Close + 2xATR",
             f"{close:,.2f} + {2*atr_raw:,.2f} = {tp:,.2f} pts", C.GREEN),
         row("Risque max (1R)",
-            f"~{CAPITAL_EUR * sl_pct / 100:.0f} EUR  ({sl_pct:.2f}%)", C.RED),
+            f"~{risk_eur:.0f} EUR  ({sl_pct:.2f}% de {exp_eur:,.0f} EUR exposes)", C.RED),
         row("Gain potentiel (2R)",
-            f"~{CAPITAL_EUR * tp_pct / 100:.0f} EUR  ({tp_pct:.2f}%)", C.GREEN),
+            f"~{reward_eur:.0f} EUR  ({tp_pct:.2f}% de {exp_eur:,.0f} EUR exposes)", C.GREEN),
         row("Journal signals",
             str(HISTORY_FILE.relative_to(PROJECT_ROOT))),
         "",
@@ -395,8 +560,8 @@ def run() -> dict:
     """Execute le pipeline complet et genere le rapport XTB."""
 
     print(f"\n{clr('=' * 62, C.CYAN)}")
-    print(clr("  QuantLab  --  daily_signal_xtb.py  --  v2.0", C.BOLD))
-    print(clr("  Mode : Semi-Automatique XTB | Zero dependance broker", C.DIM))
+    print(clr("  QuantLab  --  daily_signal_xtb.py  --  v3.0 (simplifie)", C.BOLD))
+    print(clr("  Mode : 100% Manuel XTB | yfinance uniquement | Modele V2", C.DIM))
     print(f"{clr('=' * 62, C.CYAN)}\n")
 
     # === [1] Données marché ===
@@ -404,12 +569,12 @@ def run() -> dict:
     df_raw = fetch_market_data(SYMBOL_YF, lookback_years=7)
 
     # === [2] Feature Engineering ===
-    print(clr("[2/4] Calcul des 13 features techniques...", C.WHITE))
+    print(clr("[2/4] Calcul des features techniques (V2, 18 indicateurs)...", C.WHITE))
     df = build_feature_set(df_raw, is_training=False)
 
     # === [3] Modele + Inférence ===
     print(clr("[3/4] Chargement modele XGBoost + inference...", C.WHITE))
-    model, features_used, trained_on = load_model()
+    model, features_used, trained_on, model_version = load_model()
 
     features_available = [f for f in features_used if f in df.columns]
     last_row = df[features_available].iloc[[-1]]
@@ -427,9 +592,10 @@ def run() -> dict:
     sl = round(close - 1.0 * atr_raw_val, 2)
     tp = round(close + 2.0 * atr_raw_val, 2)
 
-    verdict  = get_verdict(prob)
-    lots     = get_lots(prob)
-    date_str = df.index[-1].strftime("%Y-%m-%d")
+    verdict      = get_verdict(prob)
+    kelly_report = get_kelly_report(prob)
+    lots         = kelly_report["lots"]
+    date_str     = df.index[-1].strftime("%Y-%m-%d")
 
     # === Rapport terminal ===
     print_xtb_report(
@@ -444,20 +610,24 @@ def run() -> dict:
         tp=tp,
         lots=lots,
         trained_on=trained_on,
+        kelly_report=kelly_report,
+        model_version=model_version,
     )
 
     # === Journalisation JSON ===
     record = {
-        "date":        date_str,
-        "generated":   datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "symbol":      SYMBOL_YF,
-        "close":       round(close, 2),
-        "atr_14":      round(atr_raw_val, 2),
-        "probability": round(prob * 100, 2),
-        "verdict":     verdict,
-        "lots":        lots,
-        "sl":          sl,
-        "tp":          tp,
+        "date":          date_str,
+        "generated":     datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "symbol":        SYMBOL_YF,
+        "model_version": model_version,
+        "close":         round(close, 2),
+        "atr_14":        round(atr_raw_val, 2),
+        "probability":   round(prob * 100, 2),
+        "verdict":       verdict,
+        "lots":          lots,
+        "exposure_eur":  kelly_report["exposure_eur"],
+        "sl":            sl,
+        "tp":            tp,
     }
     log_signal(record)
 

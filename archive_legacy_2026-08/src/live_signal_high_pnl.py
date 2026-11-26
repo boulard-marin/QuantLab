@@ -81,6 +81,11 @@ CONFIDENCE_THRESH = 0.54      # Seuil d'activation du signal BUY
 CAPITAL_EUR       = 1_000.0   # Capital initial Paper Trading
 LEVERAGE          = 2.0       # Levier 1:2 (Exposition = Capital x 2)
 
+# --- Sizing Kelly dynamique (Axe 3, audit 2026-08) ---
+DYNAMIC_MIN_PROBABILITY = 0.58   # Seuil d'activation du Kelly dynamique (58-60%)
+DYNAMIC_KELLY_VARIANT   = "half"  # "half" (0.50) ou "quarter" (0.25)
+RISK_REWARD_RATIO       = 2.0     # b = TP_multiplier / SL_multiplier (ATR 1x/2x)
+
 
 # ---------------------------------------------------------------------------
 # Couleurs ANSI Terminal
@@ -204,6 +209,7 @@ def print_dashboard(
     mt5_result:    dict = None,
     mt5_acc:       dict = None,
     alpaca_result: dict = None,
+    kelly_report:  Optional[dict] = None,
 ) -> None:
     """Affiche le tableau de bord visuel complet dans le terminal."""
 
@@ -263,7 +269,34 @@ def print_dashboard(
         row("Stop-Loss (-1x)", f"{sl:,.2f} $ (-{atr_raw/close*100:.2f}%)", C.RED),
         row("Take-Profit (+2x)", f"{tp:,.2f} $ (+{2*atr_raw/close*100:.2f}%)", C.GREEN),
         "",
+    ]
 
+    # --- Section 2bis : Sizing Kelly Dynamique (Axe 3, audit 2026-08) ---
+    if kelly_report is not None:
+        active = kelly_report.get("dynamic_sizing_active", False)
+        variant_label = {
+            "half": "Half-Kelly (f x 0.50)",
+            "quarter": "Quarter-Kelly (f x 0.25)",
+            "table-fixe": "Table fixe (< seuil dynamique)",
+        }.get(kelly_report.get("kelly_variant"), kelly_report.get("kelly_variant", "N/A"))
+        kelly_color = C.MAGENTA if active else C.DIM
+
+        lines += [
+            header("KELLY CRITERION DYNAMIQUE (Sizing adaptatif)"),
+            sep(),
+            row("Mode actif",
+                "KELLY DYNAMIQUE" if active else "Table fixe (proba < seuil)",
+                kelly_color),
+            row("Ratio Risque/Recompense (b)", f"1 : {kelly_report['risk_reward_ratio']:.1f}"),
+            row("Kelly plein (f*)",  f"{kelly_report['kelly_full_fraction']*100:.1f}% du capital"),
+            row("Fraction appliquee", f"{variant_label}"),
+            row("  -> Fraction reelle", f"{kelly_report['kelly_applied_fraction']*100:.2f}% du capital",
+                kelly_color),
+            row("Exposition resultante", f"{kelly_report['exposure_eur']:,.2f} EUR", kelly_color),
+            "",
+        ]
+
+    lines += [
         # --- Section 3 : Portefeuille Fictif ---
         header("ETAT DU PORTEFEUILLE FICTIF (Paper Broker Local)"),
         sep(),
@@ -451,7 +484,13 @@ def run():
 
     # === [4] Niveaux de Risque & Sizing ===
     atr_mgr   = ATRRiskManager(sl_multiplier=1.0, tp_multiplier=2.0, period=14)
-    kelly_mgr = KellyPositionSizer(capital=CAPITAL_EUR, confidence_threshold=CONFIDENCE_THRESH)
+    kelly_mgr = KellyPositionSizer(
+        capital=CAPITAL_EUR,
+        confidence_threshold=CONFIDENCE_THRESH,
+        dynamic_min_probability=DYNAMIC_MIN_PROBABILITY,
+        dynamic_kelly_variant=DYNAMIC_KELLY_VARIANT,
+        risk_reward_ratio=RISK_REWARD_RATIO,
+    )
 
     atr_series  = atr_mgr.compute_atr(df_raw)
     atr_raw     = float(atr_series.iloc[-1])
@@ -460,10 +499,21 @@ def run():
     low_price   = float(df["Low"].iloc[-1])
     sl, tp      = atr_mgr.get_levels(close_price, atr_raw)
 
-    signal   = kelly_mgr.get_verdict(prob)
-    lots     = kelly_mgr.get_lots(prob)
-    leverage = kelly_mgr.get_leverage(prob)
+    signal = kelly_mgr.get_verdict(prob)
     date_str = df.index[-1].strftime("%Y-%m-%d")
+
+    # --- Sizing Kelly dynamique (Axe 3, audit 2026-08) ---
+    # Remplace l'ancien sizing figé (get_lots/get_leverage) par un rapport
+    # complet incluant la fraction de Kelly plein, la fraction fractionnée
+    # (Half/Quarter-Kelly) réellement appliquée, et l'exposition EUR qui en
+    # résulte. Ce rapport est désormais transmis EN AVAL au PaperBroker ET à
+    # MT5Execution (voir BUGFIX ci-dessous) : avant cet audit, `lots` n'était
+    # affiché qu'à titre indicatif et n'affectait jamais le sizing réel des
+    # ordres, ni en paper trading, ni en exécution MT5 réelle.
+    kelly_report = kelly_mgr.full_report_dynamic(prob)
+    lots         = kelly_report["lots"]
+    leverage     = kelly_mgr.get_dynamic_leverage_str(prob) if kelly_report["dynamic_sizing_active"] else kelly_mgr.get_leverage(prob)
+    exposure_eur = kelly_report["exposure_eur"]
 
     # === [5] Mise à jour du Portefeuille Fictif Local (JSON) ===
     print(clr("[5/5] Execution Broker (MT5 + Paper Local)...", C.WHITE))
@@ -483,6 +533,12 @@ def run():
         prob=prob,
         lots=lots,
         symbol=DEFAULT_SYMBOL,
+        # BUGFIX (audit 2026-08) : avant cette version, l'exposition simulée
+        # était TOUJOURS capital x leverage, quelle que soit la probabilité
+        # du modèle -> le Kelly affiché dans le dashboard n'avait aucun
+        # impact sur le PnL du paper trading. On transmet maintenant
+        # l'exposition Kelly dynamique calculée ci-dessus.
+        exposure_eur=exposure_eur,
     )
 
     summary = broker.get_summary(current_price=close_price)
@@ -495,6 +551,19 @@ def run():
             mt5_exec = MT5Execution(leverage=LEVERAGE)
             if mt5_exec.is_connected:
                 mt5_acc    = mt5_exec.get_account_summary()
+                # BUGFIX (audit 2026-08) : `desired_capital_eur` pilote
+                # directement compute_lots() -> le volume réellement envoyé
+                # au broker MT5. Avant cet audit, ce paramètre valait
+                # toujours CAPITAL_EUR (constante fixe) : le Kelly affiché
+                # dans le tableau de bord n'avait donc AUCUN effet sur la
+                # taille des ordres réels envoyés à MT5. On transmet
+                # désormais l'exposition Kelly dynamique (divisée par le
+                # levier MT5, puisque compute_lots() ré-applique
+                # `self.leverage` en interne : target_exposure =
+                # desired_capital_eur x leverage).
+                desired_capital_mt5 = (
+                    exposure_eur / LEVERAGE if LEVERAGE > 0 else exposure_eur
+                )
                 mt5_result = mt5_exec.execute_signal(
                     signal=signal,
                     prob=prob,
@@ -502,7 +571,7 @@ def run():
                     sl=sl,
                     tp=tp,
                     atr_raw=atr_raw,
-                    desired_capital_eur=CAPITAL_EUR,
+                    desired_capital_eur=desired_capital_mt5,
                 )
         except Exception as e:
             mt5_result = {"status": "ERROR", "comment": str(e)}
@@ -537,6 +606,7 @@ def run():
         atr_raw=atr_raw,
         lots=lots,
         leverage_str=leverage,
+        kelly_report=kelly_report,
         summary=summary,
         events=broker_result["events"],
         data_source=data_source,
@@ -547,18 +617,20 @@ def run():
     )
 
     return {
-        "date":        date_str,
-        "symbol":      DEFAULT_SYMBOL,
-        "close":       close_price,
-        "prob":        round(prob, 4),
-        "signal":      signal,
-        "lots":        lots,
-        "sl":          sl,
-        "tp":          tp,
-        "capital":     summary["capital"],
-        "mt5_result":  mt5_result,
-        "data_source": data_source,
-        "events":      broker_result["events"],
+        "date":          date_str,
+        "symbol":        DEFAULT_SYMBOL,
+        "close":         close_price,
+        "prob":          round(prob, 4),
+        "signal":        signal,
+        "lots":          lots,
+        "exposure_eur":  exposure_eur,
+        "kelly_report":  kelly_report,
+        "sl":            sl,
+        "tp":            tp,
+        "capital":       summary["capital"],
+        "mt5_result":    mt5_result,
+        "data_source":   data_source,
+        "events":        broker_result["events"],
     }
 
 

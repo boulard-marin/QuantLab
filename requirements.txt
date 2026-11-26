@@ -1,4 +1,6 @@
-alpaca-py==0.43.5
+# Nettoyage 2026-08 : alpaca-py et metatrader5 retirés (usage 100% manuel
+# via daily_signal_xtb.py + yfinance, voir archive_legacy_2026-08/README.md
+# pour les réactiver si besoin).
 annotated-types==0.8.0
 anyio==4.14.2
 argon2-cffi==25.1.0
@@ -61,7 +63,6 @@ MarkupSafe==3.0.3
 matplotlib==3.11.1
 matplotlib-inline==0.2.2
 mdurl==0.1.2
-metatrader5==5.0.6090
 mistune==3.3.4
 msgpack==1.2.1
 multitasking==0.0.13

@@ -83,6 +83,78 @@ CONFIDENCE_THRESHOLD = 0.54
 
 
 # ---------------------------------------------------------------------------
+# Hyperparamètres XGBoost V2 — Axe 2 audit 2026-08
+# ---------------------------------------------------------------------------
+# Objectif : améliorer l'AUC et le Profit Factor (cible > 1.30) sans relâcher
+# les verrous anti-overfitting. Deux changements ciblés par rapport à
+# XGB_PARAMS_CONSERVATIVE, chacun justifié individuellement (voir
+# docs/AUDIT_QUANTLAB_2026.md, Axe 2, pour le détail des essais) :
+#
+#   1. learning_rate 0.01 -> 0.02, n_estimators 300 -> 500,
+#      early_stopping_rounds 30 -> 50
+#      Le LR précédent est si bas que sur certains folds l'early stopping
+#      arrête l'entraînement avant que le modèle n'ait convergé (sous-
+#      apprentissage), ce qui plafonne l'AUC en dessous de son potentiel réel
+#      même avec 300 arbres. Doubler le LR et l'espace de recherche
+#      (500 arbres, patience 50) laisse au modèle le temps de converger tout
+#      en gardant un LR bas (0.02 reste dans la zone "conservatrice").
+#
+#   2. gamma 0.20 -> 0.35, min_child_weight 15 -> 20
+#      Avec 18 features (5 de plus qu'avant, Axe 1), le risque de splits
+#      "opportunistes" sur du bruit augmente mécaniquement. On relève
+#      légèrement les deux verrous qui contrôlent la significativité d'un
+#      split pour compenser l'espace de features plus large, sans changer
+#      max_depth/subsample/colsample qui restent la première ligne de
+#      défense.
+#
+# Ces valeurs sont un point de départ raisonnable, pas un optimum global :
+# utiliser `tune_hyperparameters()` ci-dessous pour affiner sur vos propres
+# données, fold par fold, sans jamais toucher aux données de test OOS.
+XGB_PARAMS_V2 = {
+    **XGB_PARAMS_CONSERVATIVE,
+    "n_estimators":      500,
+    "learning_rate":     0.02,
+    "gamma":             0.35,
+    "min_child_weight":  20,
+}
+
+# Grille de recherche restreinte pour tune_hyperparameters() — volontairement
+# petite (2^5 = 32 combinaisons max) pour rester praticable en walk-forward
+# imbriqué sans faire exploser le temps de calcul ni le risque d'overfitting
+# du processus de sélection lui-même ("meta-overfitting").
+XGB_TUNING_GRID = {
+    "max_depth":        [3, 4],
+    "learning_rate":     [0.01, 0.02],
+    "subsample":        [0.60, 0.70],
+    "colsample_bytree": [0.50, 0.60],
+    "gamma":            [0.20, 0.35],
+}
+
+# Hyperparamètres réellement retenus par tune_hyperparameters() lors de
+# l'audit du 2026-08, sur data/raw/nasdaq100_ndx_historical.csv, en tunant
+# UNIQUEMENT sur les données jusqu'à 2020-01 puis en validant sur le holdout
+# 2020-01 -> 2026-07 (jamais vu par le tuning) — voir
+# docs/AUDIT_QUANTLAB_2026.md et notebooks/12_audit_2026_v2_experiment.ipynb
+# pour le détail et les métriques (Profit Factor 1.360 sur ce holdout).
+#
+# Fournis ici pour permettre une activation rapide du modèle V2 en
+# production sans ré-exécuter la recherche complète (32 combinaisons) à
+# chaque déploiement. Ce n'est PAS un remplacement du tuning : ce sont ses
+# résultats figés à une date donnée. Il est recommandé de relancer
+# `tune_hyperparameters()` (via notebooks/retrain_ndx_v2.py) périodiquement
+# à mesure que de nouvelles données de marché arrivent, plutôt que de
+# considérer ces valeurs comme définitives.
+XGB_PARAMS_V2_TUNED = {
+    **XGB_PARAMS_V2,
+    "max_depth":        4,
+    "learning_rate":     0.01,
+    "subsample":        0.60,
+    "colsample_bytree": 0.60,
+    "gamma":            0.20,
+}
+
+
+# ---------------------------------------------------------------------------
 # Filtre de corrélation
 # ---------------------------------------------------------------------------
 
@@ -125,6 +197,167 @@ def filter_correlated_features(
         print(f"  [Anti-Overfitting] Features retenues : {len(filtered)}/{len(features)}")
 
     return filtered
+
+
+# ---------------------------------------------------------------------------
+# Tuning d'hyperparamètres — Axe 2 audit 2026-08
+# ---------------------------------------------------------------------------
+
+def tune_hyperparameters(
+    df: pd.DataFrame,
+    features: list,
+    target_col: str = "Target_Binary",
+    grid: Optional[dict] = None,
+    base_params: Optional[dict] = None,
+    n_val_folds: int = 4,
+    val_window: int = 63,
+    train_window: int = 756,
+    verbose: bool = True,
+) -> dict:
+    """
+    Recherche d'hyperparamètres XGBoost par validation walk-forward imbriquée.
+
+    IMPORTANT — anti-fuite :
+    `df` doit être une TRANCHE D'ENTRAÎNEMENT UNIQUEMENT (ex: les 80% les plus
+    anciens de l'historique). Les 20% les plus récents doivent rester
+    complètement invisibles à cette fonction et servir de test Out-Of-Sample
+    final via XGBWalkForwardEngine. Sans cette discipline, le tuning
+    "fuiterait" indirectement dans les métriques OOS annoncées, un piège
+    classique (voir "meta-overfitting" dans le rapport d'audit).
+
+    Méthode : pour chaque combinaison de la grille, on simule `n_val_folds`
+    replis chronologiques (train_window jours d'entraînement -> val_window
+    jours de validation immédiatement après, fenêtre glissante) et on moyenne
+    l'AUC de validation. On sélectionne la combinaison avec la meilleure AUC
+    moyenne, en départageant les ex-aequo par la plus faible variance
+    inter-folds (préférence pour la stabilité, cohérent avec l'objectif
+    anti-overfitting du reste du moteur).
+
+    Parameters
+    ----------
+    df : pd.DataFrame
+        Tranche d'entraînement (features + target), triée par date.
+    features : list
+        Colonnes features à utiliser (déjà filtrées anti-corrélation).
+    grid : dict, optional
+        Grille {nom_param: [valeurs]}. Défaut : XGB_TUNING_GRID.
+    base_params : dict, optional
+        Paramètres fixes non balayés par la grille. Défaut : XGB_PARAMS_V2.
+    n_val_folds : int
+        Nombre de replis de validation (défaut: 4).
+    val_window : int
+        Taille de chaque fenêtre de validation en jours (défaut: 63 = 1 trim.).
+    train_window : int
+        Taille de la fenêtre d'entraînement par repli (défaut: 756 = 3 ans).
+    verbose : bool
+        Affiche la progression et le classement des combinaisons.
+
+    Returns
+    -------
+    dict
+        Meilleurs hyperparamètres (base_params fusionnés avec la meilleure
+        combinaison de la grille), prêts à passer à XGBWalkForwardEngine.
+    """
+    import itertools
+
+    grid = grid or XGB_TUNING_GRID
+    base_params = dict(base_params or XGB_PARAMS_V2)
+
+    X_all = df[features]
+    y_all = df[target_col]
+    n = len(df)
+
+    min_required = train_window + val_window * n_val_folds
+    if n < min_required:
+        raise ValueError(
+            f"Pas assez de données pour le tuning : {n} lignes disponibles, "
+            f"{min_required} requises (train_window={train_window} + "
+            f"{n_val_folds} x val_window={val_window}). Réduisez n_val_folds "
+            f"ou train_window, ou fournissez plus d'historique d'entraînement."
+        )
+
+    # Replis de validation glissants, ancrés à la fin de la tranche fournie
+    # (les plus proches du présent, les plus représentatifs du régime actuel)
+    fold_starts = [
+        n - (n_val_folds - i) * val_window - train_window
+        for i in range(n_val_folds)
+    ]
+
+    param_names = list(grid.keys())
+    combos = list(itertools.product(*grid.values()))
+
+    if verbose:
+        print("=" * 60)
+        print("  TUNING HYPERPARAMETRES — Walk-Forward imbriqué")
+        print("=" * 60)
+        print(f"  Combinaisons a evaluer : {len(combos)}")
+        print(f"  Replis de validation   : {n_val_folds} x {val_window}j "
+              f"(train={train_window}j)")
+        print("=" * 60)
+
+    results = []
+    for combo_idx, combo_values in enumerate(combos):
+        combo = dict(zip(param_names, combo_values))
+        trial_params = {**base_params, **combo}
+        # Le tuning doit rester rapide : on plafonne n_estimators pendant la
+        # recherche (early stopping fera le reste) puis on réutilise le
+        # n_estimators complet de base_params pour l'entraînement final.
+        trial_params["n_estimators"] = min(trial_params.get("n_estimators", 300), 300)
+
+        fold_aucs = []
+        for start in fold_starts:
+            train_end = start + train_window
+            val_end = train_end + val_window
+            if start < 0 or val_end > n:
+                continue
+
+            X_tr, y_tr = X_all.iloc[start:train_end], y_all.iloc[start:train_end]
+            X_va, y_va = X_all.iloc[train_end:val_end], y_all.iloc[train_end:val_end]
+
+            if y_tr.nunique() < 2 or y_va.nunique() < 2:
+                continue
+
+            model = xgb.XGBClassifier(**trial_params)
+            model.fit(
+                X_tr, y_tr,
+                eval_set=[(X_va, y_va)],
+                verbose=False,
+            )
+            preds = model.predict_proba(X_va)[:, 1]
+            fold_aucs.append(roc_auc_score(y_va, preds))
+
+        if not fold_aucs:
+            continue
+
+        mean_auc = float(np.mean(fold_aucs))
+        std_auc = float(np.std(fold_aucs))
+        results.append({**combo, "mean_auc": mean_auc, "std_auc": std_auc,
+                         "n_folds": len(fold_aucs)})
+
+        if verbose:
+            print(f"  [{combo_idx + 1:2d}/{len(combos)}] {combo} "
+                  f"-> AUC moy={mean_auc:.4f} (std={std_auc:.4f}, "
+                  f"n={len(fold_aucs)} folds)")
+
+    if not results:
+        raise RuntimeError("Aucune combinaison n'a pu être évaluée — vérifiez les fenêtres.")
+
+    # Tri : meilleure AUC moyenne d'abord, variance la plus faible en départage
+    results.sort(key=lambda r: (-r["mean_auc"], r["std_auc"]))
+    best = results[0]
+
+    best_params = {**base_params, **{k: best[k] for k in param_names}}
+    best_params["n_estimators"] = base_params.get("n_estimators", 300)
+
+    if verbose:
+        print("=" * 60)
+        print(f"  MEILLEURE COMBINAISON : AUC moy={best['mean_auc']:.4f} "
+              f"(std={best['std_auc']:.4f})")
+        for k in param_names:
+            print(f"    {k:<20} = {best[k]}")
+        print("=" * 60)
+
+    return best_params
 
 
 # ---------------------------------------------------------------------------
