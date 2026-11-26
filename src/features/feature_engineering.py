@@ -2,13 +2,24 @@
 feature_engineering.py
 =======================
 Pipeline de features enrichies pour QuantLab.
-Produit 13 features depuis un DataFrame OHLCV brut.
+Produit 18 features depuis un DataFrame OHLCV brut (13 historiques + 5 v2).
 
 Features:
     Originales (7): Log_Return, Vol_10d, Vol_20d, Vol_50d,
                     Momentum_20, Momentum_50, Range_Ratio
     Enrichies  (6): RSI_14, MACD_Signal, ATR_14_norm,
                     ZScore_Return, Volume_Ratio, Market_Regime
+    V2 - Axe 1 Audit 2026-08 (5) :
+        Volume_Vol_Interaction, Vol_Regime_Pctile, ATR_Expansion,
+        Momentum_Accel, VIX_Proxy_Z
+
+Rationale des features V2
+--------------------------
+Ces 5 features ciblent explicitement les angles morts identifiés dans
+l'audit : la capacité du modèle à distinguer les régimes "calmes"
+(mean-reversion) des régimes "de cascade" (momentum/crash) et à détecter
+les impulsions de volume avant qu'elles ne se traduisent en mouvement de
+prix. Voir docs/AUDIT_QUANTLAB_2026.md, section Axe 1.
 """
 
 import numpy as np
@@ -72,6 +83,80 @@ def _market_regime(df: pd.DataFrame, sma_period: int = 200) -> pd.Series:
 
 
 # ---------------------------------------------------------------------------
+# Helpers techniques — Features V2 (Axe 1, audit 2026-08)
+# ---------------------------------------------------------------------------
+
+def _volume_vol_interaction(volume_ratio: pd.Series, vol_20d: pd.Series) -> pd.Series:
+    """
+    Interaction Volume x Volatilité.
+
+    Un pic de volume (Volume_Ratio > 1) combiné à une volatilité déjà élevée
+    (Vol_20d) est un signal beaucoup plus fort de retournement/accélération
+    qu'un pic de volume isolé en marché calme. XGBoost capture nativement
+    les interactions entre variables via ses splits successifs, mais leur
+    fournir le produit explicitement accélère la convergence et réduit la
+    profondeur d'arbre nécessaire (cohérent avec max_depth=3 anti-overfitting).
+    """
+    return volume_ratio.fillna(1.0) * vol_20d
+
+
+def _vol_regime_percentile(vol_20d: pd.Series, window: int = 252) -> pd.Series:
+    """
+    Percentile rang (0-1) de la volatilité réalisée 20j sur 1 an glissant.
+
+    Proxy de "régime VIX" construit uniquement à partir des données OHLCV déjà
+    disponibles (pas de nouvelle dépendance externe fragile pour le script
+    live 21h55). Proche de 1.0 = régime de stress/forte vol (haut du VIX
+    historique) ; proche de 0.0 = régime calme (bas du VIX historique).
+    """
+    return vol_20d.rolling(window, min_periods=60).rank(pct=True)
+
+
+def _atr_expansion(atr_norm: pd.Series, window: int = 50) -> pd.Series:
+    """
+    Ratio d'expansion de l'ATR : ATR courant / ATR moyen sur `window` jours.
+
+    > 1.3  : la volatilité est en expansion rapide -> régime de cascade
+             probable (momentum, corrélations qui explosent, stop-loss en
+             chaîne). Le modèle doit apprendre à faire confiance au momentum
+             plutôt qu'au mean-reversion dans ce régime.
+    < 0.8  : la volatilité se contracte -> régime calme, propice au
+             mean-reversion (RSI, Z-Score) qui domine le reste du temps.
+    """
+    baseline = atr_norm.rolling(window, min_periods=20).mean()
+    return atr_norm / baseline.replace(0, np.nan)
+
+
+def _momentum_acceleration(momentum_20: pd.Series, lag: int = 5) -> pd.Series:
+    """
+    Accélération du momentum : variation du Momentum_20 sur `lag` jours.
+
+    Un momentum élevé mais qui décélère (accélération négative) précède
+    souvent un essoufflement / retournement. Un momentum qui s'accélère à la
+    hausse est un filtre d'impulsion classique (breakout confirmé plutôt que
+    faux signal). Complémentaire à Momentum_20/50 qui ne capturent que le
+    niveau, pas la dérivée.
+    """
+    return momentum_20 - momentum_20.shift(lag)
+
+
+def _vix_proxy_zscore(atr_expansion: pd.Series, window: int = 252) -> pd.Series:
+    """
+    Z-Score du régime de volatilité — proxy "VIX" interne au marché tradé.
+
+    Standardise `ATR_Expansion` sur une fenêtre d'un an pour obtenir un score
+    comparable à travers le temps et les actifs (indépendant du niveau de prix
+    ou du régime de vol moyen d'une période donnée). Un Z-Score > 2 est
+    l'équivalent d'un "VIX > 30" relatif à l'actif tradé lui-même : la
+    stratégie peut s'en servir comme filtre de coupe-circuit (voir
+    Axe 3 / gestion du risque dans le rapport d'audit).
+    """
+    mean = atr_expansion.rolling(window, min_periods=60).mean()
+    std = atr_expansion.rolling(window, min_periods=60).std()
+    return (atr_expansion - mean) / std.replace(0, np.nan)
+
+
+# ---------------------------------------------------------------------------
 # Pipeline principal
 # ---------------------------------------------------------------------------
 
@@ -113,6 +198,13 @@ def build_feature_set(df: pd.DataFrame, is_training: bool = True) -> pd.DataFram
     out['Volume_Ratio'] = _volume_ratio(out, 20)
     out['Market_Regime'] = _market_regime(out, 200)
 
+    # ----- Features V2 — Axe 1 audit 2026-08 (5) -----
+    out['Volume_Vol_Interaction'] = _volume_vol_interaction(out['Volume_Ratio'], out['Vol_20d'])
+    out['Vol_Regime_Pctile'] = _vol_regime_percentile(out['Vol_20d'], window=252)
+    out['ATR_Expansion'] = _atr_expansion(out['ATR_14_norm'], window=50)
+    out['Momentum_Accel'] = _momentum_acceleration(out['Momentum_20'], lag=5)
+    out['VIX_Proxy_Z'] = _vix_proxy_zscore(out['ATR_Expansion'], window=252)
+
     # ----- Target (décalage vers le futur) -----
     out['Target_Return_1d'] = out['Log_Return'].shift(-1)
     out['Target_Binary'] = (out['Target_Return_1d'] > 0).astype(int)
@@ -120,8 +212,13 @@ def build_feature_set(df: pd.DataFrame, is_training: bool = True) -> pd.DataFram
     if is_training:
         out.dropna(inplace=True)
     else:
-        # En mode inférence, on ne droppe que si une feature explicative est NaN
-        out.dropna(subset=FEATURES_ENRICHED, inplace=True)
+        # En mode inférence, on ne droppe que si une feature explicative est NaN.
+        # On vérifie sur FEATURES_V2_ALL (18) et non plus seulement FEATURES_ENRICHED
+        # (13) : sinon la dernière bougie live pourrait être conservée alors que les
+        # nouvelles features V2 (qui ont un warmup plus long, ~252j pour
+        # Vol_Regime_Pctile/VIX_Proxy_Z) sont encore NaN, et un modèle entraîné avec
+        # les features V2 recevrait silencieusement des NaN en production.
+        out.dropna(subset=FEATURES_V2_ALL, inplace=True)
 
     return out
 
@@ -139,3 +236,15 @@ FEATURES_ENRICHED = FEATURES_BASE + [
     'RSI_14', 'MACD_Signal', 'ATR_14_norm',
     'ZScore_Return', 'Volume_Ratio', 'Market_Regime'
 ]
+
+# Nouvelles features V2 (Axe 1, audit 2026-08) — voir helpers ci-dessus.
+FEATURES_V2 = [
+    'Volume_Vol_Interaction', 'Vol_Regime_Pctile', 'ATR_Expansion',
+    'Momentum_Accel', 'VIX_Proxy_Z',
+]
+
+# Ensemble complet (18) — à utiliser pour tout nouvel entraînement.
+# FEATURES_ENRICHED (13) reste inchangé pour ne pas casser les modèles .pkl
+# déjà entraînés/sauvegardés (ils embarquent leur propre liste `features`
+# dans le pickle et ne dépendent donc pas de cette constante au chargement).
+FEATURES_V2_ALL = FEATURES_ENRICHED + FEATURES_V2

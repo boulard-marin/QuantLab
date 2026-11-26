@@ -104,7 +104,31 @@ if raw["Volume"].sum() == 0 or raw["Volume"].isna().all():
 raw.ffill(inplace=True)
 raw.dropna(subset=["Close"], inplace=True)
 
-# Sauvegarde CSV
+# BUGFIX (audit 2026-08) : si yfinance échoue silencieusement (réseau,
+# rate-limit, panne Yahoo), `raw` peut être vide ou anormalement court à ce
+# stade. L'ancien code écrivait `raw.to_csv(NDX_CSV)` SANS AUCUNE
+# vérification, ce qui écrasait le CSV historique (des dizaines de milliers
+# de lignes) par un fichier vide ou tronqué — perte de données silencieuse
+# et destructive. On vérifie maintenant explicitement avant d'écrire, et on
+# n'écrase jamais un historique plus long par un téléchargement plus court.
+MIN_EXPECTED_ROWS = 500  # ~2 ans de bourse — bien en dessous de l'historique normal
+if raw.empty or len(raw) < MIN_EXPECTED_ROWS:
+    raise RuntimeError(
+        f"Telechargement {SYMBOL} invalide ou incomplet ({len(raw)} lignes, "
+        f"minimum attendu {MIN_EXPECTED_ROWS}). Le CSV existant "
+        f"({NDX_CSV}) n'a PAS ete ecrase. Verifiez la connexion reseau et "
+        f"relancez le script."
+    )
+if NDX_CSV.exists():
+    existing_rows = sum(1 for _ in open(NDX_CSV, "r", encoding="utf-8")) - 1  # -1 header
+    if existing_rows > len(raw):
+        raise RuntimeError(
+            f"Telechargement {SYMBOL} ({len(raw)} lignes) plus court que le "
+            f"CSV existant ({existing_rows} lignes) -> tres probablement un "
+            f"telechargement partiel. Le CSV existant n'a PAS ete ecrase."
+        )
+
+# Sauvegarde CSV (uniquement si les vérifications ci-dessus sont passées)
 raw.to_csv(NDX_CSV)
 print(f"  [OK] {len(raw)} barres NDX ({raw.index[0].date()} -> {raw.index[-1].date()})")
 print(f"  [OK] CSV sauvegarde : {NDX_CSV.relative_to(PROJECT_ROOT)}")

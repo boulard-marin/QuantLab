@@ -122,11 +122,20 @@ class PaperBroker:
         prob: float,
         lots: float,
         symbol: str = "QQQ",
+        exposure_eur: Optional[float] = None,
     ) -> dict:
         """
         Ouvre une position LONG.
 
-        L'exposition en EUR = capital_actuel × leverage.
+        BUGFIX (audit 2026-08, Axe 3) : avant cette version, l'exposition
+        était TOUJOURS `capital_actuel x leverage`, quel que soit `lots`
+        (le paramètre Kelly n'était stocké que comme métadonnée d'affichage
+        et n'affectait jamais le PnL simulé). Le paper trading ne reflétait
+        donc jamais le sizing Kelly annoncé dans le tableau de bord. On
+        accepte maintenant une `exposure_eur` explicite (calculée en amont
+        par KellyPositionSizer.full_report_dynamic) ; à défaut, on retombe
+        sur l'ancien comportement `capital x leverage` pour compatibilité
+        ascendante avec les appelants qui ne la fournissent pas encore.
 
         Parameters
         ----------
@@ -135,13 +144,19 @@ class PaperBroker:
         sl           : float — Stop-Loss.
         tp           : float — Take-Profit.
         prob         : float — Probabilité XGBoost (0–1).
-        lots         : float — Micro-lots Kelly (0.01 / 0.02 / 0.03).
+        lots         : float — Micro-lots Kelly (métadonnée d'affichage).
         symbol       : str   — Actif tradé (ex: 'QQQ').
+        exposure_eur : float, optional — Exposition réelle en EUR, calculée
+                       par le sizing Kelly dynamique. Si None, retombe sur
+                       capital_actuel x leverage (ancien comportement).
         """
         if self.portfolio["position"] is not None:
             return {"action": "HOLD", "reason": "Position déjà ouverte"}
 
-        exposure = round(self.portfolio["capital"] * self.leverage, 2)
+        if exposure_eur is not None:
+            exposure = round(max(0.0, exposure_eur), 2)
+        else:
+            exposure = round(self.portfolio["capital"] * self.leverage, 2)
 
         position = {
             "symbol":        symbol,
@@ -277,6 +292,7 @@ class PaperBroker:
         prob: float,
         lots: float,
         symbol: str = "QQQ",
+        exposure_eur: Optional[float] = None,
     ) -> dict:
         """
         Point d'entrée principal — appelé une fois par jour à 21h55.
@@ -297,8 +313,10 @@ class PaperBroker:
         sl     : float — Stop-Loss calculé par ATRRiskManager.
         tp     : float — Take-Profit calculé par ATRRiskManager.
         prob   : float — Probabilité XGBoost (0–1).
-        lots   : float — Micro-lots Kelly.
+        lots   : float — Micro-lots Kelly (métadonnée d'affichage).
         symbol : str   — Actif ('QQQ').
+        exposure_eur : float, optional — Exposition réelle Kelly dynamique
+                       (voir `open_position`). Si None, ancien comportement.
 
         Returns
         -------
@@ -318,7 +336,9 @@ class PaperBroker:
 
         # --- Étape 3 : Signal BUY → ouvrir si pas de position ---
         if signal == "BUY" and self.portfolio["position"] is None:
-            open_result = self.open_position(date, close, sl, tp, prob, lots, symbol=symbol)
+            open_result = self.open_position(
+                date, close, sl, tp, prob, lots, symbol=symbol, exposure_eur=exposure_eur
+            )
             events.append(open_result)
 
         return {
