@@ -74,3 +74,6 @@ nosetests.xml
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ── Laboratoire : cache des walk-forward (régénérable) ───────
+research/results/cache/
