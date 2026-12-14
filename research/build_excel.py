@@ -6,6 +6,8 @@ Usage (depuis la racine du dépôt) :
 
 Le classeur ne se modifie pas à la main : il est recalculé depuis les backtests des
 chapitres 7 et 9. Les stratégies y portent un nom de code (voir ``STRATEGIES``).
+L'onglet « Carnet papier » reprend ``reports/carnet_papier.csv`` : des trades fictifs
+d'un projet privé, dont seule l'empreinte est publiée avant l'entrée.
 """
 
 from __future__ import annotations
@@ -36,7 +38,9 @@ from research.chapitres import c7_walkforward, c9_hors_echantillon
 from research.lab import backtest, data, style
 
 OUT = data.ROOT / "reports" / "QuantLab_trades.xlsx"
+LEDGER = data.ROOT / "reports" / "carnet_papier.csv"
 CAPITAL = 10_000.0
+LEDGER_CAPITAL = 40_000.0
 COST_BP = c7_walkforward.COST_BP
 SPIN = 100_000
 HOLD = "Garder l'indice"
@@ -299,11 +303,62 @@ def build() -> dict[str, object]:
         color=MUTED, align="center")
     dash.print_area, dash.page_setup.fitToHeight = "A1:N47", 1
 
+    paper_ledger(wb.create_sheet("Carnet papier"))
     lock(wb)
     wb.properties.creator = wb.properties.lastModifiedBy = "QuantLab"
     wb.properties.title = "QuantLab — Trades simulés"
     wb.save(OUT)
     return cached
+
+
+def paper_ledger(ws) -> None:
+    """Trades fictifs annoncés à l'avance : empreinte avant l'entrée, résultat à la clôture."""
+    ledger = pd.read_csv(LEDGER)
+    closed = ledger["resultat_net"].notna()
+    gain = float((ledger["montant"] * ledger["resultat_net"])[closed].sum())
+    banner(ws, "QuantLab — Carnet papier", "Trades fictifs d'un projet privé, annoncés avant leur "
+           "entrée. Aucun ordre réel, aucun argent engagé.", 8)
+    for j, width in enumerate((11, 14, 24, 70, 13, 15, 16), start=2):
+        ws.column_dimensions[get_column_letter(j)].width = width
+    ws.row_dimensions[3].height = 8
+    tiles = [("B", "C", f"{len(ledger)}", "Trades annoncés"),
+             ("D", "D", f"{int(closed.sum())}", "Trades clos"),
+             ("E", "E", f"{LEDGER_CAPITAL + gain:,.0f} €".replace(",", " "),
+              "Capital fictif (40 000 € au départ, trades clos seulement)"),
+             ("F", "H", f"{gain:+,.0f} €".replace(",", " ") if closed.any() else "—",
+              "Gain ou perte")]
+    ws.row_dimensions[4].height, ws.row_dimensions[5].height = 40, 22
+    for first, end, value, label in tiles:
+        for row, text, size, ink in ((4, value, 22, NAVY), (5, label, 10, MUTED)):
+            if first != end:
+                ws.merge_cells(f"{first}{row}:{end}{row}")
+            put(ws, f"{first}{row}", text, size=size, bold=row == 4, color=ink, fill=PAGE,
+                align="center")
+    heads = ["N°", "Stratégie", "Annoncé le (UTC)", "Empreinte SHA-256 de l'annonce", "Statut",
+             "Résultat net", "Montant (€)"]
+    ws.row_dimensions[6].height, ws.row_dimensions[7].height = 8, 26
+    for j, head in enumerate(heads, start=2):
+        put(ws, (7, j), head, bold=True, color=WHITE, fill=NAVY, align="right" if j > 6 else "left")
+    edge = Border(bottom=Side(style="thin", color=LINE))
+    for i, row in enumerate(ledger.itertuples(), start=8):
+        done = pd.notna(row.resultat_net)
+        values = [row.trade, row.strategie, row.annonce_utc[:19].replace("T", " "), row.empreinte,
+                  row.statut, float(row.resultat_net) if done else "—", float(row.montant)]
+        for j, value in enumerate(values, start=2):
+            ink = INK if j != 7 or not done else ("0B5C14" if value > 0 else "9B1C1D")
+            put(ws, (i, j), value, color=ink, align="right" if j > 6 else "left",
+                fmt={7: "+0.00%;-0.00%;0.00%", 8: "#,##0"}.get(j)).border = edge
+    notes = ["Pourquoi une empreinte : elle fixe le trade (marché, sens, dates, règle) sans le "
+             "révéler. Changer un seul mot de l'annonce changerait l'empreinte.",
+             "Ce qui fait foi : la date à laquelle l'empreinte est apparue dans l'historique public "
+             "de ce dépôt, pas la date écrite ici.",
+             "Dune est le témoin : un indice acheté et gardé. Les autres doivent faire mieux que "
+             "lui. Aucune n'est validée à ce jour.",
+             "Les résultats sont publiés à la clôture, gagnants comme perdants, frais compris."]
+    for i, note in enumerate(notes, start=9 + len(ledger)):
+        ws.merge_cells(start_row=i, start_column=2, end_row=i, end_column=8)
+        put(ws, (i, 2), note, color=MUTED)
+    ws.page_setup.fitToHeight = 1
 
 
 def lock(wb) -> None:
