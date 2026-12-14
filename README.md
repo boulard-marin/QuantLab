@@ -47,6 +47,24 @@ documente *pourquoi*, et ce qu'il faudrait pour trancher.
 
 ---
 
+## Trades simulés et carnet papier
+
+[![Dashboard](docs/figures/dashboard_excel.png)](reports/QuantLab_trades.xlsx)
+
+**[`reports/QuantLab_trades.xlsx`](reports/QuantLab_trades.xlsx)**, en lecture seule, trois onglets :
+
+- **Trades** : chaque trade simulé des stratégies des [§7](#7-le-moteur-xgboost-en-walk-forward)
+  et [§9](#9-le-seul-vrai-hors-échantillon--après-le-gel), sous un nom de code, frais compris.
+- **Dashboard** : capital, pires baisses et résultats, toujours comparés à l'indice conservé.
+- **Carnet papier** : 40 000 € **fictifs**, suivis en direct. Les stratégies viennent d'un projet
+  privé ; aucune n'est validée. Avant chaque entrée, seule l'**empreinte SHA-256** de l'annonce est
+  publiée ; le résultat suit à la clôture, gagnant ou perdant. L'historique Git sert de témoin.
+
+Aucun ordre réel n'a été passé. Le classeur se reconstruit par `python -m research.build_excel` ;
+son empreinte est dans `reports/QuantLab_trades.xlsx.sha256`.
+
+---
+
 ## Sommaire
 
 0. [Reproduire chaque chiffre](#0-reproduire-chaque-chiffre)
