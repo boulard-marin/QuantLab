@@ -25,6 +25,7 @@ cycler==0.12.1
 debugpy==1.8.21
 decorator==5.3.1
 defusedxml==0.7.1
+et_xmlfile==2.0.0
 executing==2.2.1
 fastjsonschema==2.22.1
 fonttools==4.63.0
@@ -75,6 +76,7 @@ nest-asyncio2==1.7.2
 notebook==7.6.1
 notebook_shim==0.2.4
 numpy==2.5.1
+openpyxl==3.1.5
 packaging==26.2
 pandas==3.0.5
 pandocfilters==1.5.1
