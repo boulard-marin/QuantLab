@@ -59,6 +59,9 @@ documente *pourquoi*, et ce qu'il faudrait pour trancher.
 - **Carnet papier** : 40 000 € **fictifs**, suivis en direct. Les stratégies viennent d'un projet
   privé ; aucune n'est validée. Avant chaque entrée, seule l'**empreinte SHA-256** de l'annonce est
   publiée ; le résultat suit à la clôture, gagnant ou perdant. L'historique Git sert de témoin.
+- **Compte de démonstration** : le même carnet, saisi à la main sur un compte de démo (argent
+  fictif), à partir du 15 décembre 2026. Sa valeur est relevée chaque jour dans
+  `reports/compte_demo.csv` ; l'écart avec le carnet mesure le coût de l'exécution réelle.
 
 Aucun ordre réel n'a été passé. Le classeur se reconstruit par `python -m research.build_excel` ;
 son empreinte est dans `reports/QuantLab_trades.xlsx.sha256`.
