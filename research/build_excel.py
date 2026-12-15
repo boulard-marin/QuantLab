@@ -39,6 +39,7 @@ from research.lab import backtest, data, style
 
 OUT = data.ROOT / "reports" / "QuantLab_trades.xlsx"
 LEDGER = data.ROOT / "reports" / "carnet_papier.csv"
+DEMO = data.ROOT / "reports" / "compte_demo.csv"
 CAPITAL = 10_000.0
 LEDGER_CAPITAL = 40_000.0
 COST_BP = c7_walkforward.COST_BP
@@ -358,7 +359,32 @@ def paper_ledger(ws) -> None:
     for i, note in enumerate(notes, start=9 + len(ledger)):
         ws.merge_cells(start_row=i, start_column=2, end_row=i, end_column=8)
         put(ws, (i, 2), note, color=MUTED)
+    if DEMO.exists():
+        demo_account(ws, 10 + len(ledger) + len(notes))
     ws.page_setup.fitToHeight = 1
+
+
+def demo_account(ws, top: int) -> None:
+    """Le même carnet suivi sur un compte de démonstration : valeur relevée chaque jour."""
+    demo = pd.read_csv(DEMO)
+    ws.merge_cells(start_row=top, start_column=2, end_row=top, end_column=8)
+    put(ws, (top, 2), "Compte de démonstration (argent fictif, ordres saisis à la main)", size=12,
+        bold=True, color=NAVY)
+    ws.merge_cells(start_row=top + 1, start_column=2, end_row=top + 1, end_column=8)
+    put(ws, (top + 1, 2), "Le carnet ci-dessus fait foi. Le compte de démonstration mesure en plus "
+        "ce que coûte l'exécution réelle : heure de saisie, écart achat-vente, actions entières.",
+        color=MUTED)
+    heads = ["Date (UTC)", "Valeur", "Devise", "Latent", "Positions"]
+    for j, head in enumerate(heads, start=2):
+        put(ws, (top + 2, j), head, bold=True, color=WHITE, fill=NAVY,
+            align="left" if j < 4 else "right")
+    edge = Border(bottom=Side(style="thin", color=LINE))
+    for i, row in enumerate(demo.itertuples(), start=top + 3):
+        values = [row.date_utc, float(row.valeur), row.devise, float(row.resultat_latent),
+                  int(row.positions_ouvertes)]
+        for j, value in enumerate(values, start=2):
+            put(ws, (i, j), value, align="left" if j < 4 else "right",
+                fmt={3: "#,##0.00", 5: "+#,##0.00;-#,##0.00;0.00"}.get(j)).border = edge
 
 
 def lock(wb) -> None:
