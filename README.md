@@ -49,22 +49,24 @@ documente *pourquoi*, et ce qu'il faudrait pour trancher.
 
 ## Trades simulés et carnet papier
 
-[![Dashboard](docs/figures/dashboard_excel.png)](reports/QuantLab_trades.xlsx)
+[![Vitrine de démonstration](docs/figures/vitrine.png)](https://boulard-marin.github.io/QuantLab/reports/)
 
-**[`reports/QuantLab_trades.xlsx`](reports/QuantLab_trades.xlsx)**, en lecture seule, trois onglets :
+**[Ouvrir la vitrine interactive](https://boulard-marin.github.io/QuantLab/reports/)** : une seule
+page HTML, en lecture seule, construite depuis les fichiers CSV de `reports/`.
 
-- **Trades** : chaque trade simulé des stratégies des [§7](#7-le-moteur-xgboost-en-walk-forward)
-  et [§9](#9-le-seul-vrai-hors-échantillon--après-le-gel), sous un nom de code, frais compris.
-- **Dashboard** : capital, pires baisses et résultats, toujours comparés à l'indice conservé.
+- **Compte de démonstration** : 100 000 € fictifs sur MetaTrader 5 depuis le 15 décembre 2026. Les
+  ordres du carnet y sont passés par un robot. L'écart avec le carnet mesure le coût de l'exécution.
 - **Carnet papier** : 40 000 € **fictifs**, suivis en direct. Les stratégies viennent d'un projet
   privé ; aucune n'est validée. Avant chaque entrée, seule l'**empreinte SHA-256** de l'annonce est
   publiée ; le résultat suit à la clôture, gagnant ou perdant. L'historique Git sert de témoin.
-- **Compte de démonstration** : le même carnet, saisi à la main sur un compte de démo (argent
-  fictif), à partir du 15 décembre 2026. Sa valeur est relevée chaque jour dans
-  `reports/compte_demo.csv` ; l'écart avec le carnet mesure le coût de l'exécution réelle.
+- **Simulations** : chaque trade simulé des stratégies des
+  [§7](#7-le-moteur-xgboost-en-walk-forward) et
+  [§9](#9-le-seul-vrai-hors-échantillon--après-le-gel), sous un nom de code, frais compris, toujours
+  comparé à l'indice conservé.
 
-Aucun ordre réel n'a été passé. Le classeur se reconstruit par `python -m research.build_excel` ;
-son empreinte est dans `reports/QuantLab_trades.xlsx.sha256`.
+Aucun ordre réel n'a été passé. La page n'appelle aucun serveur et n'exécute que son propre script,
+désigné par son empreinte. Elle se reconstruit par `python -m research.build_dashboard`, et les
+trades simulés par `python -m research.build_trades`.
 
 ---
 

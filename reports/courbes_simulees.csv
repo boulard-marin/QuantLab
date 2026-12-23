@@ -1,0 +1,1399 @@
+phase,strategie,semaine,capital
+Backtest,Vigie,2020-01-10,10159.6
+Backtest,Vigie,2020-01-17,10431.47
+Backtest,Vigie,2020-01-24,10394.79
+Backtest,Vigie,2020-01-31,10436.93
+Backtest,Vigie,2020-02-07,10665.77
+Backtest,Vigie,2020-02-14,10781.73
+Backtest,Vigie,2020-02-21,10785.0
+Backtest,Vigie,2020-02-28,10251.96
+Backtest,Vigie,2020-03-06,10753.37
+Backtest,Vigie,2020-03-13,10754.12
+Backtest,Vigie,2020-03-20,10919.91
+Backtest,Vigie,2020-03-27,12324.5
+Backtest,Vigie,2020-04-03,13058.18
+Backtest,Vigie,2020-04-10,14013.15
+Backtest,Vigie,2020-04-17,14168.09
+Backtest,Vigie,2020-04-24,14845.92
+Backtest,Vigie,2020-05-01,14843.22
+Backtest,Vigie,2020-05-08,15229.43
+Backtest,Vigie,2020-05-15,15321.08
+Backtest,Vigie,2020-05-22,15675.12
+Backtest,Vigie,2020-05-29,15947.36
+Backtest,Vigie,2020-06-05,16315.58
+Backtest,Vigie,2020-06-12,16750.64
+Backtest,Vigie,2020-06-19,17348.4
+Backtest,Vigie,2020-06-26,17248.02
+Backtest,Vigie,2020-07-03,17788.38
+Backtest,Vigie,2020-07-10,17886.55
+Backtest,Vigie,2020-07-17,17567.51
+Backtest,Vigie,2020-07-24,17300.02
+Backtest,Vigie,2020-07-31,17997.67
+Backtest,Vigie,2020-08-07,18383.03
+Backtest,Vigie,2020-08-14,18424.38
+Backtest,Vigie,2020-08-21,19069.16
+Backtest,Vigie,2020-08-28,19864.56
+Backtest,Vigie,2020-09-04,19892.03
+Backtest,Vigie,2020-09-11,18976.81
+Backtest,Vigie,2020-09-18,19030.09
+Backtest,Vigie,2020-09-25,19481.17
+Backtest,Vigie,2020-10-02,19637.25
+Backtest,Vigie,2020-10-09,20146.83
+Backtest,Vigie,2020-10-16,19757.83
+Backtest,Vigie,2020-10-23,19491.78
+Backtest,Vigie,2020-10-30,18425.52
+Backtest,Vigie,2020-11-06,19628.76
+Backtest,Vigie,2020-11-13,20258.53
+Backtest,Vigie,2020-11-20,20096.38
+Backtest,Vigie,2020-11-27,20690.11
+Backtest,Vigie,2020-12-04,21018.81
+Backtest,Vigie,2020-12-11,21033.1
+Backtest,Vigie,2020-12-18,21649.66
+Backtest,Vigie,2020-12-25,21500.89
+Backtest,Vigie,2021-01-01,21779.93
+Backtest,Vigie,2021-01-08,22262.94
+Backtest,Vigie,2021-01-15,21779.08
+Backtest,Vigie,2021-01-22,22607.99
+Backtest,Vigie,2021-01-29,22299.88
+Backtest,Vigie,2021-02-05,23466.04
+Backtest,Vigie,2021-02-12,23821.77
+Backtest,Vigie,2021-02-19,23430.28
+Backtest,Vigie,2021-02-26,22272.05
+Backtest,Vigie,2021-03-05,22220.58
+Backtest,Vigie,2021-03-12,23637.67
+Backtest,Vigie,2021-03-19,24034.25
+Backtest,Vigie,2021-03-26,23953.2
+Backtest,Vigie,2021-04-02,24170.91
+Backtest,Vigie,2021-04-09,24229.34
+Backtest,Vigie,2021-04-16,24512.68
+Backtest,Vigie,2021-04-23,24332.37
+Backtest,Vigie,2021-04-30,24191.56
+Backtest,Vigie,2021-05-07,23755.67
+Backtest,Vigie,2021-05-14,23811.44
+Backtest,Vigie,2021-05-21,24120.99
+Backtest,Vigie,2021-05-28,24571.72
+Backtest,Vigie,2021-06-04,24285.31
+Backtest,Vigie,2021-06-11,24592.79
+Backtest,Vigie,2021-06-18,24717.47
+Backtest,Vigie,2021-06-25,24835.46
+Backtest,Vigie,2021-07-02,25403.88
+Backtest,Vigie,2021-07-09,25462.0
+Backtest,Vigie,2021-07-16,25403.03
+Backtest,Vigie,2021-07-23,25671.81
+Backtest,Vigie,2021-07-30,25553.88
+Backtest,Vigie,2021-08-06,25589.51
+Backtest,Vigie,2021-08-13,25490.08
+Backtest,Vigie,2021-08-20,25254.73
+Backtest,Vigie,2021-08-27,25373.52
+Backtest,Vigie,2021-09-03,25441.05
+Backtest,Vigie,2021-09-10,25182.67
+Backtest,Vigie,2021-09-17,25083.55
+Backtest,Vigie,2021-09-24,25321.84
+Backtest,Vigie,2021-10-01,25383.73
+Backtest,Vigie,2021-10-08,25388.93
+Backtest,Vigie,2021-10-15,25299.8
+Backtest,Vigie,2021-10-22,25888.63
+Backtest,Vigie,2021-10-29,26146.7
+Backtest,Vigie,2021-11-05,26146.92
+Backtest,Vigie,2021-11-12,26492.31
+Backtest,Vigie,2021-11-19,27103.03
+Backtest,Vigie,2021-11-26,26207.26
+Backtest,Vigie,2021-12-03,25694.51
+Backtest,Vigie,2021-12-10,26692.83
+Backtest,Vigie,2021-12-17,27197.59
+Backtest,Vigie,2021-12-24,27510.34
+Backtest,Vigie,2021-12-31,27223.74
+Backtest,Vigie,2022-01-07,25712.84
+Backtest,Vigie,2022-01-14,25744.83
+Backtest,Vigie,2022-01-21,23810.14
+Backtest,Vigie,2022-01-28,23836.87
+Backtest,Vigie,2022-02-04,23311.59
+Backtest,Vigie,2022-02-11,23308.17
+Backtest,Vigie,2022-02-18,22356.32
+Backtest,Vigie,2022-02-25,22642.96
+Backtest,Vigie,2022-03-04,22763.59
+Backtest,Vigie,2022-03-11,22968.62
+Backtest,Vigie,2022-03-18,22524.92
+Backtest,Vigie,2022-03-25,22953.48
+Backtest,Vigie,2022-04-01,22977.88
+Backtest,Vigie,2022-04-08,22204.87
+Backtest,Vigie,2022-04-15,21532.17
+Backtest,Vigie,2022-04-22,21006.24
+Backtest,Vigie,2022-04-29,21158.66
+Backtest,Vigie,2022-05-06,22240.05
+Backtest,Vigie,2022-05-13,23306.59
+Backtest,Vigie,2022-05-20,23713.86
+Backtest,Vigie,2022-05-27,24054.11
+Backtest,Vigie,2022-06-03,24707.9
+Backtest,Vigie,2022-06-10,23369.85
+Backtest,Vigie,2022-06-17,23174.9
+Backtest,Vigie,2022-06-24,23506.81
+Backtest,Vigie,2022-07-01,23544.9
+Backtest,Vigie,2022-07-08,23935.16
+Backtest,Vigie,2022-07-15,24330.11
+Backtest,Vigie,2022-07-22,24635.93
+Backtest,Vigie,2022-07-29,25042.99
+Backtest,Vigie,2022-08-05,25644.66
+Backtest,Vigie,2022-08-12,26797.65
+Backtest,Vigie,2022-08-19,26159.67
+Backtest,Vigie,2022-08-26,24899.91
+Backtest,Vigie,2022-09-02,23898.93
+Backtest,Vigie,2022-09-09,24734.93
+Backtest,Vigie,2022-09-16,24939.22
+Backtest,Vigie,2022-09-23,24176.24
+Backtest,Vigie,2022-09-30,23566.73
+Backtest,Vigie,2022-10-07,23934.14
+Backtest,Vigie,2022-10-14,24209.17
+Backtest,Vigie,2022-10-21,25642.27
+Backtest,Vigie,2022-10-28,27000.82
+Backtest,Vigie,2022-11-04,26086.41
+Backtest,Vigie,2022-11-11,26288.95
+Backtest,Vigie,2022-11-18,26310.34
+Backtest,Vigie,2022-11-25,26034.35
+Backtest,Vigie,2022-12-02,25668.54
+Backtest,Vigie,2022-12-09,24989.25
+Backtest,Vigie,2022-12-16,25096.54
+Backtest,Vigie,2022-12-23,25500.31
+Backtest,Vigie,2022-12-30,25512.43
+Backtest,Vigie,2023-01-06,25452.99
+Backtest,Vigie,2023-01-13,25475.8
+Backtest,Vigie,2023-01-20,25494.04
+Backtest,Vigie,2023-01-27,25517.04
+Backtest,Vigie,2023-02-03,25540.02
+Backtest,Vigie,2023-02-10,25212.6
+Backtest,Vigie,2023-02-17,25815.56
+Backtest,Vigie,2023-02-24,25616.03
+Backtest,Vigie,2023-03-03,25780.45
+Backtest,Vigie,2023-03-10,24676.02
+Backtest,Vigie,2023-03-17,25999.13
+Backtest,Vigie,2023-03-24,26512.41
+Backtest,Vigie,2023-03-31,27455.23
+Backtest,Vigie,2023-04-07,27469.99
+Backtest,Vigie,2023-04-14,27529.14
+Backtest,Vigie,2023-04-21,27349.26
+Backtest,Vigie,2023-04-28,28468.5
+Backtest,Vigie,2023-05-05,28220.56
+Backtest,Vigie,2023-05-12,28387.4
+Backtest,Vigie,2023-05-19,29373.31
+Backtest,Vigie,2023-05-26,29944.98
+Backtest,Vigie,2023-06-02,30276.71
+Backtest,Vigie,2023-06-09,30759.84
+Backtest,Vigie,2023-06-16,31298.74
+Backtest,Vigie,2023-06-23,31314.56
+Backtest,Vigie,2023-06-30,32400.44
+Backtest,Vigie,2023-07-07,32476.91
+Backtest,Vigie,2023-07-14,33180.24
+Backtest,Vigie,2023-07-21,32652.28
+Backtest,Vigie,2023-07-28,32688.63
+Backtest,Vigie,2023-08-04,31900.17
+Backtest,Vigie,2023-08-11,31589.11
+Backtest,Vigie,2023-08-18,31616.55
+Backtest,Vigie,2023-08-25,32141.64
+Backtest,Vigie,2023-09-01,33322.66
+Backtest,Vigie,2023-09-08,32869.58
+Backtest,Vigie,2023-09-15,32430.96
+Backtest,Vigie,2023-09-22,31855.83
+Backtest,Vigie,2023-09-29,31886.47
+Backtest,Vigie,2023-10-06,32445.53
+Backtest,Vigie,2023-10-13,32492.94
+Backtest,Vigie,2023-10-20,31551.99
+Backtest,Vigie,2023-10-27,30727.57
+Backtest,Vigie,2023-11-03,31604.11
+Backtest,Vigie,2023-11-10,31941.53
+Backtest,Vigie,2023-11-17,32531.65
+Backtest,Vigie,2023-11-24,32558.75
+Backtest,Vigie,2023-12-01,32631.66
+Backtest,Vigie,2023-12-08,33002.19
+Backtest,Vigie,2023-12-15,33380.15
+Backtest,Vigie,2023-12-22,33441.04
+Backtest,Vigie,2023-12-29,33462.04
+Backtest,Vigie,2024-01-05,32980.85
+Backtest,Vigie,2024-01-12,33697.6
+Backtest,Vigie,2024-01-19,34868.32
+Backtest,Vigie,2024-01-26,34928.27
+Backtest,Vigie,2024-02-02,35280.69
+Backtest,Vigie,2024-02-09,35277.83
+Backtest,Vigie,2024-02-16,35190.05
+Backtest,Vigie,2024-02-23,35948.21
+Backtest,Vigie,2024-03-01,36456.62
+Backtest,Vigie,2024-03-08,36870.34
+Backtest,Vigie,2024-03-15,36534.32
+Backtest,Vigie,2024-03-22,36815.56
+Backtest,Vigie,2024-03-29,36645.42
+Backtest,Vigie,2024-04-05,35891.03
+Backtest,Vigie,2024-04-12,35091.56
+Backtest,Vigie,2024-04-19,33758.88
+Backtest,Vigie,2024-04-26,35107.54
+Backtest,Vigie,2024-05-03,35944.94
+Backtest,Vigie,2024-05-10,36363.49
+Backtest,Vigie,2024-05-17,36815.03
+Backtest,Vigie,2024-05-24,37345.31
+Backtest,Vigie,2024-05-31,36805.83
+Backtest,Vigie,2024-06-07,37768.2
+Backtest,Vigie,2024-06-14,38660.61
+Backtest,Vigie,2024-06-21,38673.37
+Backtest,Vigie,2024-06-28,39231.1
+Backtest,Vigie,2024-07-05,40379.45
+Backtest,Vigie,2024-07-12,39565.92
+Backtest,Vigie,2024-07-19,39605.51
+Backtest,Vigie,2024-07-26,38611.49
+Backtest,Vigie,2024-08-02,38158.01
+Backtest,Vigie,2024-08-09,39553.17
+Backtest,Vigie,2024-08-16,39660.36
+Backtest,Vigie,2024-08-23,38886.42
+Backtest,Vigie,2024-08-30,38424.88
+Backtest,Vigie,2024-09-06,37406.07
+Backtest,Vigie,2024-09-13,38561.03
+Backtest,Vigie,2024-09-20,38197.06
+Backtest,Vigie,2024-09-27,38231.17
+Backtest,Vigie,2024-10-04,38692.83
+Backtest,Vigie,2024-10-11,39091.31
+Backtest,Vigie,2024-10-18,39135.42
+Backtest,Vigie,2024-10-25,39219.85
+Backtest,Vigie,2024-11-01,39286.76
+Backtest,Vigie,2024-11-08,39818.12
+Backtest,Vigie,2024-11-15,38879.8
+Backtest,Vigie,2024-11-22,38982.45
+Backtest,Vigie,2024-11-29,38654.77
+Backtest,Vigie,2024-12-06,39559.73
+Backtest,Vigie,2024-12-13,39967.18
+Backtest,Vigie,2024-12-20,40566.91
+Backtest,Vigie,2024-12-27,41126.74
+Backtest,Vigie,2025-01-03,41154.12
+Backtest,Vigie,2025-01-10,41181.55
+Backtest,Vigie,2025-01-17,42083.57
+Backtest,Vigie,2025-01-24,42728.37
+Backtest,Vigie,2025-01-31,41478.53
+Backtest,Vigie,2025-02-07,40976.27
+Backtest,Vigie,2025-02-14,42164.83
+Backtest,Vigie,2025-02-21,41301.45
+Backtest,Vigie,2025-02-28,39907.15
+Backtest,Vigie,2025-03-07,38316.46
+Backtest,Vigie,2025-03-14,36549.75
+Backtest,Vigie,2025-03-21,36708.69
+Backtest,Vigie,2025-03-28,36225.81
+Backtest,Vigie,2025-04-04,34801.08
+Backtest,Vigie,2025-04-11,34829.96
+Backtest,Vigie,2025-04-18,34853.21
+Backtest,Vigie,2025-04-25,36755.94
+Backtest,Vigie,2025-05-02,36786.51
+Backtest,Vigie,2025-05-09,36799.86
+Backtest,Vigie,2025-05-16,36823.65
+Backtest,Vigie,2025-05-23,36854.63
+Backtest,Vigie,2025-05-30,36691.76
+Backtest,Vigie,2025-06-06,36722.59
+Backtest,Vigie,2025-06-13,36636.7
+Backtest,Vigie,2025-06-20,36621.6
+Backtest,Vigie,2025-06-27,37793.83
+Backtest,Vigie,2025-07-04,38351.95
+Backtest,Vigie,2025-07-11,38287.49
+Backtest,Vigie,2025-07-18,38499.11
+Backtest,Vigie,2025-07-25,38531.46
+Backtest,Vigie,2025-08-01,37582.1
+Backtest,Vigie,2025-08-08,38982.07
+Backtest,Vigie,2025-08-15,39379.6
+Backtest,Vigie,2025-08-22,39016.48
+Backtest,Vigie,2025-08-29,38803.07
+Backtest,Vigie,2025-09-05,39195.84
+Backtest,Vigie,2025-09-12,39924.58
+Backtest,Vigie,2025-09-19,40275.42
+Backtest,Vigie,2025-09-26,40468.01
+Backtest,Vigie,2025-10-03,40933.19
+Backtest,Vigie,2025-10-10,40002.11
+Backtest,Vigie,2025-10-17,40986.74
+Backtest,Vigie,2025-10-24,42286.07
+Backtest,Vigie,2025-10-31,42586.82
+Backtest,Vigie,2025-11-07,41200.32
+Backtest,Vigie,2025-11-14,41107.49
+Backtest,Vigie,2025-11-21,40168.55
+Backtest,Vigie,2025-11-28,42149.37
+Backtest,Vigie,2025-12-05,42575.52
+Backtest,Vigie,2025-12-12,41754.7
+Backtest,Vigie,2025-12-19,42002.36
+Backtest,Vigie,2025-12-26,42090.17
+Backtest,Vigie,2026-01-02,41370.92
+Backtest,Vigie,2026-01-09,42290.19
+Backtest,Vigie,2026-01-16,41901.2
+Backtest,Vigie,2026-01-23,41880.88
+Backtest,Vigie,2026-01-30,41785.74
+Backtest,Vigie,2026-02-06,41006.32
+Backtest,Vigie,2026-02-13,40445.35
+Backtest,Vigie,2026-02-20,40903.05
+Backtest,Vigie,2026-02-27,40817.07
+Backtest,Vigie,2026-03-06,40298.65
+Backtest,Vigie,2026-03-13,39869.73
+Backtest,Vigie,2026-03-20,39080.57
+Backtest,Vigie,2026-03-27,37828.94
+Backtest,Vigie,2026-04-03,39321.57
+Backtest,Vigie,2026-04-10,41072.67
+Backtest,Vigie,2026-04-17,43617.34
+Backtest,Vigie,2026-04-24,43879.43
+Backtest,Vigie,2026-05-01,44134.59
+Backtest,Vigie,2026-05-08,44166.06
+Backtest,Vigie,2026-05-15,45058.04
+Backtest,Vigie,2026-05-22,45600.31
+Backtest,Vigie,2026-05-29,46917.41
+Backtest,Vigie,2026-06-05,44513.12
+Backtest,Vigie,2026-06-12,45261.61
+Backtest,Vigie,2026-06-19,46428.95
+Backtest,Vigie,2026-06-26,44462.3
+Backtest,Vigie,2026-07-03,44031.16
+Backtest,Vigie,2026-07-10,44049.8
+Backtest,Vigie,2026-07-17,43697.07
+Backtest,Faucon,2020-01-10,10194.4
+Backtest,Faucon,2020-01-17,10469.28
+Backtest,Faucon,2020-01-24,10432.46
+Backtest,Faucon,2020-01-31,10474.75
+Backtest,Faucon,2020-02-07,11002.59
+Backtest,Faucon,2020-02-14,11260.75
+Backtest,Faucon,2020-02-21,11264.15
+Backtest,Faucon,2020-02-28,10787.68
+Backtest,Faucon,2020-03-06,11585.0
+Backtest,Faucon,2020-03-13,11350.3
+Backtest,Faucon,2020-03-20,12262.59
+Backtest,Faucon,2020-03-27,13839.89
+Backtest,Faucon,2020-04-03,14663.78
+Backtest,Faucon,2020-04-10,15736.18
+Backtest,Faucon,2020-04-17,15736.68
+Backtest,Faucon,2020-04-24,15736.96
+Backtest,Faucon,2020-05-01,15737.25
+Backtest,Faucon,2020-05-08,15999.62
+Backtest,Faucon,2020-05-15,15894.12
+Backtest,Faucon,2020-05-22,16202.52
+Backtest,Faucon,2020-05-29,16442.82
+Backtest,Faucon,2020-06-05,16614.38
+Backtest,Faucon,2020-06-12,16614.9
+Backtest,Faucon,2020-06-19,17204.41
+Backtest,Faucon,2020-06-26,17104.86
+Backtest,Faucon,2020-07-03,17751.69
+Backtest,Faucon,2020-07-10,18305.75
+Backtest,Faucon,2020-07-17,18376.45
+Backtest,Faucon,2020-07-24,18096.64
+Backtest,Faucon,2020-07-31,18826.42
+Backtest,Faucon,2020-08-07,19229.52
+Backtest,Faucon,2020-08-14,19272.78
+Backtest,Faucon,2020-08-21,19947.25
+Backtest,Faucon,2020-08-28,20662.74
+Backtest,Faucon,2020-09-04,20396.96
+Backtest,Faucon,2020-09-11,19458.5
+Backtest,Faucon,2020-09-18,19194.52
+Backtest,Faucon,2020-09-25,20200.13
+Backtest,Faucon,2020-10-02,19705.81
+Backtest,Faucon,2020-10-09,20142.76
+Backtest,Faucon,2020-10-16,19967.99
+Backtest,Faucon,2020-10-23,19695.09
+Backtest,Faucon,2020-10-30,19115.55
+Backtest,Faucon,2020-11-06,19500.48
+Backtest,Faucon,2020-11-13,20126.13
+Backtest,Faucon,2020-11-20,20073.19
+Backtest,Faucon,2020-11-27,20666.25
+Backtest,Faucon,2020-12-04,20994.57
+Backtest,Faucon,2020-12-11,21008.84
+Backtest,Faucon,2020-12-18,21624.69
+Backtest,Faucon,2020-12-25,21476.09
+Backtest,Faucon,2021-01-01,21754.81
+Backtest,Faucon,2021-01-08,21571.85
+Backtest,Faucon,2021-01-15,21075.94
+Backtest,Faucon,2021-01-22,22001.8
+Backtest,Faucon,2021-01-29,21256.4
+Backtest,Faucon,2021-02-05,21817.44
+Backtest,Faucon,2021-02-12,22148.18
+Backtest,Faucon,2021-02-19,21784.19
+Backtest,Faucon,2021-02-26,20707.33
+Backtest,Faucon,2021-03-05,20659.48
+Backtest,Faucon,2021-03-12,21977.01
+Backtest,Faucon,2021-03-19,21728.73
+Backtest,Faucon,2021-03-26,21655.45
+Backtest,Faucon,2021-04-02,21852.28
+Backtest,Faucon,2021-04-09,21852.32
+Backtest,Faucon,2021-04-16,22107.87
+Backtest,Faucon,2021-04-23,22092.79
+Backtest,Faucon,2021-04-30,21964.94
+Backtest,Faucon,2021-05-07,21569.17
+Backtest,Faucon,2021-05-14,21619.81
+Backtest,Faucon,2021-05-21,21485.09
+Backtest,Faucon,2021-05-28,21886.56
+Backtest,Faucon,2021-06-04,21631.46
+Backtest,Faucon,2021-06-11,21920.51
+Backtest,Faucon,2021-06-18,22140.9
+Backtest,Faucon,2021-06-25,22442.73
+Backtest,Faucon,2021-07-02,22956.39
+Backtest,Faucon,2021-07-09,23008.9
+Backtest,Faucon,2021-07-16,22695.96
+Backtest,Faucon,2021-07-23,23361.33
+Backtest,Faucon,2021-07-30,23126.52
+Backtest,Faucon,2021-08-06,23357.57
+Backtest,Faucon,2021-08-13,23399.8
+Backtest,Faucon,2021-08-20,22964.36
+Backtest,Faucon,2021-08-27,23139.94
+Backtest,Faucon,2021-09-03,23469.67
+Backtest,Faucon,2021-09-10,23151.64
+Backtest,Faucon,2021-09-17,23147.17
+Backtest,Faucon,2021-09-24,23367.07
+Backtest,Faucon,2021-10-01,23196.65
+Backtest,Faucon,2021-10-08,23241.94
+Backtest,Faucon,2021-10-15,23600.56
+Backtest,Faucon,2021-10-22,24124.92
+Backtest,Faucon,2021-10-29,24365.41
+Backtest,Faucon,2021-11-05,24365.62
+Backtest,Faucon,2021-11-12,24687.48
+Backtest,Faucon,2021-11-19,25256.59
+Backtest,Faucon,2021-11-26,24421.84
+Backtest,Faucon,2021-12-03,24191.76
+Backtest,Faucon,2021-12-10,24855.57
+Backtest,Faucon,2021-12-17,24678.55
+Backtest,Faucon,2021-12-24,25230.04
+Backtest,Faucon,2021-12-31,24848.31
+Backtest,Faucon,2022-01-07,23740.06
+Backtest,Faucon,2022-01-14,23769.59
+Backtest,Faucon,2022-01-21,21983.34
+Backtest,Faucon,2022-01-28,22008.02
+Backtest,Faucon,2022-02-04,22230.82
+Backtest,Faucon,2022-02-11,22070.82
+Backtest,Faucon,2022-02-18,21709.59
+Backtest,Faucon,2022-02-25,21651.47
+Backtest,Faucon,2022-03-04,21762.48
+Backtest,Faucon,2022-03-11,21958.49
+Backtest,Faucon,2022-03-18,22213.87
+Backtest,Faucon,2022-03-25,23125.38
+Backtest,Faucon,2022-04-01,23149.97
+Backtest,Faucon,2022-04-08,23141.64
+Backtest,Faucon,2022-04-15,23509.16
+Backtest,Faucon,2022-04-22,22930.36
+Backtest,Faucon,2022-04-29,23096.74
+Backtest,Faucon,2022-05-06,23974.92
+Backtest,Faucon,2022-05-13,23396.72
+Backtest,Faucon,2022-05-20,23805.56
+Backtest,Faucon,2022-05-27,25234.65
+Backtest,Faucon,2022-06-03,25920.53
+Backtest,Faucon,2022-06-10,25418.32
+Backtest,Faucon,2022-06-17,25201.0
+Backtest,Faucon,2022-06-24,27115.27
+Backtest,Faucon,2022-07-01,26494.69
+Backtest,Faucon,2022-07-08,26939.15
+Backtest,Faucon,2022-07-15,27028.71
+Backtest,Faucon,2022-07-22,27373.92
+Backtest,Faucon,2022-07-29,26692.58
+Backtest,Faucon,2022-08-05,27333.88
+Backtest,Faucon,2022-08-12,27786.34
+Backtest,Faucon,2022-08-19,26915.64
+Backtest,Faucon,2022-08-26,25124.03
+Backtest,Faucon,2022-09-02,24101.97
+Backtest,Faucon,2022-09-09,24945.07
+Backtest,Faucon,2022-09-16,23614.65
+Backtest,Faucon,2022-09-23,22714.35
+Backtest,Faucon,2022-09-30,22787.99
+Backtest,Faucon,2022-10-07,23143.25
+Backtest,Faucon,2022-10-14,23124.9
+Backtest,Faucon,2022-10-21,24493.8
+Backtest,Faucon,2022-10-28,25791.51
+Backtest,Faucon,2022-11-04,24918.06
+Backtest,Faucon,2022-11-11,25111.52
+Backtest,Faucon,2022-11-18,25123.17
+Backtest,Faucon,2022-11-25,24917.57
+Backtest,Faucon,2022-12-02,24389.62
+Backtest,Faucon,2022-12-09,24121.92
+Backtest,Faucon,2022-12-16,23122.81
+Backtest,Faucon,2022-12-23,22882.27
+Backtest,Faucon,2022-12-30,22545.26
+Backtest,Faucon,2023-01-06,22492.74
+Backtest,Faucon,2023-01-13,22512.89
+Backtest,Faucon,2023-01-20,22529.01
+Backtest,Faucon,2023-01-27,22549.34
+Backtest,Faucon,2023-02-03,22569.64
+Backtest,Faucon,2023-02-10,22233.16
+Backtest,Faucon,2023-02-17,22329.39
+Backtest,Faucon,2023-02-24,21944.9
+Backtest,Faucon,2023-03-03,22195.13
+Backtest,Faucon,2023-03-10,21223.81
+Backtest,Faucon,2023-03-17,21604.87
+Backtest,Faucon,2023-03-24,21717.28
+Backtest,Faucon,2023-03-31,22374.49
+Backtest,Faucon,2023-04-07,22482.01
+Backtest,Faucon,2023-04-14,22657.58
+Backtest,Faucon,2023-04-21,22704.62
+Backtest,Faucon,2023-04-28,22506.88
+Backtest,Faucon,2023-05-05,22906.58
+Backtest,Faucon,2023-05-12,23046.61
+Backtest,Faucon,2023-05-19,23847.03
+Backtest,Faucon,2023-05-26,24080.44
+Backtest,Faucon,2023-06-02,24265.85
+Backtest,Faucon,2023-06-09,24653.06
+Backtest,Faucon,2023-06-16,24676.45
+Backtest,Faucon,2023-06-23,24688.93
+Backtest,Faucon,2023-06-30,25111.03
+Backtest,Faucon,2023-07-07,25072.34
+Backtest,Faucon,2023-07-14,25501.28
+Backtest,Faucon,2023-07-21,25095.51
+Backtest,Faucon,2023-07-28,25121.71
+Backtest,Faucon,2023-08-04,24577.23
+Backtest,Faucon,2023-08-11,24372.8
+Backtest,Faucon,2023-08-18,23827.65
+Backtest,Faucon,2023-08-25,24228.15
+Backtest,Faucon,2023-09-01,25118.4
+Backtest,Faucon,2023-09-08,24955.5
+Backtest,Faucon,2023-09-15,24828.38
+Backtest,Faucon,2023-09-22,24016.78
+Backtest,Faucon,2023-09-29,23929.7
+Backtest,Faucon,2023-10-06,23740.95
+Backtest,Faucon,2023-10-13,23770.91
+Backtest,Faucon,2023-10-20,23435.11
+Backtest,Faucon,2023-10-27,22818.22
+Backtest,Faucon,2023-11-03,24007.8
+Backtest,Faucon,2023-11-10,24575.57
+Backtest,Faucon,2023-11-17,25034.62
+Backtest,Faucon,2023-11-24,25055.48
+Backtest,Faucon,2023-12-01,25098.37
+Backtest,Faucon,2023-12-08,25621.57
+Backtest,Faucon,2023-12-15,26116.04
+Backtest,Faucon,2023-12-22,26438.69
+Backtest,Faucon,2023-12-29,26455.29
+Backtest,Faucon,2024-01-05,26359.83
+Backtest,Faucon,2024-01-12,26381.88
+Backtest,Faucon,2024-01-19,27298.44
+Backtest,Faucon,2024-01-26,27341.38
+Backtest,Faucon,2024-02-02,27622.77
+Backtest,Faucon,2024-02-09,27672.81
+Backtest,Faucon,2024-02-16,27603.96
+Backtest,Faucon,2024-02-23,28093.39
+Backtest,Faucon,2024-03-01,28496.41
+Backtest,Faucon,2024-03-08,28819.79
+Backtest,Faucon,2024-03-15,28557.14
+Backtest,Faucon,2024-03-22,28776.97
+Backtest,Faucon,2024-03-29,28643.98
+Backtest,Faucon,2024-04-05,28054.31
+Backtest,Faucon,2024-04-12,27429.4
+Backtest,Faucon,2024-04-19,26714.45
+Backtest,Faucon,2024-04-26,27781.69
+Backtest,Faucon,2024-05-03,28444.35
+Backtest,Faucon,2024-05-10,28775.56
+Backtest,Faucon,2024-05-17,29132.88
+Backtest,Faucon,2024-05-24,29552.51
+Backtest,Faucon,2024-05-31,29125.6
+Backtest,Faucon,2024-06-07,29887.16
+Backtest,Faucon,2024-06-14,30804.25
+Backtest,Faucon,2024-06-21,31201.2
+Backtest,Faucon,2024-06-28,30916.15
+Backtest,Faucon,2024-07-05,31821.1
+Backtest,Faucon,2024-07-12,31194.11
+Backtest,Faucon,2024-07-19,31226.27
+Backtest,Faucon,2024-07-26,29987.51
+Backtest,Faucon,2024-08-02,30056.46
+Backtest,Faucon,2024-08-09,29866.58
+Backtest,Faucon,2024-08-16,29947.52
+Backtest,Faucon,2024-08-23,29525.51
+Backtest,Faucon,2024-08-30,28825.54
+Backtest,Faucon,2024-09-06,28061.25
+Backtest,Faucon,2024-09-13,29052.62
+Backtest,Faucon,2024-09-20,28804.14
+Backtest,Faucon,2024-09-27,29185.02
+Backtest,Faucon,2024-10-04,29597.22
+Backtest,Faucon,2024-10-11,29902.02
+Backtest,Faucon,2024-10-18,29775.2
+Backtest,Faucon,2024-10-25,29810.24
+Backtest,Faucon,2024-11-01,29128.4
+Backtest,Faucon,2024-11-08,29522.36
+Backtest,Faucon,2024-11-15,29548.18
+Backtest,Faucon,2024-11-22,29632.12
+Backtest,Faucon,2024-11-29,29406.66
+Backtest,Faucon,2024-12-06,30461.03
+Backtest,Faucon,2024-12-13,30985.62
+Backtest,Faucon,2024-12-20,31450.58
+Backtest,Faucon,2024-12-27,31715.93
+Backtest,Faucon,2025-01-03,32249.25
+Backtest,Faucon,2025-01-10,31674.47
+Backtest,Faucon,2025-01-17,32569.78
+Backtest,Faucon,2025-01-24,33267.09
+Backtest,Faucon,2025-01-31,32287.35
+Backtest,Faucon,2025-02-07,32307.28
+Backtest,Faucon,2025-02-14,33117.06
+Backtest,Faucon,2025-02-21,32445.43
+Backtest,Faucon,2025-02-28,31350.11
+Backtest,Faucon,2025-03-07,30100.5
+Backtest,Faucon,2025-03-14,28712.62
+Backtest,Faucon,2025-03-21,28342.62
+Backtest,Faucon,2025-03-28,28580.31
+Backtest,Faucon,2025-04-04,27456.27
+Backtest,Faucon,2025-04-11,27479.06
+Backtest,Faucon,2025-04-18,27497.4
+Backtest,Faucon,2025-04-25,28271.7
+Backtest,Faucon,2025-05-02,28295.21
+Backtest,Faucon,2025-05-09,28305.49
+Backtest,Faucon,2025-05-16,28323.78
+Backtest,Faucon,2025-05-23,28347.61
+Backtest,Faucon,2025-05-30,28222.33
+Backtest,Faucon,2025-06-06,28307.36
+Backtest,Faucon,2025-06-13,27866.99
+Backtest,Faucon,2025-06-20,27861.0
+Backtest,Faucon,2025-06-27,28752.81
+Backtest,Faucon,2025-07-04,29177.42
+Backtest,Faucon,2025-07-11,29128.38
+Backtest,Faucon,2025-07-18,29258.83
+Backtest,Faucon,2025-07-25,29277.56
+Backtest,Faucon,2025-08-01,28556.2
+Backtest,Faucon,2025-08-08,29619.95
+Backtest,Faucon,2025-08-15,29760.04
+Backtest,Faucon,2025-08-22,29491.52
+Backtest,Faucon,2025-08-29,29387.73
+Backtest,Faucon,2025-09-05,29685.2
+Backtest,Faucon,2025-09-12,30237.12
+Backtest,Faucon,2025-09-19,30502.83
+Backtest,Faucon,2025-09-26,30648.68
+Backtest,Faucon,2025-10-03,31000.99
+Backtest,Faucon,2025-10-10,30334.5
+Backtest,Faucon,2025-10-17,30409.92
+Backtest,Faucon,2025-10-24,31373.95
+Backtest,Faucon,2025-10-31,31471.33
+Backtest,Faucon,2025-11-07,30446.72
+Backtest,Faucon,2025-11-14,31007.1
+Backtest,Faucon,2025-11-21,31029.44
+Backtest,Faucon,2025-11-28,32559.58
+Backtest,Faucon,2025-12-05,32782.18
+Backtest,Faucon,2025-12-12,32143.72
+Backtest,Faucon,2025-12-19,32334.38
+Backtest,Faucon,2025-12-26,32557.94
+Backtest,Faucon,2026-01-02,32001.58
+Backtest,Faucon,2026-01-09,32712.66
+Backtest,Faucon,2026-01-16,32411.77
+Backtest,Faucon,2026-01-23,32508.53
+Backtest,Faucon,2026-01-30,32441.14
+Backtest,Faucon,2026-02-06,31597.43
+Backtest,Faucon,2026-02-13,31805.43
+Backtest,Faucon,2026-02-20,32165.35
+Backtest,Faucon,2026-02-27,32097.74
+Backtest,Faucon,2026-03-06,31690.06
+Backtest,Faucon,2026-03-13,31352.77
+Backtest,Faucon,2026-03-20,30732.18
+Backtest,Faucon,2026-03-27,29747.93
+Backtest,Faucon,2026-04-03,30921.71
+Backtest,Faucon,2026-04-10,31381.81
+Backtest,Faucon,2026-04-17,32125.73
+Backtest,Faucon,2026-04-24,32410.18
+Backtest,Faucon,2026-05-01,32909.61
+Backtest,Faucon,2026-05-08,33961.29
+Backtest,Faucon,2026-05-15,34034.84
+Backtest,Faucon,2026-05-22,34597.87
+Backtest,Faucon,2026-05-29,35597.18
+Backtest,Faucon,2026-06-05,33772.99
+Backtest,Faucon,2026-06-12,34564.15
+Backtest,Faucon,2026-06-19,35462.47
+Backtest,Faucon,2026-06-26,33960.35
+Backtest,Faucon,2026-07-03,34206.4
+Backtest,Faucon,2026-07-10,34220.87
+Backtest,Faucon,2026-07-17,33946.86
+Backtest,Sentinelle,2020-01-10,10194.4
+Backtest,Sentinelle,2020-01-17,10429.85
+Backtest,Sentinelle,2020-01-24,10393.17
+Backtest,Sentinelle,2020-01-31,10222.68
+Backtest,Sentinelle,2020-02-07,10688.35
+Backtest,Sentinelle,2020-02-14,10941.3
+Backtest,Sentinelle,2020-02-21,10740.19
+Backtest,Sentinelle,2020-02-28,9620.47
+Backtest,Sentinelle,2020-03-06,9698.36
+Backtest,Sentinelle,2020-03-13,8636.2
+Backtest,Sentinelle,2020-03-20,8636.39
+Backtest,Sentinelle,2020-03-27,8636.3
+Backtest,Sentinelle,2020-04-03,8636.34
+Backtest,Sentinelle,2020-04-10,8644.13
+Backtest,Sentinelle,2020-04-17,9267.25
+Backtest,Sentinelle,2020-04-24,9219.18
+Backtest,Sentinelle,2020-05-01,9147.39
+Backtest,Sentinelle,2020-05-08,9674.28
+Backtest,Sentinelle,2020-05-15,9603.24
+Backtest,Sentinelle,2020-05-22,9877.46
+Backtest,Sentinelle,2020-05-29,10025.97
+Backtest,Sentinelle,2020-06-05,10308.06
+Backtest,Sentinelle,2020-06-12,10139.55
+Backtest,Sentinelle,2020-06-19,10501.38
+Backtest,Sentinelle,2020-06-26,10334.26
+Backtest,Sentinelle,2020-07-03,10851.04
+Backtest,Sentinelle,2020-07-10,11369.82
+Backtest,Sentinelle,2020-07-17,11169.3
+Backtest,Sentinelle,2020-07-24,10999.23
+Backtest,Sentinelle,2020-07-31,11442.8
+Backtest,Sentinelle,2020-08-07,11687.8
+Backtest,Sentinelle,2020-08-14,11714.1
+Backtest,Sentinelle,2020-08-21,12124.04
+Backtest,Sentinelle,2020-08-28,12586.43
+Backtest,Sentinelle,2020-09-04,12194.31
+Backtest,Sentinelle,2020-09-11,11633.25
+Backtest,Sentinelle,2020-09-18,11475.43
+Backtest,Sentinelle,2020-09-25,11700.12
+Backtest,Sentinelle,2020-10-02,11809.83
+Backtest,Sentinelle,2020-10-09,12303.14
+Backtest,Sentinelle,2020-10-16,12435.67
+Backtest,Sentinelle,2020-10-23,12268.22
+Backtest,Sentinelle,2020-10-30,11597.11
+Backtest,Sentinelle,2020-11-06,12686.63
+Backtest,Sentinelle,2020-11-13,12525.56
+Backtest,Sentinelle,2020-11-20,12492.62
+Backtest,Sentinelle,2020-11-27,12861.7
+Backtest,Sentinelle,2020-12-04,13145.28
+Backtest,Sentinelle,2020-12-11,12984.67
+Backtest,Sentinelle,2020-12-18,13365.3
+Backtest,Sentinelle,2020-12-25,13336.8
+Backtest,Sentinelle,2021-01-01,13522.79
+Backtest,Sentinelle,2021-01-08,13750.39
+Backtest,Sentinelle,2021-01-15,13434.29
+Backtest,Sentinelle,2021-01-22,14024.45
+Backtest,Sentinelle,2021-01-29,13561.72
+Backtest,Sentinelle,2021-02-05,14273.71
+Backtest,Sentinelle,2021-02-12,14487.48
+Backtest,Sentinelle,2021-02-19,14249.39
+Backtest,Sentinelle,2021-02-26,13545.0
+Backtest,Sentinelle,2021-03-05,13292.2
+Backtest,Sentinelle,2021-03-12,13574.22
+Backtest,Sentinelle,2021-03-19,13500.46
+Backtest,Sentinelle,2021-03-26,13618.11
+Backtest,Sentinelle,2021-04-02,13985.76
+Backtest,Sentinelle,2021-04-09,14526.68
+Backtest,Sentinelle,2021-04-16,14733.22
+Backtest,Sentinelle,2021-04-23,14627.8
+Backtest,Sentinelle,2021-04-30,14543.15
+Backtest,Sentinelle,2021-05-07,14395.07
+Backtest,Sentinelle,2021-05-14,14052.49
+Backtest,Sentinelle,2021-05-21,14072.03
+Backtest,Sentinelle,2021-05-28,14360.32
+Backtest,Sentinelle,2021-06-04,14448.73
+Backtest,Sentinelle,2021-06-11,14687.46
+Backtest,Sentinelle,2021-06-18,14741.27
+Backtest,Sentinelle,2021-06-25,15051.42
+Backtest,Sentinelle,2021-07-02,15452.7
+Backtest,Sentinelle,2021-07-09,15556.01
+Backtest,Sentinelle,2021-07-16,15404.17
+Backtest,Sentinelle,2021-07-23,15855.77
+Backtest,Sentinelle,2021-07-30,15696.4
+Backtest,Sentinelle,2021-08-06,15853.22
+Backtest,Sentinelle,2021-08-13,15881.89
+Backtest,Sentinelle,2021-08-20,15835.61
+Backtest,Sentinelle,2021-08-27,16192.74
+Backtest,Sentinelle,2021-09-03,16423.48
+Backtest,Sentinelle,2021-09-10,16200.93
+Backtest,Sentinelle,2021-09-17,16088.37
+Backtest,Sentinelle,2021-09-24,16084.39
+Backtest,Sentinelle,2021-10-01,15520.1
+Backtest,Sentinelle,2021-10-08,15550.4
+Backtest,Sentinelle,2021-10-15,15892.63
+Backtest,Sentinelle,2021-10-22,16111.03
+Backtest,Sentinelle,2021-10-29,16630.82
+Backtest,Sentinelle,2021-11-05,17164.78
+Backtest,Sentinelle,2021-11-12,16997.44
+Backtest,Sentinelle,2021-11-19,17389.28
+Backtest,Sentinelle,2021-11-26,16814.55
+Backtest,Sentinelle,2021-12-03,16485.57
+Backtest,Sentinelle,2021-12-10,17136.03
+Backtest,Sentinelle,2021-12-17,16579.4
+Backtest,Sentinelle,2021-12-24,17111.09
+Backtest,Sentinelle,2021-12-31,17123.55
+Backtest,Sentinelle,2022-01-07,16359.82
+Backtest,Sentinelle,2022-01-14,16380.18
+Backtest,Sentinelle,2022-01-21,15574.37
+Backtest,Sentinelle,2022-01-28,15574.9
+Backtest,Sentinelle,2022-02-04,14912.25
+Backtest,Sentinelle,2022-02-11,14559.03
+Backtest,Sentinelle,2022-02-18,14560.08
+Backtest,Sentinelle,2022-02-25,14560.82
+Backtest,Sentinelle,2022-03-04,14561.72
+Backtest,Sentinelle,2022-03-11,14562.7
+Backtest,Sentinelle,2022-03-18,14563.85
+Backtest,Sentinelle,2022-03-25,14565.19
+Backtest,Sentinelle,2022-04-01,14400.22
+Backtest,Sentinelle,2022-04-08,14073.95
+Backtest,Sentinelle,2022-04-15,14075.53
+Backtest,Sentinelle,2022-04-22,14077.72
+Backtest,Sentinelle,2022-04-29,14079.96
+Backtest,Sentinelle,2022-05-06,14082.25
+Backtest,Sentinelle,2022-05-13,14084.65
+Backtest,Sentinelle,2022-05-20,14087.42
+Backtest,Sentinelle,2022-05-27,14090.27
+Backtest,Sentinelle,2022-06-03,14092.65
+Backtest,Sentinelle,2022-06-10,14096.0
+Backtest,Sentinelle,2022-06-17,14100.32
+Backtest,Sentinelle,2022-06-24,14103.73
+Backtest,Sentinelle,2022-07-01,14108.36
+Backtest,Sentinelle,2022-07-08,14112.24
+Backtest,Sentinelle,2022-07-15,14118.12
+Backtest,Sentinelle,2022-07-22,14124.67
+Backtest,Sentinelle,2022-07-29,14131.35
+Backtest,Sentinelle,2022-08-05,14137.99
+Backtest,Sentinelle,2022-08-12,14144.98
+Backtest,Sentinelle,2022-08-19,14152.14
+Backtest,Sentinelle,2022-08-26,14159.65
+Backtest,Sentinelle,2022-09-02,14167.6
+Backtest,Sentinelle,2022-09-09,14174.1
+Backtest,Sentinelle,2022-09-16,14182.73
+Backtest,Sentinelle,2022-09-23,14191.55
+Backtest,Sentinelle,2022-09-30,14200.54
+Backtest,Sentinelle,2022-10-07,14209.69
+Backtest,Sentinelle,2022-10-14,14219.3
+Backtest,Sentinelle,2022-10-21,14229.98
+Backtest,Sentinelle,2022-10-28,14241.07
+Backtest,Sentinelle,2022-11-04,14252.4
+Backtest,Sentinelle,2022-11-11,14263.84
+Backtest,Sentinelle,2022-11-18,14275.45
+Backtest,Sentinelle,2022-11-25,14284.88
+Backtest,Sentinelle,2022-12-02,14296.82
+Backtest,Sentinelle,2022-12-09,14308.69
+Backtest,Sentinelle,2022-12-16,14320.63
+Backtest,Sentinelle,2022-12-23,14332.55
+Backtest,Sentinelle,2022-12-30,14342.23
+Backtest,Sentinelle,2023-01-06,14352.14
+Backtest,Sentinelle,2023-01-13,14365.0
+Backtest,Sentinelle,2023-01-20,14375.29
+Backtest,Sentinelle,2023-01-27,14520.21
+Backtest,Sentinelle,2023-02-03,14767.45
+Backtest,Sentinelle,2023-02-10,14452.16
+Backtest,Sentinelle,2023-02-17,14514.72
+Backtest,Sentinelle,2023-02-24,14058.39
+Backtest,Sentinelle,2023-03-03,14435.59
+Backtest,Sentinelle,2023-03-10,13894.7
+Backtest,Sentinelle,2023-03-17,14587.09
+Backtest,Sentinelle,2023-03-24,14875.07
+Backtest,Sentinelle,2023-03-31,15357.77
+Backtest,Sentinelle,2023-04-07,15219.42
+Backtest,Sentinelle,2023-04-14,15239.13
+Backtest,Sentinelle,2023-04-21,15147.38
+Backtest,Sentinelle,2023-04-28,15433.09
+Backtest,Sentinelle,2023-05-05,15448.4
+Backtest,Sentinelle,2023-05-12,15542.83
+Backtest,Sentinelle,2023-05-19,16082.64
+Backtest,Sentinelle,2023-05-26,16659.28
+Backtest,Sentinelle,2023-06-02,16948.49
+Backtest,Sentinelle,2023-06-09,16927.2
+Backtest,Sentinelle,2023-06-16,17574.49
+Backtest,Sentinelle,2023-06-23,17350.27
+Backtest,Sentinelle,2023-06-30,17685.51
+Backtest,Sentinelle,2023-07-07,17519.64
+Backtest,Sentinelle,2023-07-14,18135.7
+Backtest,Sentinelle,2023-07-21,17972.66
+Backtest,Sentinelle,2023-07-28,18351.63
+Backtest,Sentinelle,2023-08-04,17797.02
+Backtest,Sentinelle,2023-08-11,17509.42
+Backtest,Sentinelle,2023-08-18,17121.16
+Backtest,Sentinelle,2023-08-25,17408.94
+Backtest,Sentinelle,2023-09-01,18048.62
+Backtest,Sentinelle,2023-09-08,17803.21
+Backtest,Sentinelle,2023-09-15,17712.53
+Backtest,Sentinelle,2023-09-22,17128.46
+Backtest,Sentinelle,2023-09-29,17144.93
+Backtest,Sentinelle,2023-10-06,17445.53
+Backtest,Sentinelle,2023-10-13,17471.02
+Backtest,Sentinelle,2023-10-20,16965.08
+Backtest,Sentinelle,2023-10-27,16521.81
+Backtest,Sentinelle,2023-11-03,17592.63
+Backtest,Sentinelle,2023-11-10,18093.2
+Backtest,Sentinelle,2023-11-17,18453.06
+Backtest,Sentinelle,2023-11-24,18620.86
+Backtest,Sentinelle,2023-12-01,18639.0
+Backtest,Sentinelle,2023-12-08,18740.5
+Backtest,Sentinelle,2023-12-15,19368.21
+Backtest,Sentinelle,2023-12-22,19547.58
+Backtest,Sentinelle,2023-12-29,19604.13
+Backtest,Sentinelle,2024-01-05,18998.33
+Backtest,Sentinelle,2024-01-12,19612.27
+Backtest,Sentinelle,2024-01-19,20172.78
+Backtest,Sentinelle,2024-01-26,20297.46
+Backtest,Sentinelle,2024-02-02,20555.79
+Backtest,Sentinelle,2024-02-09,20928.26
+Backtest,Sentinelle,2024-02-16,20606.18
+Backtest,Sentinelle,2024-02-23,20899.36
+Backtest,Sentinelle,2024-03-01,21324.98
+Backtest,Sentinelle,2024-03-08,20993.55
+Backtest,Sentinelle,2024-03-15,20748.64
+Backtest,Sentinelle,2024-03-22,21367.54
+Backtest,Sentinelle,2024-03-29,21268.79
+Backtest,Sentinelle,2024-04-05,21098.42
+Backtest,Sentinelle,2024-04-12,20976.12
+Backtest,Sentinelle,2024-04-19,19850.8
+Backtest,Sentinelle,2024-04-26,20643.84
+Backtest,Sentinelle,2024-05-03,20844.82
+Backtest,Sentinelle,2024-05-10,21159.84
+Backtest,Sentinelle,2024-05-17,21608.47
+Backtest,Sentinelle,2024-05-24,21913.87
+Backtest,Sentinelle,2024-05-31,21597.31
+Backtest,Sentinelle,2024-06-07,22138.27
+Backtest,Sentinelle,2024-06-14,22905.91
+Backtest,Sentinelle,2024-06-21,22953.25
+Backtest,Sentinelle,2024-06-28,22932.79
+Backtest,Sentinelle,2024-07-05,23758.97
+Backtest,Sentinelle,2024-07-12,23688.5
+Backtest,Sentinelle,2024-07-19,22746.08
+Backtest,Sentinelle,2024-07-26,22164.73
+Backtest,Sentinelle,2024-08-02,21485.69
+Backtest,Sentinelle,2024-08-09,21569.87
+Backtest,Sentinelle,2024-08-16,22729.65
+Backtest,Sentinelle,2024-08-23,22977.06
+Backtest,Sentinelle,2024-08-30,22806.69
+Backtest,Sentinelle,2024-09-06,21462.93
+Backtest,Sentinelle,2024-09-13,22736.72
+Backtest,Sentinelle,2024-09-20,23059.34
+Backtest,Sentinelle,2024-09-27,23312.32
+Backtest,Sentinelle,2024-10-04,23343.08
+Backtest,Sentinelle,2024-10-11,23619.16
+Backtest,Sentinelle,2024-10-18,23679.82
+Backtest,Sentinelle,2024-10-25,23712.42
+Backtest,Sentinelle,2024-11-01,23340.89
+Backtest,Sentinelle,2024-11-08,24603.92
+Backtest,Sentinelle,2024-11-15,23761.49
+Backtest,Sentinelle,2024-11-22,24206.68
+Backtest,Sentinelle,2024-11-29,24386.27
+Backtest,Sentinelle,2024-12-06,25192.39
+Backtest,Sentinelle,2024-12-13,25376.47
+Backtest,Sentinelle,2024-12-20,24804.29
+Backtest,Sentinelle,2024-12-27,25018.52
+Backtest,Sentinelle,2025-01-03,24847.41
+Backtest,Sentinelle,2025-01-10,24289.81
+Backtest,Sentinelle,2025-01-17,24981.4
+Backtest,Sentinelle,2025-01-24,25369.2
+Backtest,Sentinelle,2025-01-31,25024.38
+Backtest,Sentinelle,2025-02-07,25039.83
+Backtest,Sentinelle,2025-02-14,25766.13
+Backtest,Sentinelle,2025-02-21,25182.87
+Backtest,Sentinelle,2025-02-28,24332.72
+Backtest,Sentinelle,2025-03-07,23362.82
+Backtest,Sentinelle,2025-03-14,23382.26
+Backtest,Sentinelle,2025-03-21,23401.7
+Backtest,Sentinelle,2025-03-28,23421.14
+Backtest,Sentinelle,2025-04-04,23440.63
+Backtest,Sentinelle,2025-04-11,23460.09
+Backtest,Sentinelle,2025-04-18,23475.75
+Backtest,Sentinelle,2025-04-25,23495.35
+Backtest,Sentinelle,2025-05-02,23514.89
+Backtest,Sentinelle,2025-05-09,23534.54
+Backtest,Sentinelle,2025-05-16,24165.14
+Backtest,Sentinelle,2025-05-23,23587.42
+Backtest,Sentinelle,2025-05-30,24067.08
+Backtest,Sentinelle,2025-06-06,24541.64
+Backtest,Sentinelle,2025-06-13,24394.18
+Backtest,Sentinelle,2025-06-20,24388.94
+Backtest,Sentinelle,2025-06-27,25412.71
+Backtest,Sentinelle,2025-07-04,25787.99
+Backtest,Sentinelle,2025-07-11,25690.59
+Backtest,Sentinelle,2025-07-18,26011.85
+Backtest,Sentinelle,2025-07-25,26245.04
+Backtest,Sentinelle,2025-08-01,25671.09
+Backtest,Sentinelle,2025-08-08,26627.37
+Backtest,Sentinelle,2025-08-15,26741.05
+Backtest,Sentinelle,2025-08-22,26499.77
+Backtest,Sentinelle,2025-08-29,26406.5
+Backtest,Sentinelle,2025-09-05,26673.8
+Backtest,Sentinelle,2025-09-12,27169.72
+Backtest,Sentinelle,2025-09-19,27772.0
+Backtest,Sentinelle,2025-09-26,27633.97
+Backtest,Sentinelle,2025-10-03,27951.62
+Backtest,Sentinelle,2025-10-10,27315.82
+Backtest,Sentinelle,2025-10-17,27988.19
+Backtest,Sentinelle,2025-10-24,28597.41
+Backtest,Sentinelle,2025-10-31,29161.24
+Backtest,Sentinelle,2025-11-07,28260.95
+Backtest,Sentinelle,2025-11-14,28202.79
+Backtest,Sentinelle,2025-11-21,27335.93
+Backtest,Sentinelle,2025-11-28,28683.94
+Backtest,Sentinelle,2025-12-05,28973.95
+Backtest,Sentinelle,2025-12-12,28415.36
+Backtest,Sentinelle,2025-12-19,28583.9
+Backtest,Sentinelle,2025-12-26,28920.2
+Backtest,Sentinelle,2026-01-02,28426.0
+Backtest,Sentinelle,2026-01-09,29057.64
+Backtest,Sentinelle,2026-01-16,28790.36
+Backtest,Sentinelle,2026-01-23,28876.31
+Backtest,Sentinelle,2026-01-30,28816.45
+Backtest,Sentinelle,2026-02-06,28278.94
+Backtest,Sentinelle,2026-02-13,27892.09
+Backtest,Sentinelle,2026-02-20,28207.73
+Backtest,Sentinelle,2026-02-27,28148.43
+Backtest,Sentinelle,2026-03-06,27790.91
+Backtest,Sentinelle,2026-03-13,27495.12
+Backtest,Sentinelle,2026-03-20,26950.9
+Backtest,Sentinelle,2026-03-27,26964.86
+Backtest,Sentinelle,2026-04-03,26980.28
+Backtest,Sentinelle,2026-04-10,27217.53
+Backtest,Sentinelle,2026-04-17,28903.8
+Backtest,Sentinelle,2026-04-24,29587.85
+Backtest,Sentinelle,2026-05-01,30028.57
+Backtest,Sentinelle,2026-05-08,31680.74
+Backtest,Sentinelle,2026-05-15,31561.77
+Backtest,Sentinelle,2026-05-22,31948.03
+Backtest,Sentinelle,2026-05-29,32870.81
+Backtest,Sentinelle,2026-06-05,31380.15
+Backtest,Sentinelle,2026-06-12,32115.25
+Backtest,Sentinelle,2026-06-19,32949.92
+Backtest,Sentinelle,2026-06-26,31554.23
+Backtest,Sentinelle,2026-07-03,31782.85
+Backtest,Sentinelle,2026-07-10,32320.23
+Backtest,Sentinelle,2026-07-17,32061.43
+Backtest,Garder l'indice,2020-01-10,10194.4
+Backtest,Garder l'indice,2020-01-17,10429.85
+Backtest,Garder l'indice,2020-01-24,10393.17
+Backtest,Garder l'indice,2020-01-31,10222.68
+Backtest,Garder l'indice,2020-02-07,10688.35
+Backtest,Garder l'indice,2020-02-14,10941.3
+Backtest,Garder l'indice,2020-02-21,10740.19
+Backtest,Garder l'indice,2020-02-28,9620.47
+Backtest,Garder l'indice,2020-03-06,9698.36
+Backtest,Garder l'indice,2020-03-13,9090.02
+Backtest,Garder l'indice,2020-03-20,7951.99
+Backtest,Garder l'indice,2020-03-27,8627.41
+Backtest,Garder l'indice,2020-04-03,8558.9
+Backtest,Garder l'indice,2020-04-10,9366.6
+Backtest,Garder l'indice,2020-04-17,10041.8
+Backtest,Garder l'indice,2020-04-24,9989.71
+Backtest,Garder l'indice,2020-05-01,9911.92
+Backtest,Garder l'indice,2020-05-08,10482.85
+Backtest,Garder l'indice,2020-05-15,10405.87
+Backtest,Garder l'indice,2020-05-22,10703.01
+Backtest,Garder l'indice,2020-05-29,10863.93
+Backtest,Garder l'indice,2020-06-05,11169.6
+Backtest,Garder l'indice,2020-06-12,10987.0
+Backtest,Garder l'indice,2020-06-19,11379.08
+Backtest,Garder l'indice,2020-06-26,11197.99
+Backtest,Garder l'indice,2020-07-03,11757.96
+Backtest,Garder l'indice,2020-07-10,12320.1
+Backtest,Garder l'indice,2020-07-17,12102.83
+Backtest,Garder l'indice,2020-07-24,11918.54
+Backtest,Garder l'indice,2020-07-31,12399.18
+Backtest,Garder l'indice,2020-08-07,12664.66
+Backtest,Garder l'indice,2020-08-14,12693.15
+Backtest,Garder l'indice,2020-08-21,13137.36
+Backtest,Garder l'indice,2020-08-28,13638.39
+Backtest,Garder l'indice,2020-09-04,13213.5
+Backtest,Garder l'indice,2020-09-11,12605.55
+Backtest,Garder l'indice,2020-09-18,12434.54
+Backtest,Garder l'indice,2020-09-25,12678.01
+Backtest,Garder l'indice,2020-10-02,12796.88
+Backtest,Garder l'indice,2020-10-09,13331.42
+Backtest,Garder l'indice,2020-10-16,13475.04
+Backtest,Garder l'indice,2020-10-23,13293.59
+Backtest,Garder l'indice,2020-10-30,12566.38
+Backtest,Garder l'indice,2020-11-06,13746.97
+Backtest,Garder l'indice,2020-11-13,13572.44
+Backtest,Garder l'indice,2020-11-20,13536.74
+Backtest,Garder l'indice,2020-11-27,13936.68
+Backtest,Garder l'indice,2020-12-04,14243.95
+Backtest,Garder l'indice,2020-12-11,14069.92
+Backtest,Garder l'indice,2020-12-18,14482.37
+Backtest,Garder l'indice,2020-12-25,14451.48
+Backtest,Garder l'indice,2021-01-01,14653.02
+Backtest,Garder l'indice,2021-01-08,14899.64
+Backtest,Garder l'indice,2021-01-15,14557.12
+Backtest,Garder l'indice,2021-01-22,15196.61
+Backtest,Garder l'indice,2021-01-29,14695.2
+Backtest,Garder l'indice,2021-02-05,15466.69
+Backtest,Garder l'indice,2021-02-12,15698.33
+Backtest,Garder l'indice,2021-02-19,15440.34
+Backtest,Garder l'indice,2021-02-26,14677.08
+Backtest,Garder l'indice,2021-03-05,14403.16
+Backtest,Garder l'indice,2021-03-12,14708.74
+Backtest,Garder l'indice,2021-03-19,14628.81
+Backtest,Garder l'indice,2021-03-26,14756.3
+Backtest,Garder l'indice,2021-04-02,15154.67
+Backtest,Garder l'indice,2021-04-09,15740.81
+Backtest,Garder l'indice,2021-04-16,15964.61
+Backtest,Garder l'indice,2021-04-23,15850.38
+Backtest,Garder l'indice,2021-04-30,15758.66
+Backtest,Garder l'indice,2021-05-07,15598.2
+Backtest,Garder l'indice,2021-05-14,15226.98
+Backtest,Garder l'indice,2021-05-21,15248.15
+Backtest,Garder l'indice,2021-05-28,15560.55
+Backtest,Garder l'indice,2021-06-04,15656.34
+Backtest,Garder l'indice,2021-06-11,15915.03
+Backtest,Garder l'indice,2021-06-18,15973.33
+Backtest,Garder l'indice,2021-06-25,16309.41
+Backtest,Garder l'indice,2021-07-02,16744.22
+Backtest,Garder l'indice,2021-07-09,16856.16
+Backtest,Garder l'indice,2021-07-16,16691.64
+Backtest,Garder l'indice,2021-07-23,17180.98
+Backtest,Garder l'indice,2021-07-30,17008.3
+Backtest,Garder l'indice,2021-08-06,17178.22
+Backtest,Garder l'indice,2021-08-13,17209.28
+Backtest,Garder l'indice,2021-08-20,17159.13
+Backtest,Garder l'indice,2021-08-27,17546.12
+Backtest,Garder l'indice,2021-09-03,17796.14
+Backtest,Garder l'indice,2021-09-10,17554.99
+Backtest,Garder l'indice,2021-09-17,17433.02
+Backtest,Garder l'indice,2021-09-24,17428.71
+Backtest,Garder l'indice,2021-10-01,16817.26
+Backtest,Garder l'indice,2021-10-08,16850.09
+Backtest,Garder l'indice,2021-10-15,17220.92
+Backtest,Garder l'indice,2021-10-22,17457.58
+Backtest,Garder l'indice,2021-10-29,18020.81
+Backtest,Garder l'indice,2021-11-05,18599.4
+Backtest,Garder l'indice,2021-11-12,18418.07
+Backtest,Garder l'indice,2021-11-19,18842.66
+Backtest,Garder l'indice,2021-11-26,18219.9
+Backtest,Garder l'indice,2021-12-03,17863.42
+Backtest,Garder l'indice,2021-12-10,18568.25
+Backtest,Garder l'indice,2021-12-17,17965.09
+Backtest,Garder l'indice,2021-12-24,18541.22
+Backtest,Garder l'indice,2021-12-31,18554.72
+Backtest,Garder l'indice,2022-01-07,17727.16
+Backtest,Garder l'indice,2022-01-14,17749.22
+Backtest,Garder l'indice,2022-01-21,16415.39
+Backtest,Garder l'indice,2022-01-28,16433.82
+Backtest,Garder l'indice,2022-02-04,16706.39
+Backtest,Garder l'indice,2022-02-11,16205.56
+Backtest,Garder l'indice,2022-02-18,15927.81
+Backtest,Garder l'indice,2022-02-25,16132.02
+Backtest,Garder l'indice,2022-03-04,15732.59
+Backtest,Garder l'indice,2022-03-11,15123.19
+Backtest,Garder l'indice,2022-03-18,16394.56
+Backtest,Garder l'indice,2022-03-25,16774.56
+Backtest,Garder l'indice,2022-04-01,16896.09
+Backtest,Garder l'indice,2022-04-08,16289.03
+Backtest,Garder l'indice,2022-04-15,15795.55
+Backtest,Garder l'indice,2022-04-22,15185.77
+Backtest,Garder l'indice,2022-04-29,14614.95
+Backtest,Garder l'indice,2022-05-06,14431.6
+Backtest,Garder l'indice,2022-05-13,14083.56
+Backtest,Garder l'indice,2022-05-20,13456.22
+Backtest,Garder l'indice,2022-05-27,14417.83
+Backtest,Garder l'indice,2022-06-03,14266.18
+Backtest,Garder l'indice,2022-06-10,13453.04
+Backtest,Garder l'indice,2022-06-17,12808.6
+Backtest,Garder l'indice,2022-06-24,13763.45
+Backtest,Garder l'indice,2022-07-01,13172.06
+Backtest,Garder l'indice,2022-07-08,13786.01
+Backtest,Garder l'indice,2022-07-15,13624.49
+Backtest,Garder l'indice,2022-07-22,14093.87
+Backtest,Garder l'indice,2022-07-29,14720.88
+Backtest,Garder l'indice,2022-08-05,15016.16
+Backtest,Garder l'indice,2022-08-12,15423.39
+Backtest,Garder l'indice,2022-08-19,15056.2
+Backtest,Garder l'indice,2022-08-26,14331.14
+Backtest,Garder l'indice,2022-09-02,13755.03
+Backtest,Garder l'indice,2022-09-09,14311.95
+Backtest,Garder l'indice,2022-09-16,13485.51
+Backtest,Garder l'indice,2022-09-23,12860.04
+Backtest,Garder l'indice,2022-09-30,12473.46
+Backtest,Garder l'indice,2022-10-07,12551.06
+Backtest,Garder l'indice,2022-10-14,12156.08
+Backtest,Garder l'indice,2022-10-21,12859.01
+Backtest,Garder l'indice,2022-10-28,13127.18
+Backtest,Garder l'indice,2022-11-04,12343.64
+Backtest,Garder l'indice,2022-11-11,13435.06
+Backtest,Garder l'indice,2022-11-18,13275.9
+Backtest,Garder l'indice,2022-11-25,13365.73
+Backtest,Garder l'indice,2022-12-02,13636.58
+Backtest,Garder l'indice,2022-12-09,13146.65
+Backtest,Garder l'indice,2022-12-16,12783.28
+Backtest,Garder l'indice,2022-12-23,12489.64
+Backtest,Garder l'indice,2022-12-30,12437.7
+Backtest,Garder l'indice,2023-01-06,12552.06
+Backtest,Garder l'indice,2023-01-13,13121.81
+Backtest,Garder l'indice,2023-01-20,13209.98
+Backtest,Garder l'indice,2023-01-27,13832.52
+Backtest,Garder l'indice,2023-02-03,14294.98
+Backtest,Garder l'indice,2023-02-10,13989.78
+Backtest,Garder l'indice,2023-02-17,14050.33
+Backtest,Garder l'indice,2023-02-24,13608.6
+Backtest,Garder l'indice,2023-03-03,13973.74
+Backtest,Garder l'indice,2023-03-10,13450.15
+Backtest,Garder l'indice,2023-03-17,14234.17
+Backtest,Garder l'indice,2023-03-24,14515.19
+Backtest,Garder l'indice,2023-03-31,14986.22
+Backtest,Garder l'indice,2023-04-07,14851.21
+Backtest,Garder l'indice,2023-04-14,14870.44
+Backtest,Garder l'indice,2023-04-21,14780.91
+Backtest,Garder l'indice,2023-04-28,15059.71
+Backtest,Garder l'indice,2023-05-05,15074.65
+Backtest,Garder l'indice,2023-05-12,15166.79
+Backtest,Garder l'indice,2023-05-19,15693.54
+Backtest,Garder l'indice,2023-05-26,16256.23
+Backtest,Garder l'indice,2023-06-02,16538.45
+Backtest,Garder l'indice,2023-06-09,16517.67
+Backtest,Garder l'indice,2023-06-16,17149.3
+Backtest,Garder l'indice,2023-06-23,16930.51
+Backtest,Garder l'indice,2023-06-30,17257.64
+Backtest,Garder l'indice,2023-07-07,17095.78
+Backtest,Garder l'indice,2023-07-14,17696.93
+Backtest,Garder l'indice,2023-07-21,17537.84
+Backtest,Garder l'indice,2023-07-28,17907.64
+Backtest,Garder l'indice,2023-08-04,17366.45
+Backtest,Garder l'indice,2023-08-11,17085.8
+Backtest,Garder l'indice,2023-08-18,16706.94
+Backtest,Garder l'indice,2023-08-25,16987.75
+Backtest,Garder l'indice,2023-09-01,17611.96
+Backtest,Garder l'indice,2023-09-08,17372.49
+Backtest,Garder l'indice,2023-09-15,17284.0
+Backtest,Garder l'indice,2023-09-22,16714.06
+Backtest,Garder l'indice,2023-09-29,16730.14
+Backtest,Garder l'indice,2023-10-06,17023.46
+Backtest,Garder l'indice,2023-10-13,17048.34
+Backtest,Garder l'indice,2023-10-20,16554.64
+Backtest,Garder l'indice,2023-10-27,16122.09
+Backtest,Garder l'indice,2023-11-03,17167.0
+Backtest,Garder l'indice,2023-11-10,17655.46
+Backtest,Garder l'indice,2023-11-17,18006.62
+Backtest,Garder l'indice,2023-11-24,18170.36
+Backtest,Garder l'indice,2023-12-01,18188.06
+Backtest,Garder l'indice,2023-12-08,18287.1
+Backtest,Garder l'indice,2023-12-15,18899.63
+Backtest,Garder l'indice,2023-12-22,19074.66
+Backtest,Garder l'indice,2023-12-29,19129.83
+Backtest,Garder l'indice,2024-01-05,18538.69
+Backtest,Garder l'indice,2024-01-12,19137.78
+Backtest,Garder l'indice,2024-01-19,19684.73
+Backtest,Garder l'indice,2024-01-26,19806.4
+Backtest,Garder l'indice,2024-02-02,20058.48
+Backtest,Garder l'indice,2024-02-09,20421.93
+Backtest,Garder l'indice,2024-02-16,20107.65
+Backtest,Garder l'indice,2024-02-23,20393.73
+Backtest,Garder l'indice,2024-03-01,20809.05
+Backtest,Garder l'indice,2024-03-08,20485.64
+Backtest,Garder l'indice,2024-03-15,20246.66
+Backtest,Garder l'indice,2024-03-22,20850.58
+Backtest,Garder l'indice,2024-03-29,20754.23
+Backtest,Garder l'indice,2024-04-05,20587.98
+Backtest,Garder l'indice,2024-04-12,20468.63
+Backtest,Garder l'indice,2024-04-19,19370.54
+Backtest,Garder l'indice,2024-04-26,20144.39
+Backtest,Garder l'indice,2024-05-03,20340.51
+Backtest,Garder l'indice,2024-05-10,20647.91
+Backtest,Garder l'indice,2024-05-17,21085.69
+Backtest,Garder l'indice,2024-05-24,21383.7
+Backtest,Garder l'indice,2024-05-31,21074.8
+Backtest,Garder l'indice,2024-06-07,21602.67
+Backtest,Garder l'indice,2024-06-14,22351.73
+Backtest,Garder l'indice,2024-06-21,22397.93
+Backtest,Garder l'indice,2024-06-28,22377.96
+Backtest,Garder l'indice,2024-07-05,23184.16
+Backtest,Garder l'indice,2024-07-12,23115.4
+Backtest,Garder l'indice,2024-07-19,22195.77
+Backtest,Garder l'indice,2024-07-26,21628.49
+Backtest,Garder l'indice,2024-08-02,20965.88
+Backtest,Garder l'indice,2024-08-09,21048.02
+Backtest,Garder l'indice,2024-08-16,22179.74
+Backtest,Garder l'indice,2024-08-23,22421.17
+Backtest,Garder l'indice,2024-08-30,22254.91
+Backtest,Garder l'indice,2024-09-06,20943.66
+Backtest,Garder l'indice,2024-09-13,22186.64
+Backtest,Garder l'indice,2024-09-20,22501.46
+Backtest,Garder l'indice,2024-09-27,22748.32
+Backtest,Garder l'indice,2024-10-04,22778.33
+Backtest,Garder l'indice,2024-10-11,23047.73
+Backtest,Garder l'indice,2024-10-18,23106.92
+Backtest,Garder l'indice,2024-10-25,23138.74
+Backtest,Garder l'indice,2024-11-01,22776.19
+Backtest,Garder l'indice,2024-11-08,24008.67
+Backtest,Garder l'indice,2024-11-15,23186.61
+Backtest,Garder l'indice,2024-11-22,23621.03
+Backtest,Garder l'indice,2024-11-29,23796.28
+Backtest,Garder l'indice,2024-12-06,24582.89
+Backtest,Garder l'indice,2024-12-13,24762.53
+Backtest,Garder l'indice,2024-12-20,24204.18
+Backtest,Garder l'indice,2024-12-27,24413.23
+Backtest,Garder l'indice,2025-01-03,24246.26
+Backtest,Garder l'indice,2025-01-10,23702.15
+Backtest,Garder l'indice,2025-01-17,24377.01
+Backtest,Garder l'indice,2025-01-24,24755.43
+Backtest,Garder l'indice,2025-01-31,24418.95
+Backtest,Garder l'indice,2025-02-07,24434.03
+Backtest,Garder l'indice,2025-02-14,25142.76
+Backtest,Garder l'indice,2025-02-21,24573.61
+Backtest,Garder l'indice,2025-02-28,23744.02
+Backtest,Garder l'indice,2025-03-07,22967.46
+Backtest,Garder l'indice,2025-03-14,22402.71
+Backtest,Garder l'indice,2025-03-21,22458.8
+Backtest,Garder l'indice,2025-03-28,21921.52
+Backtest,Garder l'indice,2025-04-04,19779.89
+Backtest,Garder l'indice,2025-04-11,21249.2
+Backtest,Garder l'indice,2025-04-18,20758.09
+Backtest,Garder l'indice,2025-04-25,22093.38
+Backtest,Garder l'indice,2025-05-02,22855.18
+Backtest,Garder l'indice,2025-05-09,22808.38
+Backtest,Garder l'indice,2025-05-16,24361.98
+Backtest,Garder l'indice,2025-05-23,23779.55
+Backtest,Garder l'indice,2025-05-30,24263.12
+Backtest,Garder l'indice,2025-06-06,24741.54
+Backtest,Garder l'indice,2025-06-13,24592.89
+Backtest,Garder l'indice,2025-06-20,24587.6
+Backtest,Garder l'indice,2025-06-27,25619.71
+Backtest,Garder l'indice,2025-07-04,25998.05
+Backtest,Garder l'indice,2025-07-11,25899.85
+Backtest,Garder l'indice,2025-07-18,26223.73
+Backtest,Garder l'indice,2025-07-25,26458.82
+Backtest,Garder l'indice,2025-08-01,25880.2
+Backtest,Garder l'indice,2025-08-08,26844.26
+Backtest,Garder l'indice,2025-08-15,26958.86
+Backtest,Garder l'indice,2025-08-22,26715.62
+Backtest,Garder l'indice,2025-08-29,26621.6
+Backtest,Garder l'indice,2025-09-05,26891.07
+Backtest,Garder l'indice,2025-09-12,27391.03
+Backtest,Garder l'indice,2025-09-19,27998.22
+Backtest,Garder l'indice,2025-09-26,27859.06
+Backtest,Garder l'indice,2025-10-03,28179.3
+Backtest,Garder l'indice,2025-10-10,27538.32
+Backtest,Garder l'indice,2025-10-17,28216.17
+Backtest,Garder l'indice,2025-10-24,28830.35
+Backtest,Garder l'indice,2025-10-31,29398.78
+Backtest,Garder l'indice,2025-11-07,28491.15
+Backtest,Garder l'indice,2025-11-14,28432.51
+Backtest,Garder l'indice,2025-11-21,27558.59
+Backtest,Garder l'indice,2025-11-28,28917.58
+Backtest,Garder l'indice,2025-12-05,29209.96
+Backtest,Garder l'indice,2025-12-12,28646.81
+Backtest,Garder l'indice,2025-12-19,28816.73
+Backtest,Garder l'indice,2025-12-26,29155.77
+Backtest,Garder l'indice,2026-01-02,28657.55
+Backtest,Garder l'indice,2026-01-09,29294.33
+Backtest,Garder l'indice,2026-01-16,29024.87
+Backtest,Garder l'indice,2026-01-23,29111.52
+Backtest,Garder l'indice,2026-01-30,29051.17
+Backtest,Garder l'indice,2026-02-06,28509.29
+Backtest,Garder l'indice,2026-02-13,28119.28
+Backtest,Garder l'indice,2026-02-20,28437.49
+Backtest,Garder l'indice,2026-02-27,28377.71
+Backtest,Garder l'indice,2026-03-06,28017.28
+Backtest,Garder l'indice,2026-03-13,27719.08
+Backtest,Garder l'indice,2026-03-20,27170.42
+Backtest,Garder l'indice,2026-03-27,26300.24
+Backtest,Garder l'indice,2026-04-03,27337.98
+Backtest,Garder l'indice,2026-04-10,28555.42
+Backtest,Garder l'indice,2026-04-17,30324.57
+Backtest,Garder l'indice,2026-04-24,31042.25
+Backtest,Garder l'indice,2026-05-01,31504.62
+Backtest,Garder l'indice,2026-05-08,33238.02
+Backtest,Garder l'indice,2026-05-15,33113.19
+Backtest,Garder l'indice,2026-05-22,33518.44
+Backtest,Garder l'indice,2026-05-29,34486.57
+Backtest,Garder l'indice,2026-06-05,32922.64
+Backtest,Garder l'indice,2026-06-12,33693.88
+Backtest,Garder l'indice,2026-06-19,34569.58
+Backtest,Garder l'indice,2026-06-26,33105.28
+Backtest,Garder l'indice,2026-07-03,33345.14
+Backtest,Garder l'indice,2026-07-10,33908.94
+Backtest,Garder l'indice,2026-07-17,33637.42
+Modèle figé,Vigie,2026-08-07,10326.56
+Modèle figé,Vigie,2026-08-14,10439.08
+Modèle figé,Vigie,2026-08-21,10373.51
+Modèle figé,Vigie,2026-08-28,10417.6
+Modèle figé,Vigie,2026-09-04,10456.79
+Modèle figé,Vigie,2026-09-11,10394.6
+Modèle figé,Vigie,2026-09-18,10492.19
+Modèle figé,Vigie,2026-09-25,10880.4
+Modèle figé,Vigie,2026-10-02,10889.13
+Modèle figé,Vigie,2026-10-09,10949.7
+Modèle figé,Vigie,2026-10-16,10348.52
+Modèle figé,Vigie,2026-10-23,10470.17
+Modèle figé,Vigie,2026-10-30,10263.11
+Modèle figé,Vigie,2026-11-06,9758.77
+Modèle figé,Vigie,2026-11-13,9769.03
+Modèle figé,Vigie,2026-11-20,8945.55
+Modèle figé,Vigie,2026-11-27,9309.36
+Modèle figé,Garder l'indice,2026-08-07,10326.56
+Modèle figé,Garder l'indice,2026-08-14,10439.08
+Modèle figé,Garder l'indice,2026-08-21,10182.92
+Modèle figé,Garder l'indice,2026-08-28,10226.2
+Modèle figé,Garder l'indice,2026-09-04,10264.67
+Modèle figé,Garder l'indice,2026-09-11,10203.62
+Modèle figé,Garder l'indice,2026-09-18,10299.42
+Modèle figé,Garder l'indice,2026-09-25,10634.33
+Modèle figé,Garder l'indice,2026-10-02,10703.75
+Modèle figé,Garder l'indice,2026-10-09,10729.88
+Modèle figé,Garder l'indice,2026-10-16,10140.77
+Modèle figé,Garder l'indice,2026-10-23,10060.86
+Modèle figé,Garder l'indice,2026-10-30,9861.89
+Modèle figé,Garder l'indice,2026-11-06,9377.26
+Modèle figé,Garder l'indice,2026-11-13,9708.63
+Modèle figé,Garder l'indice,2026-11-20,8695.94
+Modèle figé,Garder l'indice,2026-11-27,9049.6
