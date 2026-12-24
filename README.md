@@ -5,7 +5,7 @@
   produit par `python -m research.run_all`.
 -->
 
-# QuantLab — un laboratoire de recherche quantitative sur le NASDAQ-100
+# QuantLab — un laboratoire de recherche quantitative : NASDAQ-100 et trente cryptomonnaies
 
 > **La question.** Peut-on prévoir le rendement de demain du NASDAQ-100 avec
 > des indicateurs techniques et un modèle d'apprentissage automatique ? Et si
@@ -13,9 +13,13 @@
 >
 > Ce dépôt répond en neuf étapes, du pile-ou-face au mouvement brownien, de
 > l'arbre de probabilités au Sharpe dégonflé. **Chaque chiffre et chaque
-> figure de cette page sont produits par le code du dépôt** (`research/`),
+> figure des §1 à §10 sont produits par le code du dépôt** (`research/`),
 > avec une graine fixe et des données identifiées par leur empreinte SHA-256.
-> Aucun chiffre n'est saisi à la main : le README lui-même est généré.
+>
+> Un **second programme** ([§11](#11-second-programme--trente-cryptomonnaies)) reprend la question
+> sur le Bitcoin puis sur **trente cryptomonnaies**, avec un protocole scellé d'avance. Il est
+> raconté en [quinze chapitres](docs/laboratoire/README.md), avec le code des méthodes et des
+> [notes de lecture](docs/livre/README.md) sur le livre qui a servi de point de départ.
 
 ![Python](https://img.shields.io/badge/Python-3.12.10-2a78d6)
 ![XGBoost](https://img.shields.io/badge/XGBoost-3.3.0-eb6834)
@@ -35,6 +39,9 @@
 | 5 | Le modèle V2 bat-il le Buy & Hold sur le hold-out ? | Sharpe net **1,22** contre **0,75** ; IC 95 % de l'écart [−0,24 ; +1,19] | [§7](#7-le-moteur-xgboost-en-walk-forward), [§8](#8-inférence--le-résultat-est-il-réel-) |
 | 6 | Après le gel du modèle, sur des données jamais vues ? | 81 séances : V2 **−6,9 %**, Buy & Hold **−9,5 %** — non concluant par construction | [§9](#9-le-seul-vrai-hors-échantillon--après-le-gel) |
 | 7 | Quelle taille de position ? | Kelly/Merton π\* = **1,26**, mais son IC 95 % va de −0,13 à 2,66 | [§10](#10-dimensionner--martingale-kelly-et-merton) |
+
+| 8 | Les cryptos gagnantes continuent-elles de gagner ? | Non : IC −0,015, net **−7,64** points de base par jour après frais | [§11](#11-second-programme--trente-cryptomonnaies) |
+| 9 | Trente cryptos, combien de paris ? | **1,6** si l'on parie sur le marché, 8 à 21 si on les compare entre elles | [§11](#11-second-programme--trente-cryptomonnaies) |
 
 **Conclusion honnête.** Le marché est presque une martingale pour la
 direction et franchement prévisible pour la volatilité. Le modèle XGBoost
@@ -84,9 +91,10 @@ trades simulés par `python -m research.build_trades`.
 8. [Inférence : le résultat est-il réel ?](#8-inférence--le-résultat-est-il-réel-)
 9. [Le seul vrai hors-échantillon : après le gel](#9-le-seul-vrai-hors-échantillon--après-le-gel)
 10. [Dimensionner : martingale, Kelly et Merton](#10-dimensionner--martingale-kelly-et-merton)
-11. [Limites](#11-limites)
-12. [Conclusions et suite](#12-conclusions-et-suite)
-13. [Architecture du dépôt](#13-architecture-du-dépôt) · [Références](#références)
+11. [Second programme : trente cryptomonnaies](#11-second-programme--trente-cryptomonnaies) · [les quinze chapitres](docs/laboratoire/README.md)
+12. [Limites](#12-limites)
+13. [Conclusions et suite](#13-conclusions-et-suite)
+14. [Architecture du dépôt](#14-architecture-du-dépôt) · [Références](#références) · [Notes sur le livre](docs/livre/README.md)
 
 ---
 
@@ -99,7 +107,8 @@ pip install -r requirements.txt
 python src/data/download_nasdaq100.py               # instantané ^NDX (voir empreinte ci-dessous)
 python -m research.run_all                          # 17 figures + results.json (~quelques minutes)
 python -m research.build_readme                     # réinjecte les chiffres dans ce README
-python -m pytest                                    # tests des formules du laboratoire
+python -m research.crypto.figures                   # figures 18 à 24, sans donnée à télécharger
+python -m pytest                                    # tests des formules et des documents
 ```
 
 | Élément | Valeur |
@@ -351,7 +360,7 @@ ne peut prévoir la direction.
 ## 6. Les indicateurs portent-ils de l'information ?
 
 Le moteur de QuantLab utilise 18 indicateurs techniques (RSI, MACD, ATR,
-volatilités, momentum, régimes…, détaillés au §13). Avant tout modèle, on
+volatilités, momentum, régimes…, détaillés au §14). Avant tout modèle, on
 mesure leur **coefficient d'information** : la corrélation de rang de
 Spearman entre l'indicateur au jour $t$ et le rendement $t \to t+1$.
 
@@ -514,7 +523,7 @@ la volatilité du §4-5 — une chaîne de Markov à forte mémoire — que
 l'arbre exploite, avec des indicateurs (`Vol_Regime_Pctile`, `ATR_Expansion`)
 qui la mesurent. Cette lecture est une **hypothèse**, formulée après avoir vu
 le hold-out : elle doit être testée sur des données neuves, avec une règle
-écrite à l'avance (§12).
+écrite à l'avance (§13).
 
 ---
 
@@ -621,13 +630,109 @@ CARA à un an (§7.6, $\pi^* = (\mu-r)/(a\sigma^2)$).
 
 ---
 
-## 11. Limites
+## 11. Second programme : trente cryptomonnaies
+
+Un seul indice, déjà regardé cent fois, ne pouvait plus rien prouver. Le second programme repart de
+données neuves et d'une règle simple : **écrire le verdict avant de voir le résultat**. Chaque point
+ci-dessous a son chapitre détaillé dans [`docs/laboratoire/`](docs/laboratoire/README.md).
+
+### Le protocole
+
+| Étape | Ce qu'elle empêche | Chapitre |
+|---|---|---|
+| Nommer celui qui paie | chercher des motifs sans cause | [1](docs/laboratoire/01-methode.md) |
+| Choisir données et univers avant de télécharger | garder la série qui arrange | [2](docs/laboratoire/02-donnees.md), [3](docs/laboratoire/03-trente-cryptos.md) |
+| Fermer la partie récente des données | régler le modèle sur l'examen | [1](docs/laboratoire/01-methode.md) |
+| Abîmer le futur et vérifier que rien ne bouge | lire l'avenir sans le savoir | [4](docs/laboratoire/04-causalite.md) |
+| Sceller le protocole par une empreinte SHA-256 | déplacer les buts | [1](docs/laboratoire/01-methode.md) |
+| Compter tous les essais | la découverte par chance | [1](docs/laboratoire/01-methode.md), [5](docs/laboratoire/05-statistiques.md) |
+| Calculer d'avance si la question a une réponse | des mois de travail pour rien | [7](docs/laboratoire/07-decidabilite.md) |
+| Lancer le test sur des marchés vides | un test qui crie toujours au loup | [11](docs/laboratoire/11-mondes-inventes.md) |
+
+### Les trente actifs
+
+Les trente paires contre USDT au plus fort volume médian **avant** le 1ᵉʳ janvier 2020, disparues
+comprises. Jusqu'à 1 429 rendements quotidiens par paire, et 28 paires utilisables dans
+la période de test.
+
+<details>
+<summary>La liste complète</summary>
+
+`BTCUSDT`, `ETHUSDT`, `BNBUSDT`, `XRPUSDT`, `EOSUSDT`, `LTCUSDT`, `TRXUSDT`, `LINKUSDT`, `VETUSDT`, `ADAUSDT`, `MATICUSDT`, `BTTUSDT`, `ETCUSDT`, `ATOMUSDT`, `XLMUSDT`, `FETUSDT`, `ONTUSDT`, `IOSTUSDT`, `NEOUSDT`, `XMRUSDT`, `XTZUSDT`, `BATUSDT`, `WINUSDT`, `ALGOUSDT`, `QTUMUSDT`, `ZECUSDT`, `DASHUSDT`, `IOTAUSDT`, `ONEUSDT`, `ERDUSDT`
+
+</details>
+
+Leur corrélation moyenne est de **0,62** : un seul facteur explique 64 % des mouvements. Une
+fois la moyenne du jour retirée, elle tombe à −0,03.
+
+![Largeur effective](docs/figures/20_largeur_effective.png)
+
+### Prévoir ne suffit pas : il faut payer les frais et sortir du bruit
+
+Pour un signal qui achète ou vend un seul actif, la corrélation minimale rentable est
+
+$$
+\rho^\star = \frac{2\,c\,q}{\kappa\,\sigma},
+$$
+
+avec $c$ les frais par côté, $q$ la fréquence des changements de sens, $\sigma$ la volatilité et
+$\kappa \approx 0{,}80$. Pour le Bitcoin, $\rho^\star \approx$ 0,040. Et pour **voir** un effet
+sur $N$ jours avec $B$ paris indépendants, il doit dépasser $2{,}49/\sqrt{N B}$ :
+
+```python
+# research/crypto/detection.py
+def requis(seuil: float, n_jours: int, largeur: float = 1.0, n_tests: int = 1) -> float:
+    """Pour prouver la rentabilité, il faut dépasser le seuil ET le bruit de mesure."""
+    return seuil + plancher(n_jours, largeur, n_tests)
+```
+
+Ce calcul n'utilise aucun rendement futur, donc ne consomme aucun essai. Il trie les idées :
+
+![Carte de décidabilité](docs/figures/22_carte_decidabilite.png)
+
+### Le test du momentum
+
+Chaque jour, acheter les cryptos qui ont le plus monté sur 21 jours et vendre les autres, 1 $ de
+chaque côté. Une seule exécution, sur 546 jours.
+
+![Résultat du momentum](docs/figures/21_momentum_transversal.png)
+
+| Mesure | Valeur |
+|---|---:|
+| Corrélation moyenne prévision / réalité (IC) | −0,0154 |
+| Intervalle à 95 % | [−0,0385 ; +0,0076] |
+| IC minimal pour payer les frais | 0,0189 |
+| Gain brut, frais, net (points de base par jour) | +1,75 ; −9,39 ; **−7,64** |
+| Sharpe net, perte maximale | −0,90 ; −51 % |
+
+Même la borne haute de l'intervalle est sous le seuil : sur cette période, la rentabilité est
+**exclue**, pas seulement non démontrée.
+
+### Ce que sont devenues les hypothèses
+
+| Hypothèse | Marché | Issue |
+|---|---|---|
+| XGBoost prédit le sens du lendemain (protocole écrit d'avance) | NASDAQ-100 | **rejetée** : AUC 0,497, 72 % des tirages au hasard font mieux |
+| Le momentum annuel annonce le mois suivant | NASDAQ-100 | **rejetée** : p = 0,74 après correction du chevauchement |
+| Des arbres battent une droite | Bitcoin | **rejetée** : la droite se trompe moins |
+| Les gagnantes de 21 jours continuent | 28 cryptos | **rejetée** |
+| Les cryptos calmes, ou peu liquides, font mieux | 28 cryptos | **arrêtées avant test** : la procédure se trompe trop sur des marchés vides |
+| Le retournement à court terme | 28 cryptos | **écarté** : jusqu'à 145 % de frais par an |
+| Le portage des perpétuels dépasse son coupon | 28 contrats | **indécidable** : 1 055 jours valent 19 observations |
+
+Le [chapitre 14](docs/laboratoire/14-erreurs.md) raconte les erreurs commises en route. La liste ne
+contient que des travaux terminés et publiables ; les règles suivies par le carnet papier restent
+privées.
+
+---
+
+## 12. Limites
 
 Ce que ce laboratoire **ne** démontre **pas**, et pourquoi :
 
-1. **Un seul actif, une seule histoire.** Toutes les conclusions portent sur
-   ^NDX 2000-2026. La largeur effective est d'un pari par jour, très
-   autocorrélé ; aucune généralisation à d'autres marchés n'est testée.
+1. **Peu d'actifs, peu d'histoire.** Les §1 à §10 ne portent que sur ^NDX
+   2000-2026, soit un pari par jour, très autocorrélé. Le §11 ajoute trente
+   cryptos, mais sur quatre ans seulement et une seule place de marché.
 2. **Hold-out contaminé.** Le hold-out 2020-2026 a été observé pendant la
    conception de V2 (features ajoutées, objectif de profit factor vérifié) ;
    ses chiffres sont des **bornes optimistes**. Le test post-gel est propre
@@ -650,13 +755,16 @@ Ce que ce laboratoire **ne** démontre **pas**, et pourquoi :
    clôture/exécution réelle et l'impact de marché ne sont pas modélisés.
 7. **Données de fournisseur.** Yahoo Finance, non redistribué ; un
    rechargement peut différer (révisions). L'empreinte SHA-256 permet de le détecter.
-8. **Seuils descriptifs.** Les terciles de volatilité des §5 et §8 sont
+8. **Second programme non rejouable ici.** Les mesures du §11 viennent d'un
+   dépôt privé. Les méthodes sont publiées et testées, les données brutes et
+   les protocoles scellés ne le sont pas.
+9. **Seuils descriptifs.** Les terciles de volatilité des §5 et §8 sont
    calculés sur l'échantillon entier : ce sont des descriptions, pas des règles
    de trading exploitables en temps réel.
 
 ---
 
-## 12. Conclusions et suite
+## 13. Conclusions et suite
 
 | Affirmation | Statut | Preuve |
 |---|---|---|
@@ -666,6 +774,8 @@ Ce que ce laboratoire **ne** démontre **pas**, et pourquoi :
 | Le ratio SL/TP 1:2 ne crée pas d'avantage | **démontré** | §10 : théorème d'arrêt, vérifié par Monte-Carlo dans les tests |
 | Le timing de V2 vaut mieux qu'un timing aléatoire | **soutenu** | §8 : p = 0,002, mais sur un hold-out déjà regardé |
 | V2 bat le Buy & Hold en rendement ajusté du risque | **non démontré** | §8 : IC du ΔSharpe contient 0 ; §9 : 81 séances non concluantes |
+| Le momentum à 21 jours est rentable sur 28 cryptos | **exclu** sur la période testée | §11 : borne haute de l'IC sous le seuil des frais |
+| Un seul actif quotidien suffit à prouver un petit effet | **réfuté** | §11 : 25 ans nécessaires pour un ratio d'information de 0,5 |
 | L'avantage vient du timing de volatilité | **hypothèse** | §8 : formulée *a posteriori*, à tester |
 
 **La démarche, en une phrase.** Partir de l'hypothèse la plus sévère (la
@@ -689,7 +799,7 @@ qu'elle utilisera) :
 
 ---
 
-## 13. Architecture du dépôt
+## 14. Architecture du dépôt
 
 ```
 QuantLab/
@@ -701,6 +811,8 @@ QuantLab/
 │   │   ├── data.py                instantanés, SHA-256, rafraîchissement explicite
 │   │   └── style.py               un seul style graphique pour les 17 figures
 │   ├── chapitres/c1…c9_*.py       un module par section du récit, chacun `run(ctx) -> dict`
+│   ├── crypto/                    second programme : onze outils courts, figures 18 à 24, chiffres.json
+│   ├── livre/decision.py          exercices : Bellman, exécution d'un ordre, équivalent certain
 │   ├── run_all.py                 exécute tout → docs/figures/ + research/results/results.json
 │   ├── build_readme.py            gabarit + results.json → README.md (échoue si un chiffre manque)
 │   └── README.template.md
@@ -712,9 +824,12 @@ QuantLab/
 │   └── daily_signal_xtb.py               signal quotidien ^NDX (rapport console, ordre passé à la main)
 ├── notebooks/                     notebooks historiques 01, 11, 12 et scripts de ré-entraînement
 ├── docs/
-│   ├── figures/                   les 17 figures de ce README (générées)
+│   ├── laboratoire/               le second programme en quinze chapitres
+│   ├── livre/                     notes personnelles sur Rao & Jelvis (2023)
+│   ├── figures/                   24 figures générées
 │   └── AUDIT_QUANTLAB_2026.md     audit du moteur (2026-08)
 ├── tests/test_research_lab.py     chaque formule du README testée (moments du GBM, Kelly, VR, Markov…)
+├── tests/test_crypto.py           formules du second programme, extraits de code et liens des documents
 └── archive_legacy_2026-08/        connecteurs MT5 / Alpaca / Twelve Data retirés du flux
 ```
 

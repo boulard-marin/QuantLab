@@ -17,6 +17,7 @@ from research.lab import data
 TEMPLATE = data.ROOT / "research" / "README.template.md"
 OUT = data.ROOT / "README.md"
 RESULTS = data.ROOT / "research" / "results" / "results.json"
+CRYPTO = data.ROOT / "research" / "crypto" / "chiffres.json"      # second programme : {{crypto/...}}
 PATTERN = re.compile(r"\{\{([^}|]+)(?:\|([^}]*))?\}\}")
 
 
@@ -53,6 +54,7 @@ def render(template: str, results: dict) -> str:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     results = json.loads(RESULTS.read_text(encoding="utf-8"))
+    results["crypto"] = json.loads(CRYPTO.read_text(encoding="utf-8"))
     out = render(TEMPLATE.read_text(encoding="utf-8"), results)
     OUT.write_text(out, encoding="utf-8")
     print(f"README généré : {OUT} ({len(out.splitlines())} lignes)")
