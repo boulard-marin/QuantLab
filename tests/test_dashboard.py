@@ -27,7 +27,8 @@ def test_empreinte_csp(balise, regle):
 
 
 def test_aucun_appel_exterieur():
-    assert set(re.findall(r"https?://[^\s\"'<]+", PAGE)) == {"http://www.w3.org/2000/svg"}
+    assert set(re.findall(r"https?://[^\s\"'<]+", PAGE)) == {
+        "http://www.w3.org/2000/svg", "https://github.com/boulard-marin/QuantLab"}
     for interdit in ("fetch(", "XMLHttpRequest", "WebSocket", "eval(", "innerHTML", "<form",
                      "<iframe", "<link", "src=", "localStorage", "document.cookie"):
         assert interdit not in PAGE

@@ -2,50 +2,61 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '@@SCRIPT_HASH@@'; style-src '@@STYLE_HASH@@'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '@@SCRIPT_HASH@@'; style-src '@@STYLE_HASH@@'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0c0b">
 <title>Short or long ? Vitrine de démonstration</title>
 <style>@@STYLE@@</style>
 </head>
 <body>
 <header>
   <h1><span class="r">SHORT</span> OR <span class="v">LONG</span> ?</h1>
-  <p>Mon carnet, mes trades, mes résultats. Tout est fictif : aucun ordre réel, aucun argent engagé.</p>
+  <p>Chaque tour est un trade simulé. Vert, il a gagné. Rouge, il a perdu. Plus elle est haute, plus le résultat est gros. Tout est fictif.</p>
 </header>
+<section class="ville" aria-label="Tous les trades simulés">
+  <div id="ville"></div>
+  <div class="barre">
+    <div class="boutons" id="filtres" role="group" aria-label="Filtrer les trades"></div>
+    <p id="fiche" aria-live="polite"></p>
+  </div>
+</section>
 <main>
-  <section aria-labelledby="t-demo">
-    <h2 id="t-demo">Le compte de démonstration</h2>
-    <p>100 000 € fictifs sur MetaTrader 5, depuis le 15 décembre 2026. Quelques jours ne prouvent rien.</p>
-    <div class="deux">
-      <div><div class="gros" id="valeur"></div><div class="ecart" id="ecart"></div><div class="note" id="releve"></div></div>
-      <div id="demo" class="graphe"></div>
-    </div>
-  </section>
-  <section aria-labelledby="t-carnet">
-    <h2 id="t-carnet">Le carnet</h2>
-    <p>Chaque trade est annoncé avant son entrée, sous un nom de code. Seule son empreinte est publiée : elle le fige sans le révéler. Le résultat suit à la clôture, gagnant ou perdant.</p>
-    <p class="bilan" id="bilan"></p>
-    <div id="carnet" class="cartes"></div>
-    <p class="note">Dune est le témoin : un indice acheté et gardé. Aucune stratégie n’est validée à ce jour.</p>
-  </section>
+  <div class="paire">
+    <section aria-labelledby="t-demo">
+      <h2 id="t-demo">Le compte de démonstration</h2>
+      <div class="gros" id="valeur"></div>
+      <div class="ecart" id="ecart"></div>
+      <div id="demo"></div>
+      <p class="note" id="releve"></p>
+      <p class="note">100 000 € fictifs sur MetaTrader 5, depuis le 15 décembre 2026. Quelques jours ne prouvent rien.</p>
+    </section>
+    <section aria-labelledby="t-carnet">
+      <h2 id="t-carnet">Le carnet</h2>
+      <p class="bilan" id="bilan"></p>
+      <div id="carnet"></div>
+      <p class="note">Chaque trade est annoncé avant son entrée, sous un nom de code. Son empreinte le fige sans le révéler : clique pour la voir. Dune est le témoin, un indice acheté et gardé.</p>
+    </section>
+  </div>
   <section aria-labelledby="t-simu">
     <h2 id="t-simu">Les simulations</h2>
-    <p>Des trades rejoués sur le passé du Nasdaq-100, frais compris, à partir de 10 000 € fictifs. Aucune stratégie n’a prouvé qu’elle bat l’indice simplement gardé.</p>
-    <div class="boutons" id="phases" role="group" aria-label="Période"></div>
-    <div class="boutons" id="series" role="group" aria-label="Courbes affichées"></div>
-    <div id="courbes" class="graphe"></div>
-    <p class="lecture" id="lecture" aria-live="polite"></p>
-    <div class="large"><table id="resume"></table></div>
+    <p>Des trades rejoués sur le passé du Nasdaq-100, frais compris, avec 10 000 € fictifs au départ. Aucune stratégie n’a prouvé qu’elle bat l’indice simplement gardé.</p>
+    <div class="reglages">
+      <div class="boutons" id="phases" role="group" aria-label="Période"></div>
+      <div class="boutons" id="vues" role="group" aria-label="Mesure"></div>
+    </div>
+    <div class="simu">
+      <div><div id="courbes"></div><p class="note" id="lecture" aria-live="polite"></p></div>
+      <div id="series" role="group" aria-label="Courbes affichées"></div>
+    </div>
   </section>
-  <section aria-labelledby="t-trades">
-    <h2 id="t-trades">Tous les trades simulés</h2>
-    <div class="boutons" id="filtres" role="group" aria-label="Filtrer les trades"></div>
+  <details class="tableau">
+    <summary>Voir les trades en tableau</summary>
     <div class="large"><table id="trades"></table></div>
     <div class="boutons pages"><button type="button" id="avant">Précédent</button><span id="page"></span><button type="button" id="apres">Suivant</button></div>
-  </section>
+  </details>
 </main>
-<footer>Page de démonstration, en lecture seule. Ce n’est pas un conseil en investissement.</footer>
+<footer><p>Tout est fictif : aucun ordre réel, aucun argent engagé. Ce n’est pas un conseil en investissement.</p><a href="https://github.com/boulard-marin/QuantLab" rel="noopener noreferrer">Le code sur GitHub</a></footer>
 <script>@@SCRIPT@@</script>
 </body>
 </html>

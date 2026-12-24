@@ -49,16 +49,17 @@ documente *pourquoi*, et ce qu'il faudrait pour trancher.
 
 ## Trades simulés et carnet papier
 
-[![Vitrine de démonstration](docs/figures/vitrine.png)](https://boulard-marin.github.io/QuantLab/reports/)
+[![Vitrine de démonstration](docs/figures/vitrine.png)](https://boulard-marin.github.io/QuantLab/)
 
-**[Ouvrir la vitrine interactive](https://boulard-marin.github.io/QuantLab/reports/)** : une seule
+**[Ouvrir la vitrine interactive](https://boulard-marin.github.io/QuantLab/)** : une seule
 page HTML, en lecture seule, construite depuis les fichiers CSV de `reports/`.
 
 - **Compte de démonstration** : 100 000 € fictifs sur MetaTrader 5 depuis le 15 décembre 2026. Les
   ordres du carnet y sont passés par un robot. L'écart avec le carnet mesure le coût de l'exécution.
 - **Carnet papier** : 40 000 € **fictifs**, suivis en direct. Les stratégies viennent d'un projet
   privé ; aucune n'est validée. Avant chaque entrée, seule l'**empreinte SHA-256** de l'annonce est
-  publiée ; le résultat suit à la clôture, gagnant ou perdant. L'historique Git sert de témoin.
+  publiée ; le résultat suit à la clôture, gagnant ou perdant. L'historique Git sert de témoin
+  (messages de commit nettoyés le 24 décembre 2026 ; dates et contenus inchangés).
 - **Simulations** : chaque trade simulé des stratégies des
   [§7](#7-le-moteur-xgboost-en-walk-forward) et
   [§9](#9-le-seul-vrai-hors-échantillon--après-le-gel), sous un nom de code, frais compris, toujours
