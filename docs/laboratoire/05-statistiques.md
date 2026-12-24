@@ -6,7 +6,7 @@
 
 Question testée : les douze derniers mois du NASDAQ-100, sans le plus récent, annoncent-ils les 21
 séances suivantes ? Chaque jour donne une observation, soit 6 411. Mais deux jours voisins partagent
-20 séances sur 21. L'information réelle est plus proche de $6\,411 / 21 \approx 305$ observations.
+20 séances sur 21. L'information réelle est plus proche de $6\thinspace 411 / 21 \approx 305$ observations.
 
 ![Intervalle naïf et intervalle corrigé](../figures/18_chevauchement_hac.png)
 

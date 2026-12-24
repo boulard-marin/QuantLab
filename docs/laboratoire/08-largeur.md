@@ -44,7 +44,7 @@ La formule simple suppose que tout se ressemble. Pour un portefeuille réel, de 
 covariance $\Sigma$ une fois la moyenne du jour retirée, on utilise :
 
 $$
-B_{\text{eff}} = \frac{\mathrm{tr}\Sigma}{\mathbb{E}\left[u_t^\top \Sigma\, u_t\right]}, \qquad u_t = \frac{w_t}{\lVert w_t\rVert} .
+B_{\text{eff}} = \frac{\mathrm{tr}\Sigma}{\mathbb{E}\left[u_t^\top \Sigma\thinspace u_t\right]}, \qquad u_t = \frac{w_t}{\lVert w_t\rVert} .
 $$
 
 ```python

@@ -40,7 +40,7 @@
 | Années nécessaires | $(z/IR)^2$ | [`detection.py`](../../research/crypto/detection.py) |
 | Seuil, un actif | $2cq/(\kappa\sigma)$ | [`couts.py`](../../research/crypto/couts.py) |
 | Inversions d'un signal lisse | $\arccos(\varphi)/\pi$ | [`couts.py`](../../research/crypto/couts.py) |
-| Seuil, long-court | $c\,\tau/\mathbb{E}[M]$ | [`couts.py`](../../research/crypto/couts.py) |
+| Seuil, long-court | $c\thinspace \tau/\mathbb{E}[M]$ | [`couts.py`](../../research/crypto/couts.py) |
 | Gain d'un long-court | $IC\cdot\lVert w\rVert\cdot\lVert e\rVert$ | [`long_court.py`](../../research/crypto/long_court.py) |
 | Largeur, corrélation égale | $B/(1+(B-1)\bar\rho)$ | [`largeur.py`](../../research/crypto/largeur.py) |
 | Largeur d'un portefeuille | $\mathrm{tr}\Sigma/\mathbb{E}[u^\top\Sigma u]$ | [`largeur.py`](../../research/crypto/largeur.py) |

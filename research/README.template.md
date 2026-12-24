@@ -135,7 +135,7 @@ log-prix $X_t = \log S_t$ est une **marche aléatoire à dérive constante** —
 une martingale une fois la dérive $m$ retirée :
 
 $$
-\mathbb{E}\left[\,r_{t+1} \mid \mathcal{F}_t\,\right] = m, \qquad r_{t+1} = X_{t+1} - X_t ,
+\mathbb{E}\left[\thinspace r_{t+1} \mid \mathcal{F}_t\thinspace \right] = m, \qquad r_{t+1} = X_{t+1} - X_t ,
 $$
 
 où $\mathcal{F}_t$ est toute l'information disponible à la clôture du jour $t$.
@@ -203,10 +203,10 @@ pas. Surtout, sa **variation quadratique** $\sum (Z_{j+1}-Z_j)^2 = t$ est
 *certaine* : il n'y a pas d'espérance dans cette égalité.
 
 **Étape 2 — le brownien comme marche renormalisée (C.2).** On accélère le
-temps d'un facteur $n$ et on réduit les pas de $\sqrt n$ :
-$z^{(n)}_t = Z_{nt}/\sqrt{n}$. Quand $n \to \infty$, le théorème central
-limite donne $z_t \mid z_s \sim \mathcal{N}(z_s,\, t-s)$ et la règle
-infinitésimale $(dz_t)^2 = dt$.
+temps d'un facteur $`n`$ et on réduit les pas de $`\sqrt n`$ :
+$`z^{(n)}_t = Z_{nt}/\sqrt{n}`$. Quand $`n \to \infty`$, le théorème central
+limite donne $`z_t \mid z_s \sim \mathcal{N}(z_s,\thinspace t-s)`$ et la règle
+infinitésimale $`(dz_t)^2 = dt`$.
 
 ![Marche aléatoire et variation quadratique](docs/figures/03_marche_aleatoire_brownien.png)
 
@@ -215,19 +215,19 @@ $\sum r^2$ devrait suivre la droite $\sigma^2 t$. Celle du NASDAQ-100 avance
 **par sauts** — 2000-2002, 2008, mars 2020. Le marché n'a pas une horloge
 constante : la volatilité elle-même est aléatoire. On y reviendra au §4.
 
-**Étape 3 — le lemme d'Itô (C.6, éq. C.1).** Pour $dY_t = \mu_t\,dt + \sigma_t\,dz_t$
+**Étape 3 — le lemme d'Itô (C.6, éq. C.1).** Pour $dY_t = \mu_t\thinspace dt + \sigma_t\thinspace dz_t$
 et $f$ deux fois dérivable,
 
 $$
-df(t, Y_t) = \left(\frac{\partial f}{\partial t} + \mu_t \frac{\partial f}{\partial Y} + \frac{\sigma_t^2}{2}\frac{\partial^2 f}{\partial Y^2}\right)dt + \sigma_t \frac{\partial f}{\partial Y}\,dz_t .
+df(t, Y_t) = \left(\frac{\partial f}{\partial t} + \mu_t \frac{\partial f}{\partial Y} + \frac{\sigma_t^2}{2}\frac{\partial^2 f}{\partial Y^2}\right)dt + \sigma_t \frac{\partial f}{\partial Y}\thinspace dz_t .
 $$
 
-**Étape 4 — le GBM (C.7).** Avec $dS_t = \mu S_t\,dt + \sigma S_t\,dz_t$ et
-$f = \log S$, Itô donne $d\log S_t = (\mu - \tfrac{\sigma^2}{2})\,dt + \sigma\,dz_t$,
+**Étape 4 — le GBM (C.7).** Avec $dS_t = \mu S_t\thinspace dt + \sigma S_t\thinspace dz_t$ et
+$f = \log S$, Itô donne $d\log S_t = (\mu - \tfrac{\sigma^2}{2})\thinspace dt + \sigma\thinspace dz_t$,
 d'où
 
 $$
-\log S_T \sim \mathcal{N}\!\left(\log S_0 + (\mu - \tfrac{\sigma^2}{2})T,\; \sigma^2 T\right),
+\log S_T \sim \mathcal{N}\left(\log S_0 + (\mu - \tfrac{\sigma^2}{2})T,\thickspace \sigma^2 T\right),
 \qquad \mathbb{E}[S_T] = S_0 e^{\mu T},
 \qquad \mathrm{Var}[S_T] = S_0^2 e^{2\mu T}\left(e^{\sigma^2 T}-1\right).
 $$
@@ -295,14 +295,14 @@ est comparée à la bande $\pm 1{,}96/\sqrt n$ = ±{{c3/band|.3f fr}} du bruit b
 variance croît linéairement avec l'horizon :
 
 $$
-VR(q) = \frac{\mathrm{Var}(r_t + \dots + r_{t-q+1})}{q\,\mathrm{Var}(r_t)} = 1 + 2\sum_{k=1}^{q-1}\left(1-\frac{k}{q}\right)\rho(k) .
+VR(q) = \frac{\mathrm{Var}(r_t + \dots + r_{t-q+1})}{q\thinspace \mathrm{Var}(r_t)} = 1 + 2\sum_{k=1}^{q-1}\left(1-\frac{k}{q}\right)\rho(k) .
 $$
 
 Mesuré : VR(2) = {{c3/variance_ratio/2/vr|.3f fr}} (z\* = {{c3/variance_ratio/2/z|.2f fr}}),
 VR(10) = {{c3/variance_ratio/10/vr|.3f fr}} (z\* = {{c3/variance_ratio/10/z|.2f fr}}),
 VR(252) = {{c3/variance_ratio/252/vr|.3f fr}} (z\* = {{c3/variance_ratio/252/z|.2f fr}}).
 Le NASDAQ-100 présente un **léger retour à la moyenne** de court terme,
-significatif jusqu'à un mois avec la statistique $z^*$ robuste aux grappes de
+significatif jusqu'à un mois avec la statistique $z^\star $ robuste aux grappes de
 volatilité, et qui s'efface à un an. Les sous-périodes divergent aux longs
 horizons (où l'estimateur est aussi le plus biaisé) : le phénomène n'est pas
 stable, ce qui est une mise en garde pour tout modèle qui s'en nourrirait.
@@ -320,7 +320,7 @@ journée, hausse (H) ou baisse (B).
 ![Arbre de probabilités](docs/figures/07_arbre_probabilites.png)
 
 L'arbre se lit comme au lycée : la probabilité d'un chemin est le produit des
-probabilités de ses branches, $\mathbb{P}(H \to H) = \mathbb{P}(H)\,\mathbb{P}(H \mid H)$.
+probabilités de ses branches, $\mathbb{P}(H \to H) = \mathbb{P}(H)\thinspace \mathbb{P}(H \mid H)$.
 Si les jours étaient indépendants, chaque feuille vaudrait le produit des
 marginales — c'est la ligne « si indépendant ». Les écarts sont de l'ordre de
 0,006 : le test du χ² donne p = {{c4/chi2_sign_p|.3f fr}}, à la frontière exacte
@@ -495,9 +495,9 @@ Le ratio de Sharpe probabiliste (PSR) corrige l'erreur d'estimation du Sharpe
 de l'asymétrie $\gamma_3$ et de la kurtosis $\gamma_4$ :
 
 $$
-\widehat{PSR}(SR^*) = \Phi\!\left(\frac{(\widehat{SR} - SR^*)\sqrt{n-1}}{\sqrt{1 - \gamma_3 \widehat{SR} + \frac{\gamma_4 - 1}{4}\widehat{SR}^2}}\right),
+\widehat{PSR}(SR^\star ) = \Phi\left(\frac{(\widehat{SR} - SR^\star )\sqrt{n-1}}{\sqrt{1 - \gamma_3 \widehat{SR} + \frac{\gamma_4 - 1}{4}\widehat{SR}^2}}\right),
 \qquad
-SR_0 = \sqrt{\mathrm{Var}(SR)}\left((1-\gamma)\Phi^{-1}\!\left(1-\tfrac1N\right) + \gamma\,\Phi^{-1}\!\left(1-\tfrac1{Ne}\right)\right).
+SR_0 = \sqrt{\mathrm{Var}(SR)}\left((1-\gamma)\Phi^{-1}\left(1-\tfrac1N\right) + \gamma\thinspace \Phi^{-1}\left(1-\tfrac1{Ne}\right)\right).
 $$
 
 Le DSR est élevé parce que les 32 combinaisons sont très corrélées
@@ -590,7 +590,7 @@ probabilité d'un marché sans avantage.
 | P(TP avant SL) observée | **{{c5/barrier/p_win|.3f fr}}** |
 | Théorème d'arrêt, sans dérive | {{c5/barrier/p_theory_driftless|.3f fr}} |
 | Avec la dérive haussière historique de l'indice | {{c5/barrier/p_theory_with_drift|.3f fr}} |
-| Fraction de Kelly $f^* = p - (1-p)/b$ à p observé, b = 2 | {{c5/barrier/kelly_f_star_at_p_emp|.1%}} |
+| Fraction de Kelly $f^\star  = p - (1-p)/b$ à p observé, b = 2 | {{c5/barrier/kelly_f_star_at_p_emp|.1%}} |
 
 L'excédent observé au-dessus de 1/3 vient en partie de la **dérive** de
 l'indice (n'importe quel achat en profite) ; le reste, de la
@@ -607,13 +607,13 @@ exactement l'utilité **CRRA** de Rao & Jelvis (§7.7) avec $\gamma = 1$
 et un actif sans risque $r$, le lemme d'Itô appliqué à $\log W_t$ (§7.8) donne
 
 $$
-d(\log W_t) = \left(r + \pi(\mu - r) - \frac{\pi^2\sigma^2}{2}\right)dt + \pi\sigma\,dz_t
+d(\log W_t) = \left(r + \pi(\mu - r) - \frac{\pi^2\sigma^2}{2}\right)dt + \pi\sigma\thinspace dz_t
 \quad\Longrightarrow\quad
-\pi^* = \frac{\mu - r}{\gamma\,\sigma^2},
+\pi^\star  = \frac{\mu - r}{\gamma\thinspace \sigma^2},
 $$
 
 la fraction optimale du problème de Merton (§8.2), qui coïncide avec celle du
-CARA à un an (§7.6, $\pi^* = (\mu-r)/(a\sigma^2)$).
+CARA à un an (§7.6, $\pi^\star  = (\mu-r)/(a\sigma^2)$).
 
 ![Merton et Kelly continu](docs/figures/17_merton_kelly_continu.png)
 
@@ -623,7 +623,7 @@ CARA à un an (§7.6, $\pi^* = (\mu-r)/(a\sigma^2)$).
 - Mais l'erreur-type de μ sur 26 ans vaut $\sigma/\sqrt{T}$ = {{c5/merton/se_mu|.1%}} par an,
   d'où un **IC 95 % de π\* allant de {{c5/merton/pi_star_ci/0|.2f fr}} à {{c5/merton/pi_star_ci/1|.2f fr}}** :
   on ne sait même pas si le levier optimal est supérieur à 1.
-- À $2\pi^*$, la croissance théorique retombe au taux sans risque ; dans
+- À $2\pi^\star $, la croissance théorique retombe au taux sans risque ; dans
   {{c5/merton/p_growth_lt_r_at_2pistar|.0%}} des histoires rééchantillonnées, elle passe dessous.
   Asymétrie décisive : sur-parier coûte bien plus que sous-parier, d'où la
   pratique du **demi-Kelly** retenue par le moteur.
@@ -672,7 +672,7 @@ fois la moyenne du jour retirée, elle tombe à {{crypto/panneau/correlation_res
 Pour un signal qui achète ou vend un seul actif, la corrélation minimale rentable est
 
 $$
-\rho^\star = \frac{2\,c\,q}{\kappa\,\sigma},
+\rho^\star = \frac{2\thinspace c\thinspace q}{\kappa\thinspace \sigma},
 $$
 
 avec $c$ les frais par côté, $q$ la fréquence des changements de sens, $\sigma$ la volatilité et

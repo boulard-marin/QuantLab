@@ -13,7 +13,7 @@ $$
 x_{CE} = U^{-1}\left(\mathbb{E}[U(x)]\right), \qquad \text{prime de risque} = \mathbb{E}[x] - x_{CE} .
 $$
 
-Pour un petit risque, la prime vaut environ $\tfrac{1}{2}A(\bar x)\,\sigma^2$, où
+Pour un petit risque, la prime vaut environ $\tfrac{1}{2}A(\bar x)\thinspace \sigma^2$, où
 $A = -U''/U'$ mesure l'aversion. C'est une approximation : elle se dégrade quand les mouvements
 sont violents, comme en crypto.
 
@@ -48,7 +48,7 @@ Avec une utilité CRRA, un actif de rendement $\mu$ et de volatilité $\sigma$, 
 $r$, la part à investir (Merton) est :
 
 $$
-\pi^\star = \frac{\mu - r}{\gamma\,\sigma^2} .
+\pi^\star = \frac{\mu - r}{\gamma\thinspace \sigma^2} .
 $$
 
 Avec $\gamma = 1$, on retrouve le critère de Kelly. Le

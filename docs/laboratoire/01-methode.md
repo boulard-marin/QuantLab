@@ -130,7 +130,7 @@ $\tau$ par jour, à l'équilibre :
 
 $$
 p_{\text{sortie}} = \frac{\tau}{2e}, \qquad p_{\text{entrée}} = \frac{\tau}{2(1-e)}, \qquad
-\tau \le 2\min(e,\,1-e) .
+\tau \le 2\min(e,\thinspace 1-e) .
 $$
 
 La dernière condition n'est pas un détail. Si elle est violée, aucun signal de ce type n'existe, et

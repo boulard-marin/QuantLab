@@ -13,13 +13,13 @@ Markov avec récompenses.
 Évaluer une politique donnée :
 
 $$
-V^\pi(s) = \sum_a \pi(a \mid s)\left[R(s,a) + \gamma \sum_{s'} P(s' \mid s,a)\,V^\pi(s')\right] .
+V^\pi(s) = \sum_a \pi(a \mid s)\left[R(s,a) + \gamma \sum_{s'} P(s' \mid s,a)\thinspace V^\pi(s')\right] .
 $$
 
 Trouver la meilleure :
 
 $$
-V^\star(s) = \max_a \left[R(s,a) + \gamma \sum_{s'} P(s' \mid s,a)\,V^\star(s')\right] .
+V^\star(s) = \max_a \left[R(s,a) + \gamma \sum_{s'} P(s' \mid s,a)\thinspace V^\star(s')\right] .
 $$
 
 La seconde ne diffère que par un maximum. Elle n'est plus linéaire et ne se résout pas par une
@@ -32,7 +32,7 @@ C'est une contraction, et le théorème de Banach garantit un point fixe unique,
 n'importe quel départ. Il donne aussi une erreur calculable :
 
 $$
-\lVert V^\star - V_{k+1} \rVert_\infty \le \frac{\gamma}{1-\gamma}\,\lVert V_{k+1} - V_k \rVert_\infty .
+\lVert V^\star - V_{k+1} \rVert_\infty \le \frac{\gamma}{1-\gamma}\thinspace \lVert V_{k+1} - V_k \rVert_\infty .
 $$
 
 C'est ce qui permet d'écrire un critère d'arrêt honnête :

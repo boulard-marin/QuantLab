@@ -31,7 +31,7 @@ Comme les poids se compensent ($\sum_i w_i = 0$), on peut retirer la moyenne du 
 sans rien changer. Notons $e = R - \bar R$. Le gain est un produit scalaire, donc :
 
 $$
-P_t = \sum_i w_i R_i = \underbrace{IC_t}_{\text{prévision}} \times \underbrace{\lVert w_t\rVert\,\lVert e_t\rVert}_{M_t,\ \text{dispersion du jour}} .
+P_t = \sum_i w_i R_i = \underbrace{IC_t}_{\text{prévision}} \times \underbrace{\lVert w_t\rVert\thinspace \lVert e_t\rVert}_{M_t,\ \text{dispersion du jour}} .
 $$
 
 C'est une égalité exacte, pas une approximation. $IC_t$ est la corrélation du jour entre les poids et
@@ -49,7 +49,7 @@ def decomposer(poids: np.ndarray, rendements: np.ndarray) -> tuple[float, float,
 En moyenne, si la prévision ne dépend pas de la dispersion, le seuil de rentabilité vaut :
 
 $$
-IC^\star = \frac{c\,\bar\tau}{\mathbb{E}[M]} .
+IC^\star = \frac{c\thinspace \bar\tau}{\mathbb{E}[M]} .
 $$
 
 ## Ce qu'on savait avant de tester
