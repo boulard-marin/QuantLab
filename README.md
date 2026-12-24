@@ -298,11 +298,11 @@ $$
 VR(q) = \frac{\mathrm{Var}(r_t + \dots + r_{t-q+1})}{q\thinspace \mathrm{Var}(r_t)} = 1 + 2\sum_{k=1}^{q-1}\left(1-\frac{k}{q}\right)\rho(k) .
 $$
 
-Mesuré : VR(2) = 0,922 (z\* = −3,39),
-VR(10) = 0,761 (z\* = −3,13),
-VR(252) = 0,990 (z\* = −0,03).
+Mesuré : VR(2) = 0,922 (z = −3,39),
+VR(10) = 0,761 (z = −3,13),
+VR(252) = 0,990 (z = −0,03).
 Le NASDAQ-100 présente un **léger retour à la moyenne** de court terme,
-significatif jusqu'à un mois avec la statistique $z^\star $ robuste aux grappes de
+significatif jusqu'à un mois avec la statistique $`z^\star `$ robuste aux grappes de
 volatilité, et qui s'efface à un an. Les sous-périodes divergent aux longs
 horizons (où l'estimateur est aussi le plus biaisé) : le phénomène n'est pas
 stable, ce qui est une mise en garde pour tout modèle qui s'en nourrirait.
@@ -613,7 +613,7 @@ d(\log W_t) = \left(r + \pi(\mu - r) - \frac{\pi^2\sigma^2}{2}\right)dt + \pi\si
 $$
 
 la fraction optimale du problème de Merton (§8.2), qui coïncide avec celle du
-CARA à un an (§7.6, $\pi^\star  = (\mu-r)/(a\sigma^2)$).
+CARA à un an (§7.6, $`\pi^\star = (\mu-r)/(a\sigma^2)`$).
 
 ![Merton et Kelly continu](docs/figures/17_merton_kelly_continu.png)
 
