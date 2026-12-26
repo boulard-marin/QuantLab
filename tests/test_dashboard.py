@@ -27,8 +27,9 @@ def test_empreinte_csp(balise, regle):
 
 
 def test_aucun_appel_exterieur():
-    assert set(re.findall(r"https?://[^\s\"'<]+", PAGE)) == {
-        "http://www.w3.org/2000/svg", "https://github.com/boulard-marin/QuantLab"}
+    for adresse in re.findall(r"https?://[^\s\"'<]+", PAGE):
+        assert adresse == "http://www.w3.org/2000/svg" or re.fullmatch(
+            r"https://github\.com/boulard-marin/QuantLab(#readme|/blob/main/docs/[\w/-]+\.md)?", adresse)
     for interdit in ("fetch(", "XMLHttpRequest", "WebSocket", "eval(", "innerHTML", "<form",
                      "<iframe", "<link", "src=", "localStorage", "document.cookie"):
         assert interdit not in PAGE
@@ -46,3 +47,22 @@ def test_colonnes_inattendues_refusees(tmp_path, monkeypatch):
     (tmp_path / "compte_demo.csv").write_text("date_utc,valeur,secret\n", encoding="utf-8")
     with pytest.raises(SystemExit):
         vitrine.read("compte_demo.csv")
+
+
+def test_onglets_relies_a_leur_page():
+    onglets = re.findall(r'id="o-(\w+)" data-page="(\w+)" aria-controls="page-(\w+)"', PAGE)
+    assert [o[0] for o in onglets] == ["bord", "nasdaq", "cryptos", "methode"]
+    for a, b, c in onglets:
+        assert a == b == c and f'id="page-{a}" aria-labelledby="o-{a}"' in PAGE
+    assert "@@" not in PAGE
+
+
+def test_liens_des_chapitres_existants():
+    for page in re.findall(r"QuantLab/blob/main/(docs/[\w/-]+\.md)", PAGE):
+        assert (vitrine.ROOT / page).exists(), page
+
+
+def test_cryptos_sans_la_partie_scellee():
+    _, crypto = vitrine.markets()
+    assert len(crypto["cours"]) == 30
+    assert max(c["d"][-1] for c in crypto["cours"].values()) == "2023-11-30"

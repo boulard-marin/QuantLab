@@ -6,7 +6,7 @@ const nb = (x, d = 0) => x.toLocaleString("fr-FR", {minimumFractionDigits: d, ma
 const signe = (x, d, u) => (x > 0 ? "+" : x < 0 ? "−" : "") + nb(Math.abs(x), d) + " " + u;
 const jour = s => s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4);
 const teinte = x => x > 0 ? "v" : x < 0 ? "r" : "";
-const SVG = new Set(["svg", "g", "path", "polygon", "polyline", "line", "text"]);
+const SVG = new Set(["svg", "g", "path", "polygon", "polyline", "line", "text", "circle"]);
 function el(nom, attrs = {}, ...enfants) {
   const e = SVG.has(nom) ? document.createElementNS("http://www.w3.org/2000/svg", nom) : document.createElement(nom);
   for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
@@ -28,10 +28,67 @@ function bloc(x, y, u, w, h, c) {
           face([p(1, 0, h), p(1, 1, h), p(1, 1, 0), p(1, 0, 0)], sombre(c, .48)),
           face([p(0, 0, h), p(1, 0, h), p(1, 1, h), p(0, 1, h)], c)];
 }
+/* une zone cachée mesure 0 : on ne dessine qu'une fois son onglet ouvert */
+const ZONES = [];
 function auRedimensionnement(zone, dessiner) {
-  let vu = zone.clientWidth;
-  dessiner();
-  new ResizeObserver(() => { if (Math.abs(zone.clientWidth - vu) > 4) { vu = zone.clientWidth; dessiner(); } }).observe(zone);
+  let vu = 0;
+  const verifier = () => { const l = zone.clientWidth; if (l && Math.abs(l - vu) > 4) { vu = l; dessiner(); } };
+  verifier();
+  ZONES.push(verifier);
+  new ResizeObserver(verifier).observe(zone);
+}
+
+/* ---- une ligne fine et lumineuse, lue à la souris, au doigt ou aux flèches du clavier ----
+   o : n points, séries {v, c, lueur, fin}, repères de l'axe, dates (ou axeX), lire(i), base, aire, log, points, xs */
+function courbe(zone, o) {
+  const L = zone.clientWidth, H = o.H, g = o.axeY ? 56 : 8, d = 14, h = 16, b = o.sansAxe ? 14 : 28, t = o.log ? Math.log10 : v => v;
+  const val = [...o.series.flatMap(q => q.v), ...(o.base === undefined ? [] : [o.base])].map(t);
+  const mn = Math.min(...val), mx = Math.max(...val), marge = (mx - mn) * .05 || 1;
+  const X = i => g + (o.xs ? o.xs[i] : i / (o.n - 1)) * (L - g - d), Y = v => h + (mx + marge - t(v)) * (H - h - b) / (mx - mn + 2 * marge);
+  const s = el("svg", {viewBox: `0 0 ${L} ${H}`, role: "img", "aria-label": o.nom});
+  for (const v of o.reperes || []) if (t(v) >= mn - marge && t(v) <= mx + marge) s.append(el("line", {x1: g, x2: L - d, y1: Y(v), y2: Y(v), stroke: v === o.base ? "#5b655f" : "#1d2320"}), texte(g - 10, Y(v) + 4, o.axeY(v), {"text-anchor": "end", "font-size": 12}));
+  let avant = "", dernierX = -99;
+  if (!o.sansAxe) for (let i = 0; i < o.n; i++) {
+    const cle = o.axeX ? o.axeX(i) : o.dates[i].slice(0, 4);
+    if (cle && cle !== avant && X(i) - dernierX > 44 && (X(i) < L - 26 || o.xs)) { s.append(texte(X(i), H - 6, cle, {"font-size": 12, "text-anchor": !i ? "start" : X(i) < L - 26 ? "middle" : "end"})); dernierX = X(i) + (i ? 0 : 16); }
+    avant = cle;
+  }
+  for (const q of o.series) {
+    const pts = q.v.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ");
+    if (o.aire && q.lueur) { const y = o.base === undefined ? H - b : Y(o.base); s.append(el("polygon", {points: `${X(0)},${y} ${pts} ${X(q.v.length - 1)},${y}`, fill: q.c, "fill-opacity": .09})); }
+    s.append(el("polyline", {points: pts, fill: "none", stroke: q.c, "stroke-width": q.fin ? 1 : 2, "stroke-linejoin": "round", "stroke-linecap": "round", class: q.lueur ? "lueur " + (q.c === R ? "r" : "v") : ""}));
+  }
+  const der = o.series[o.series.length - 1];
+  (o.points || []).forEach((c, i) => s.append(el("circle", {cx: X(i), cy: Y(der.v[i]), r: o.r || 4, fill: c, stroke: "#121614", "stroke-width": o.r ? 0 : 2})));
+  const trait = el("line", {y1: h, y2: H - b, stroke: "#5b655f", visibility: "hidden"}), rond = el("circle", {r: 5, fill: N, visibility: "hidden"});
+  s.append(trait, rond);
+  let i0 = o.marque ?? o.n - 1;
+  const placer = (i, vu) => {
+    i0 = Math.max(0, Math.min(o.n - 1, i));
+    const k = Math.min(i0, der.v.length - 1);
+    trait.setAttribute("x1", X(k)); trait.setAttribute("x2", X(k));
+    rond.setAttribute("cx", X(k)); rond.setAttribute("cy", Y(der.v[k]));
+    for (const e of [trait, rond]) e.setAttribute("visibility", vu ? "visible" : "hidden");
+    if (o.lire) o.lire(i0);
+  };
+  placer(i0, o.marque !== undefined);
+  if (o.lire) {
+    const suivre = ev => {
+      const q = s.getBoundingClientRect(), f = ((ev.clientX - q.left) * L / q.width - g) / (L - g - d);
+      let i = Math.round(f * (o.n - 1));
+      if (o.xs) i = o.xs.reduce((m, x, k) => Math.abs(x - f) < Math.abs(o.xs[m] - f) ? k : m, 0);
+      placer(i, true);
+    };
+    s.setAttribute("tabindex", 0);
+    s.addEventListener("pointermove", suivre);
+    s.addEventListener("pointerdown", suivre);
+    s.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") placer(o.n - 1, false); });
+    s.addEventListener("keydown", ev => {
+      const saut = {ArrowLeft: -1, ArrowRight: 1, PageUp: -10, PageDown: 10}[ev.key];
+      if (saut) { ev.preventDefault(); placer(i0 + saut, true); }
+    });
+  }
+  zone.replaceChildren(s);
 }
 
 /* ---- la ville des trades (hauteur : racine carrée du résultat) ---- */
@@ -76,32 +133,35 @@ function filtrer() {
 }
 
 /* ---- compte de démonstration ---- */
-const DERNIER = D.demo[D.demo.length - 1];
-function montrerReleve(d) {
-  const e = d.valeur - D.depart;
-  $("valeur").textContent = nb(d.valeur, 2) + " €";
-  $("ecart").textContent = signe(e, 2, "€") + " depuis le départ";
-  $("ecart").className = "ecart " + teinte(e);
-  $("releve").textContent = `Relevé du ${jour(d.date)}, ${d.positions} positions ouvertes. Touche une colonne pour revoir un autre jour.`;
-}
+const rang = s => Date.UTC(+s.slice(0, 4), s.slice(5, 7) - 1, +s.slice(8, 10));
 function demo() {
-  const L = $("demo").clientWidth, max = Math.max(7, Math.floor(L / 62)), pts = D.demo.slice(-max), H = 250, haut = 44, bas = 52;
-  const e = pts.map(d => d.valeur - D.depart), mx = Math.max(0, ...e), mn = Math.min(0, ...e);
-  const k = (H - haut - bas) / ((mx - mn) || 1), y0 = haut + mx * k, pas = L / pts.length, l = Math.min(44, pas * .5), serre = pas < 58;
-  const s = el("svg", {viewBox: `0 0 ${L} ${H}`, role: "group", "aria-label": "Écart avec 100 000 €, relevé par relevé"});
-  s.append(el("line", {x1: 0, x2: L, y1: y0, y2: y0, stroke: "#5b655f"}));
-  pts.forEach((d, i) => {
-    const x = pas * (i + .5), t = Math.max(4, Math.abs(e[i]) * k), monte = e[i] >= 0, c = monte ? V : R;
-    const g = el("g", {tabindex: 0, role: "button", "aria-label": `${jour(d.date)} : ${signe(e[i], 2, "€")}`},
-      ...bloc(x - l / 2 + 5, (monte ? y0 : y0 + t) - 6, [l, 0], [-10, 9], t, c),
-      texte(x, monte ? y0 - t - 14 : y0 + t + 20, signe(e[i], 0, serre ? "" : "€").trim(), {"text-anchor": "middle", "font-weight": 700, "font-size": serre ? 11 : 13, fill: c}),
-      texte(x, H - 4, jour(d.date).slice(0, 5), {"text-anchor": "middle", "font-size": serre ? 11 : 13}));
-    for (const ev of ["pointerenter", "focus", "click"]) g.addEventListener(ev, () => montrerReleve(d));
-    s.append(g);
-  });
-  s.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") montrerReleve(DERNIER); });
-  $("demo").replaceChildren(s);
-  montrerReleve(DERNIER);
+  const P = D.demo, n = P.length - 1, e = P.map(d => 100 * (d.valeur / D.depart - 1)), debut = rang(P[0].date), duree = rang(P[n].date) - debut || 1;
+  const pas = P.map((d, i) => d.valeur / (i ? P[i - 1].valeur : D.depart) - 1), c = e[n] >= 0 ? V : R;
+  const brut = (Math.max(0, ...e) - Math.min(0, ...e)) / 3, saut = [.1, .25, .5, 1, 2, 5, 10].find(q => q >= brut) || 20;
+  courbe($("demo"), {H: 280, n: n + 1, xs: P.map(d => (rang(d.date) - debut) / duree), series: [{v: e, c, lueur: true}], base: 0, aire: true,
+    reperes: Array.from({length: 13}, (_, i) => (i - 6) * saut), axeY: v => (v < 0 ? "−" : v > 0 ? "+" : "") + nb(Math.abs(v), saut < 1 ? 2 : 0) + " %",
+    points: pas.map(x => x >= 0 ? V : R), axeX: i => jour(P[i].date).slice(0, 5), nom: "Rendement du compte de démonstration depuis le départ, relevé par relevé",
+    lire: i => {
+      const d = P[i], g = d.valeur - D.depart;
+      $("valeur").textContent = nb(d.valeur, 2) + " €";
+      $("ecart").textContent = `${signe(g, 2, "€")} depuis le départ (${signe(e[i], 2, "%")})`;
+      $("ecart").className = "ecart " + teinte(g);
+      $("releve").replaceChildren(`Relevé du ${jour(d.date)} : `, el("strong", {class: teinte(pas[i])}, signe(pas[i] * 100, 2, "%")), i ? ` depuis celui du ${jour(P[i - 1].date)}. ` : " depuis le départ. ", `${d.positions} positions ouvertes.`);
+    }});
+}
+
+/* ---- les trades passés : gains et pertes ajoutés un par un ---- */
+let suivie = "Vigie";
+function passes() {
+  const t = TOURS.filter(q => q[0] === suivie && q[1] === "Backtest").sort((a, b) => a[3] < b[3] ? -1 : 1);
+  let total = 0;
+  const cumul = t.map(q => total += q[6]);
+  $("suivies").replaceChildren(...["Vigie", "Faucon", "Sentinelle"].map(n => bouton(n, n === suivie, () => {
+    suivie = n; passes(); [...$("suivies").children].find(b => b.textContent === n).focus();
+  })));
+  courbe($("passes"), {H: 230, n: t.length, series: [{v: cumul, c: V, lueur: true}], base: 0, aire: true, dates: t.map(q => q[3]), reperes: [0, 10000, 20000, 30000], axeY: v => nb(v) + " €",
+    points: t.map(q => q[5] > 0 ? V : R), r: t.length > 60 ? 2.4 : 4, nom: `Gains et pertes de ${suivie} ajoutés trade après trade`,
+    lire: i => { const q = t[i]; $("passes-lu").replaceChildren(`Trade ${i + 1} sur ${t.length}, du ${jour(q[2])} au ${jour(q[3])} : `, el("strong", {class: teinte(q[5])}, `${signe(q[5] * 100, 2, "%")} (${signe(q[6], 0, "€")})`), `. Total : ${signe(cumul[i], 0, "€")}`); }});
 }
 
 /* ---- carnet ---- */
@@ -187,6 +247,7 @@ $("avant").addEventListener("click", () => { page--; trades(); });
 $("apres").addEventListener("click", () => { page++; trades(); });
 auRedimensionnement($("ville"), ville);
 auRedimensionnement($("demo"), demo);
+auRedimensionnement($("passes"), passes);
 carnet();
 auRedimensionnement($("courbes"), simulations);
 trades();

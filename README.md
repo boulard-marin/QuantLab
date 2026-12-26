@@ -74,7 +74,8 @@ page HTML, en lecture seule, construite depuis les fichiers CSV de `reports/`.
 
 Aucun ordre réel n'a été passé. La page n'appelle aucun serveur et n'exécute que son propre script,
 désigné par son empreinte. Elle se reconstruit par `python -m research.build_dashboard`, et les
-trades simulés par `python -m research.build_trades`.
+trades simulés par `python -m research.build_trades`. Ses onglets « Nasdaq-100 », « 30 cryptos » et
+« Méthode » résument les deux programmes ; les séries du Nasdaq viennent de `python -m research.build_marches`.
 
 ---
 

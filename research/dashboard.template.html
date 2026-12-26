@@ -6,10 +6,19 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0c0b">
-<title>Short or long ? Vitrine de démonstration</title>
+<title>Short or long ? Le tableau de bord</title>
 <style>@@STYLE@@</style>
 </head>
 <body>
+<nav class="onglets" aria-label="Pages">
+  <div role="tablist" aria-label="Pages du site">
+    <button type="button" role="tab" id="o-bord" data-page="bord" aria-controls="page-bord" aria-selected="true">Tableau de bord</button>
+    <button type="button" role="tab" id="o-nasdaq" data-page="nasdaq" aria-controls="page-nasdaq" aria-selected="false" tabindex="-1">Nasdaq-100</button>
+    <button type="button" role="tab" id="o-cryptos" data-page="cryptos" aria-controls="page-cryptos" aria-selected="false" tabindex="-1">30 cryptos</button>
+    <button type="button" role="tab" id="o-methode" data-page="methode" aria-controls="page-methode" aria-selected="false" tabindex="-1">Méthode</button>
+  </div>
+</nav>
+<div role="tabpanel" id="page-bord" aria-labelledby="o-bord">
 <header>
   <h1><span class="r">SHORT</span> OR <span class="v">LONG</span> ?</h1>
   <p>Chaque tour est un trade simulé. Vert, il a gagné. Rouge, il a perdu. Plus elle est haute, plus le résultat est gros. Tout est fictif.</p>
@@ -38,6 +47,12 @@
       <p class="note">Chaque trade est annoncé avant son entrée, sous un nom de code. Son empreinte le fige sans le révéler : clique pour la voir. Dune est le témoin, un indice acheté et gardé.</p>
     </section>
   </div>
+  <section class="carte seule" aria-labelledby="t-passes">
+    <div class="tete"><h2 id="t-passes">Les trades passés</h2><div class="boutons" id="suivies" role="group" aria-label="Stratégie"></div></div>
+    <div id="passes"></div>
+    <p class="note lu" id="passes-lu"></p>
+    <p class="note">Chaque point est un trade simulé sur le passé du Nasdaq-100, frais compris. La ligne additionne les gains et les pertes, sans les intérêts touchés entre deux trades.</p>
+  </section>
   <section aria-labelledby="t-simu">
     <h2 id="t-simu">Les simulations</h2>
     <p>Des trades rejoués sur le passé du Nasdaq-100, frais compris, avec 10 000 € fictifs au départ. Aucune stratégie n’a prouvé qu’elle bat l’indice simplement gardé.</p>
@@ -56,6 +71,132 @@
     <div class="boutons pages"><button type="button" id="avant">Précédent</button><span id="page"></span><button type="button" id="apres">Suivant</button></div>
   </details>
 </main>
+</div>
+
+<div role="tabpanel" id="page-nasdaq" aria-labelledby="o-nasdaq" hidden><main>
+  <h1 class="titre">Nasdaq-100</h1>
+  <p class="intro">Le premier terrain : @@ANNEES@@ ans de cours et 32 versions d’un même modèle. La question était simple : peut-on deviner demain ? Presque pas.</p>
+  <section aria-labelledby="t-ndx">
+    <div class="tete"><h2 id="t-ndx">100 € placés en janvier 2000</h2><div class="boutons" id="vues-ndx" role="group" aria-label="Mesure"></div></div>
+    <div id="ndx"></div>
+    <p class="note lu" id="ndx-lu"></p>
+    <p>Une chute de 83 % entre 2000 et 2002, puis treize ans pour revenir au sommet. Garder l’indice paraît facile aujourd’hui, parce qu’on connaît la fin.</p>
+    <p class="note">Hors dividendes et hors change.</p>
+  </section>
+  <div class="grille">
+    <section class="carte" aria-labelledby="t-pile">
+      <h2 id="t-pile">Hier n’annonce pas demain</h2>
+      <p>Part de jours en hausse :</p>
+      <div id="pile"></div>
+      <p class="note">Deux points d’écart, à la limite du hasard. Le marché monte un peu plus souvent qu’il ne baisse, c’est tout.</p>
+    </section>
+    <section class="carte" aria-labelledby="t-mem">
+      <h2 id="t-mem">Mais la peur dure</h2>
+      <p>L’<span class="v">ampleur</span> des mouvements garde une mémoire pendant des mois. Leur <span class="g">sens</span>, presque aucune.</p>
+      <div id="memoire"></div>
+      <p class="note lu" id="memoire-lu"></p>
+    </section>
+    <section class="carte" aria-labelledby="t-reg">
+      <h2 id="t-reg">Le calme appelle le calme</h2>
+      <p>Chance de passer d’un climat à l’autre d’un mois sur le suivant.</p>
+      <div class="large"><table id="regimes" class="regimes"></table></div>
+      <p class="note">Un mois agité est suivi d’un autre mois agité trois fois sur quatre.</p>
+    </section>
+    <section class="carte" aria-labelledby="t-ver">
+      <h2 id="t-ver">32 versions du même modèle</h2>
+      <p>Le Sharpe mesure le gain par unité de risque. Sur le passé, les 32 versions font mieux que l’indice gardé. Quand tout marche, il faut se méfier.</p>
+      <div id="versions"></div>
+    </section>
+  </div>
+  <section class="fait" aria-labelledby="t-gel">
+    <h2 id="t-gel">Puis on a figé le modèle</h2>
+    <p>Du 3 août au 24 novembre 2026, sur 81 jours jamais vus, il a perdu <strong class="r">@@GEL_MODELE@@</strong>. L’indice a perdu <strong class="r">@@GEL_INDICE@@</strong>. Sa capacité à deviner le sens est passée de @@AUC_AVANT@@ à @@AUC_APRES@@, là où 0,50 vaut pile ou face. C’est trop court pour conclure, et rien n’y ressemble à un avantage.</p>
+    <p><a href="https://github.com/boulard-marin/QuantLab#readme" rel="noopener noreferrer">L’étude complète du Nasdaq-100</a></p>
+  </section>
+</main></div>
+
+<div role="tabpanel" id="page-cryptos" aria-labelledby="o-cryptos" hidden><main>
+  <h1 class="titre">30 cryptos</h1>
+  <p class="intro">Le deuxième terrain. Les trente plus échangées avant 2020, y compris celles dont la cotation s’est arrêtée. Touche une crypto pour voir son parcours.</p>
+  <section aria-labelledby="t-coin">
+    <h2 id="t-coin">100 € placés le 1ᵉʳ janvier 2020</h2>
+    <p class="lu grand" id="coin-lu" aria-live="polite"></p>
+    <div id="coin"></div>
+    <p class="note">Échelle multiplicative : chaque trait horizontal vaut dix fois le précédent. Les cours s’arrêtent en novembre 2023, la suite reste scellée. Hors frais et hors change.</p>
+    <div class="boutons" id="tris" role="group" aria-label="Classer"></div>
+    <div id="tuiles"></div>
+    <p class="note">Presque tout a monté sur cette période. Cela ne dit rien d’une stratégie : il fallait les acheter avant, et les garder pendant des chutes de plus de moitié.</p>
+  </section>
+  <div class="grille">
+    <section class="carte" aria-labelledby="t-paris">
+      <h2 id="t-paris">Trente cryptos, @@LARGEUR@@ pari</h2>
+      <p>Elles montent et baissent ensemble. En acheter trente revient à prendre à peine plus d’un pari.</p>
+      <div id="paris"></div>
+      <p class="note">Corrélation moyenne : @@CORRELATION@@. <a href="https://github.com/boulard-marin/QuantLab/blob/main/docs/laboratoire/08-largeur.md" rel="noopener noreferrer">Le détail</a></p>
+    </section>
+    <section class="carte" aria-labelledby="t-mom">
+      <h2 id="t-mom">Acheter les gagnantes : raté</h2>
+      <p>Chaque jour, acheter celles qui ont le plus monté en 21 jours et vendre les autres. La ligne devait monter.</p>
+      <div id="momentum"></div>
+      <p class="note lu" id="momentum-lu"></p>
+      <p class="note">Par jour et en points de base : gain @@BRUT@@, frais −@@FRAIS@@, reste <strong class="r">@@NET@@</strong>. <a href="https://github.com/boulard-marin/QuantLab/blob/main/docs/laboratoire/09-momentum.md" rel="noopener noreferrer">Le détail</a></p>
+    </section>
+    <section class="carte" aria-labelledby="t-frais">
+      <h2 id="t-frais">Les frais mangent les idées rapides</h2>
+      <p>Frais payés en un an, en part du capital engagé :</p>
+      <div id="frais"></div>
+      <p class="note">Plus on achète et vend souvent, plus il faut prédire juste, rien que pour ne pas perdre. <a href="https://github.com/boulard-marin/QuantLab/blob/main/docs/laboratoire/06-frais.md" rel="noopener noreferrer">Le détail</a></p>
+    </section>
+    <section class="carte" aria-labelledby="t-port">
+      <h2 id="t-port">Une prime qui s’est éteinte</h2>
+      <p>Certains contrats versent un loyer à qui prend le risque inverse de la foule. Voici ce qu’il payait en plus du taux de base :</p>
+      <div id="portage"></div>
+      <p class="note">Deux bonnes années, puis deux mauvaises. Impossible de trancher avec si peu de recul. <a href="https://github.com/boulard-marin/QuantLab/blob/main/docs/laboratoire/12-portage.md" rel="noopener noreferrer">Le détail</a></p>
+    </section>
+  </div>
+</main></div>
+
+<div role="tabpanel" id="page-methode" aria-labelledby="o-methode" hidden><main>
+  <h1 class="titre">Méthode</h1>
+  <p class="intro">Trouver une courbe qui monte est facile. Savoir si elle doit quelque chose au hasard est le vrai travail.</p>
+  <div class="paire">
+    <section aria-labelledby="t-pat">
+      <h2 id="t-pat">Combien de temps pour en être sûr ?</h2>
+      <p>Choisis la qualité d’une stratégie. Un Sharpe de 0,5 est honnête, 1 est très bon, au-delà de 2 il faut se méfier.</p>
+      <label class="curseur" for="sharpe"><span>Sharpe : <output id="sharpe-lu" for="sharpe"></output></span><input type="range" id="sharpe" min="0.2" max="3" step="0.05" value="0.5"></label>
+      <div class="gros" id="annees" aria-live="polite"></div>
+      <div id="patience"></div>
+      <p class="note">Durée pour détecter cet effet quatre fois sur cinq, avec 5 % de fausses alertes, sur un seul pari par jour. <a href="https://github.com/boulard-marin/QuantLab/blob/main/docs/laboratoire/07-decidabilite.md" rel="noopener noreferrer">Le calcul</a></p>
+    </section>
+    <section aria-labelledby="t-etapes">
+      <h2 id="t-etapes">Avant d’y croire</h2>
+      <ol class="etapes">
+        <li><strong>Qui paie ?</strong> Si personne ne perd cet argent, le gain est sans doute un hasard.</li>
+        <li><strong>Écrire la règle d’abord.</strong> Le protocole est scellé par une empreinte avant le test.</li>
+        <li><strong>Vérifier qu’on ne lit pas l’avenir.</strong> On abîme les données futures : rien ne doit bouger.</li>
+        <li><strong>Payer les frais.</strong> Un gain avant frais ne compte pas.</li>
+        <li><strong>Tester sur du vide.</strong> Sur un marché inventé, sans rien à trouver, la méthode doit se taire.</li>
+        <li><strong>Compter tous ses essais.</strong> À force de chercher, on finit toujours par trouver.</li>
+      </ol>
+    </section>
+  </div>
+  <section aria-labelledby="t-idees">
+    <h2 id="t-idees">Ce que sont devenues les idées</h2>
+    <div class="large"><table class="idees">
+      <tr><th scope="col">Idée</th><th scope="col">Terrain</th><th scope="col">Verdict</th><th scope="col">Pourquoi</th></tr>
+      <tr><td>Un modèle devine le sens du lendemain</td><td>Nasdaq-100</td><td class="r">Rejetée</td><td>72 % des tirages au hasard font mieux</td></tr>
+      <tr><td>Une bonne année annonce un bon mois</td><td>Nasdaq-100</td><td class="r">Rejetée</td><td>L’effet disparaît une fois bien compté</td></tr>
+      <tr><td>Un modèle complexe bat une simple droite</td><td>Bitcoin</td><td class="r">Rejetée</td><td>La droite se trompe moins</td></tr>
+      <tr><td>Les gagnantes de 21 jours continuent</td><td>28 cryptos</td><td class="r">Rejetée</td><td>Pas d’effet, et des frais en plus</td></tr>
+      <tr><td>Les cryptos calmes font mieux</td><td>28 cryptos</td><td>Arrêtée</td><td>Le test voyait des effets sur du vide</td></tr>
+      <tr><td>Les cryptos peu échangées font mieux</td><td>28 cryptos</td><td>Arrêtée</td><td>Même problème</td></tr>
+      <tr><td>Ce qui a chuté remonte vite</td><td>28 cryptos</td><td>Écartée</td><td>Jusqu’à 145 % de frais par an</td></tr>
+      <tr><td>Le loyer des contrats bat son taux de base</td><td>28 contrats</td><td>Indécidable</td><td>Trop peu d’observations indépendantes</td></tr>
+    </table></div>
+    <p class="note">Seuls les travaux terminés sont montrés. 28 cryptos sur 30 avaient encore des cours pendant le test.</p>
+    <p class="liens"><a href="https://github.com/boulard-marin/QuantLab/blob/main/docs/laboratoire/README.md" rel="noopener noreferrer">Lire les quinze chapitres</a> <a href="https://github.com/boulard-marin/QuantLab/blob/main/docs/livre/README.md" rel="noopener noreferrer">Les notes sur le livre de départ</a></p>
+  </section>
+</main></div>
 <footer><p>Tout est fictif : aucun ordre réel, aucun argent engagé. Ce n’est pas un conseil en investissement.</p><a href="https://github.com/boulard-marin/QuantLab" rel="noopener noreferrer">Le code sur GitHub</a></footer>
 <script>@@SCRIPT@@</script>
 </body>
