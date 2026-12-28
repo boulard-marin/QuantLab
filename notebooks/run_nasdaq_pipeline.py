@@ -37,7 +37,7 @@ print("=" * 60)
 print("  PIPELINE NASDAQ 100 — Walk-Forward XGBoost")
 print("=" * 60)
 
-nasdaq_csv = DATA_RAW / "nasdaq100_historical.csv"
+nasdaq_csv = DATA_RAW / "nasdaq100_ndx_historical.csv"
 df_raw = pd.read_csv(nasdaq_csv, parse_dates=["Date"], index_col="Date").sort_index()
 df_raw.ffill(inplace=True)
 print(f"[1] Donnees chargees : {len(df_raw)} jours "

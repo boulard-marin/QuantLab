@@ -101,16 +101,23 @@ trades simulés par `python -m research.build_trades`. Ses onglets « Nasdaq-100
 
 ## 0. Reproduire chaque chiffre
 
-```bash
-git clone https://github.com/boulard-marin/QuantLab.git && cd QuantLab
-python -m venv venv && venv\Scripts\activate        # Linux/Mac : source venv/bin/activate
-pip install -r requirements.txt
-python src/data/download_nasdaq100.py               # instantané ^NDX (voir empreinte ci-dessous)
-python -m research.run_all                          # 17 figures + results.json (~quelques minutes)
-python -m research.build_readme                     # réinjecte les chiffres dans ce README
-python -m research.crypto.figures                   # figures 18 à 24, sans donnée à télécharger
-python -m pytest                                    # tests des formules et des documents
+Il faut Git et Python 3.12. Dans PowerShell, une ligne à la fois :
+
+```powershell
+git clone https://github.com/boulard-marin/QuantLab.git
+cd QuantLab
+python -m venv venv
+venv\Scripts\python -m pip install -r requirements.txt
+venv\Scripts\python src/data/download_nasdaq100.py    # prix du ^NDX jusqu'au 2026-07-31
+venv\Scripts\python -m research.run_all               # 16 figures + results.json (dix à quinze minutes)
+venv\Scripts\python -m research.build_readme          # réinjecte les chiffres dans ce README
+venv\Scripts\python -m research.crypto.figures        # figures 18 à 24, sans donnée à télécharger
+venv\Scripts\python -m pytest                         # tests des formules et des documents
 ```
+
+Les figures arrivent dans `docs/figures/`, les chiffres dans `research/results/results.json`.
+Seul le [§9](#9-le-seul-vrai-hors-échantillon--après-le-gel) ne se rejoue pas : il utilise le modèle figé, qui n'est
+pas versionné. Ses chiffres publiés sont alors conservés tels quels.
 
 | Élément | Valeur |
 |---|---|

@@ -74,7 +74,12 @@ def main(argv: list[str]) -> None:
     for name in wanted:
         t0 = time.time()
         mod = importlib.import_module(f"research.chapitres.{name}")
-        results[name.split("_")[0]] = mod.run(ctx)
+        sortie = mod.run(ctx)
+        if "skipped" in sortie and "skipped" not in results.get(name.split("_")[0], {"skipped": ""}):
+            # le modèle figé n'est pas versionné : on garde les chiffres publiés, sans les recalculer
+            print(f"[--] {name} non rejoué ({sortie['skipped']}) : chiffres publiés conservés")
+            sortie = results[name.split("_")[0]]
+        results[name.split("_")[0]] = sortie
         ctx[name.split("_")[0]] = results[name.split("_")[0]]
         print(f"[ok] {name} ({time.time() - t0:.1f} s)")
         RESULTS.parent.mkdir(parents=True, exist_ok=True)

@@ -2,7 +2,8 @@
 download_nasdaq100.py
 =====================
 Téléchargement des données historiques du NASDAQ 100 (^NDX) via yfinance.
-Sauvegarde le CSV brut dans data/raw/nasdaq100_historical.csv.
+Sauvegarde le CSV brut dans data/raw/nasdaq100_ndx_historical.csv,
+le fichier lu par research/lab/data.py (instantané d'audit).
 
 Note
 ----
@@ -15,7 +16,12 @@ import pandas as pd
 from pathlib import Path
 
 
-def download_nasdaq100_data(start_date: str = "2000-01-01") -> pd.DataFrame:
+# Borne exclusive : la dernière séance gardée est celle du 2026-07-31.
+END_DATE = "2026-08-01"
+
+
+def download_nasdaq100_data(start_date: str = "2000-01-01",
+                            end_date: str | None = END_DATE) -> pd.DataFrame:
     """
     Télécharge l'historique complet du NASDAQ 100 (^NDX).
 
@@ -23,6 +29,8 @@ def download_nasdaq100_data(start_date: str = "2000-01-01") -> pd.DataFrame:
     ----------
     start_date : str
         Date de début au format 'YYYY-MM-DD' (défaut: 2000-01-01).
+    end_date : str | None
+        Date de fin exclue ; None pour aller jusqu'à aujourd'hui.
 
     Returns
     -------
@@ -35,10 +43,10 @@ def download_nasdaq100_data(start_date: str = "2000-01-01") -> pd.DataFrame:
     base_dir = Path(__file__).resolve().parent.parent.parent
     output_dir = base_dir / "data" / "raw"
     output_dir.mkdir(parents=True, exist_ok=True)
-    output_file = output_dir / "nasdaq100_historical.csv"
+    output_file = output_dir / "nasdaq100_ndx_historical.csv"
 
     print(f"Téléchargement des données pour {ticker} depuis {start_date}...")
-    df = yf.download(ticker, start=start_date, auto_adjust=True, progress=True)
+    df = yf.download(ticker, start=start_date, end=end_date, auto_adjust=True, progress=True)
 
     if df.empty:
         raise ValueError(
